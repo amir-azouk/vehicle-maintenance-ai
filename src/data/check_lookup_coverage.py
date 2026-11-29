@@ -22,12 +22,55 @@ print("Loading January 2024 data...")
 results = pd.read_csv(
     results_path,
     sep=",",
-    escapechar="\\"
+    escapechar="\\",
+    dtype={
+        "test_id": "string",
+        "test_class_id": "string"
+    }
 )
-failures = pd.read_csv(failures_path, sep=",")
 
-details = pd.read_csv(details_path, sep="|")
-groups = pd.read_csv(groups_path, sep="|")
+failures = pd.read_csv(
+    failures_path,
+    sep=",",
+    dtype={
+        "test_id": "string",
+        "rfr_id": "string"
+    }
+)
+
+details = pd.read_csv(
+    details_path,
+    sep="|",
+    dtype={
+        "rfr_id": "string",
+        "test_class_id": "string",
+        "test_item_id": "string"
+    }
+)
+
+groups = pd.read_csv(
+    groups_path,
+    sep="|",
+    dtype={
+        "test_item_id": "string",
+        "test_class_id": "string"
+    }
+)
+print("\n========== LOOKUP KEY DUPLICATE CHECK ==========")
+
+detail_duplicates = details.duplicated(
+    subset=["rfr_id", "test_class_id"]
+).sum()
+
+print("Duplicate defect lookup keys:", detail_duplicates)
+
+group_duplicates = groups.duplicated(
+    subset=["test_item_id", "test_class_id"]
+).sum()
+
+print("Duplicate vehicle group keys:", group_duplicates)
+
+print("Original failure records:", len(failures))
 
 print("\nRESULTS COLUMNS:")
 print([repr(col) for col in results.columns])
@@ -207,4 +250,118 @@ for column in conflict_columns:
     count = (variation[column] > 1).sum()
 
     print(f"{column}: {count:,} conflicting test IDs")
-    
+
+print("\n========== CONFLICTING COLUMN ANALYSIS ==========")
+
+# Use the data after removing exact duplicate rows
+conflict_columns = [
+    "vehicle_id",
+    "test_date",
+    "test_class_id",
+    "test_type",
+    "test_result",
+    "test_mileage",
+    "postcode_area",
+    "make",
+    "model",
+    "colour",
+    "fuel_type",
+    "cylinder_capacity",
+    "first_use_date",
+    "completed_date"
+]
+
+# Count how many distinct values each test ID has in each column
+variation = unique_rows.groupby("test_id")[conflict_columns].nunique(
+    dropna=False
+)
+
+# Count test IDs with more than one value in each column
+for column in conflict_columns:
+    count = (variation[column] > 1).sum()
+
+    print(f"{column}: {count:,} conflicting test IDs")
+print("\n========== TEST CLASS CONFLICT INVESTIGATION ==========")
+
+# Find test IDs with multiple test classes
+class_conflicts = unique_rows[
+    unique_rows.duplicated(subset=["test_id"], keep=False)
+]
+
+# Identify IDs with more than one test class
+conflicting_class_ids = variation[
+    variation["test_class_id"] > 1
+].index
+
+class_conflicts = class_conflicts[
+    class_conflicts["test_id"].isin(conflicting_class_ids)
+]
+
+print("Conflicting test class records:")
+
+print(
+    class_conflicts[
+        ["test_id", "test_class_id", "test_result", "test_mileage"]
+    ]
+    .head(20)
+    .to_string(index=False)
+)
+print("\n========== FAILURE RECORDS FOR CLASS CONFLICTS ==========")
+
+# Get the test IDs with conflicting classes
+conflicting_test_ids = conflicting_class_ids
+
+# Find corresponding failure records
+related_failures = failures[
+    failures["test_id"].isin(conflicting_test_ids)
+].copy()
+
+print("Conflicting test IDs:", len(conflicting_test_ids))
+print("Related failure records:", len(related_failures))
+
+# Show failure records for the first five conflicting test IDs
+example_ids = list(conflicting_test_ids[:5])
+
+print("\nExample failure records:")
+
+print(
+    related_failures[
+        related_failures["test_id"].isin(example_ids)
+    ][
+        ["test_id", "rfr_id", "rfr_type_code"]
+    ]
+    .to_string(index=False)
+)
+print("\n========== FAILURE ITEM DUPLICATE INVESTIGATION ==========")
+
+# Remove completely identical failure records for analysis only
+unique_failures = failures.drop_duplicates()
+
+print("Total failure records:", len(failures))
+print("Unique failure records:", len(unique_failures))
+print("Exact duplicate failure records:", failures.duplicated().sum())
+
+# Investigate duplicates among records linked to conflicting test IDs
+conflict_failures = failures[
+    failures["test_id"].isin(conflicting_test_ids)
+].copy()
+
+unique_conflict_failures = conflict_failures.drop_duplicates()
+
+print("\nFailure records linked to conflicting test IDs:")
+print("Original records:", len(conflict_failures))
+print("Unique records:", len(unique_conflict_failures))
+print("Exact duplicates:", conflict_failures.duplicated().sum())
+
+# Show repeated defect records for one example test ID
+if not unique_conflict_failures.empty:
+    example_id = unique_conflict_failures["test_id"].iloc[0]
+
+    print("\nExample test ID:", example_id)
+
+    print(
+        conflict_failures[
+            conflict_failures["test_id"] == example_id
+        ][["test_id", "rfr_id", "rfr_type_code"]]
+        .to_string(index=False)
+    )
