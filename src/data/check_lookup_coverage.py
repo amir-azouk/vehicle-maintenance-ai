@@ -99,12 +99,42 @@ print("Unique failure test IDs:", len(failure_ids))
 print("Matched test IDs:", matched_tests)
 print("Unmatched test IDs:", len(failure_ids) - matched_tests)
 
-# Attach vehicle test class to each failure item
-failures_with_class = failures.merge(
-    results[["test_id", "test_class_id"]].drop_duplicates(),
-    on="test_id",
-    how="left"
+# Attach vehicle test class only where the test ID has one unambiguous class
+print("\n========== TEST CLASS MAPPING ==========")
+
+class_counts = results.groupby("test_id")["test_class_id"].nunique(
+    dropna=False
 )
+
+unambiguous_ids = class_counts[class_counts == 1].index
+ambiguous_ids = class_counts[class_counts > 1].index
+
+class_lookup = (
+    results[
+        results["test_id"].isin(unambiguous_ids)
+        & results["test_class_id"].notna()
+    ][["test_id", "test_class_id"]]
+    .drop_duplicates(subset=["test_id"])
+)
+
+failures_with_class = failures.merge(
+    class_lookup,
+    on="test_id",
+    how="left",
+    validate="many_to_one"
+)
+
+ambiguous_failure_count = failures["test_id"].isin(ambiguous_ids).sum()
+
+print("Test IDs with conflicting classes:", len(ambiguous_ids))
+print("Failure records linked to conflicting classes:", ambiguous_failure_count)
+print("Failure records before class mapping:", len(failures))
+print("Failure records after class mapping:", len(failures_with_class))
+print(
+    "Failure records without a class:",
+    failures_with_class["test_class_id"].isna().sum()
+)
+
 
 print("\n========== DEFECT LOOKUP COVERAGE ==========")
 
@@ -112,7 +142,8 @@ decoded = failures_with_class.merge(
     details,
     on=["rfr_id", "test_class_id"],
     how="left",
-    indicator=True
+    indicator=True,
+    validate="many_to_one"
 )
 
 matched_defects = (decoded["_merge"] == "both").sum()
@@ -134,7 +165,8 @@ grouped = decoded.merge(
     groups,
     on=["test_item_id", "test_class_id"],
     how="left",
-    indicator="group_merge"
+    indicator="group_merge",
+    validate="many_to_one"
 )
 
 matched_groups = (grouped["group_merge"] == "both").sum()
