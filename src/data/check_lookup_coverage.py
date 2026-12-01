@@ -38,6 +38,39 @@ failures = pd.read_csv(
     }
 )
 
+print("\n========== REPEATED HEADER INVESTIGATION ==========")
+
+# Check for repeated headers in the results dataset
+repeated_results_headers = (
+    results["test_id"].eq("test_id")
+    | results["make"].eq("make")
+    | results["test_class_id"].eq("test_class_id")
+)
+
+# Check for repeated headers in the failure dataset
+repeated_failure_headers = (
+    failures["test_id"].eq("test_id")
+    | failures["rfr_id"].eq("rfr_id")
+    | failures["rfr_type_code"].eq("rfr_type_code")
+)
+
+print(
+    "Repeated headers in results:",
+    repeated_results_headers.sum()
+)
+
+print(
+    "Repeated headers in failures:",
+    repeated_failure_headers.sum()
+)
+
+print("\nExample repeated results headers:")
+print(results[repeated_results_headers].head(5).to_string(index=False))
+
+print("\nExample repeated failure headers:")
+print(failures[repeated_failure_headers].head(5).to_string(index=False))
+
+
 details = pd.read_csv(
     details_path,
     sep="|",
@@ -56,6 +89,97 @@ groups = pd.read_csv(
         "test_class_id": "string"
     }
 )
+print("\n========== REMOVING REPEATED HEADERS ==========")
+
+results_before = len(results)
+failures_before = len(failures)
+
+# Remove repeated header rows from results
+results = results[
+    results["test_id"] != "test_id"
+].copy()
+
+# Remove repeated header rows from failures
+failures = failures[
+    failures["test_id"] != "test_id"
+].copy()
+
+print("Results header rows removed:", results_before - len(results))
+print("Failure header rows removed:", failures_before - len(failures))
+
+print("Clean results rows:", len(results))
+print("Clean failure rows:", len(failures))
+print("\n========== TEST CLASS INVESTIGATION ==========")
+
+for class_id in ["3", "4", "5", "7"]:
+    print(f"\nTest class: {class_id}")
+
+    class_rows = results[
+        results["test_class_id"] == class_id
+    ]
+
+    print("Number of result records:", len(class_rows))
+    print("Unique test IDs:", class_rows["test_id"].nunique())
+
+    print(
+        "Example vehicle makes:",
+        class_rows["make"].value_counts().head(5).to_dict()
+    )
+
+print("\n========== MISSING RFR LOOKUP INVESTIGATION ==========")
+
+missing_rfr_ids = [
+    "30012", "30006", "30016", "30002",
+    "30014", "30004", "30009"
+]
+
+for rfr_id in missing_rfr_ids:
+    print(f"\nRFR ID: {rfr_id}")
+
+    matching_rows = details[
+        details["rfr_id"] == rfr_id
+    ]
+
+    if matching_rows.empty:
+        print("No entries found in any vehicle class.")
+    else:
+        print(
+            matching_rows[
+                [
+                    "rfr_id",
+                    "test_class_id",
+                    "test_item_id",
+                    "rfr_deficiency_category",
+                    "rfr_desc"
+                ]
+            ].to_string(index=False)
+        )
+
+print("\n========== CLASS 5 AND 7 LOOKUP CHECK ==========")
+
+for class_id in ["5", "7"]:
+    print(f"\nTest class {class_id}:")
+
+    class_details = details[
+        details["test_class_id"] == class_id
+    ]
+
+    print("Lookup records:", len(class_details))
+    print("Unique RFR IDs:", class_details["rfr_id"].nunique())
+
+    print("Available brake-related RFR IDs:")
+    print(
+        class_details[
+            class_details["rfr_desc"].str.contains(
+                "efficiency|across an axle",
+                case=False,
+                na=False
+            )
+        ][["rfr_id", "test_class_id", "rfr_desc"]]
+        .drop_duplicates()
+        .to_string(index=False)
+    )
+
 print("\n========== LOOKUP KEY DUPLICATE CHECK ==========")
 
 detail_duplicates = details.duplicated(
@@ -146,6 +270,113 @@ decoded = failures_with_class.merge(
     validate="many_to_one"
 )
 
+print("\n========== UNMATCHED DEFECT INVESTIGATION ==========")
+
+# Isolate records that did not match the defect lookup
+unmatched = decoded[decoded["_merge"] == "left_only"].copy()
+
+# Separate records associated with conflicting test classes
+ambiguous_mask = unmatched["test_id"].isin(ambiguous_ids)
+
+ambiguous_unmatched = unmatched[ambiguous_mask]
+other_unmatched = unmatched[~ambiguous_mask]
+
+# Separate records with and without a usable test class
+missing_class = other_unmatched[
+    other_unmatched["test_class_id"].isna()
+]
+
+valid_class_unmatched = other_unmatched[
+    other_unmatched["test_class_id"].notna()
+]
+
+print("\n========== UNMATCHED VEHICLE INVESTIGATION ==========")
+
+unmatched_vehicle_data = valid_class_unmatched.merge(
+    results[
+        [
+            "test_id",
+            "make",
+            "model",
+            "test_type",
+            "test_result"
+        ]
+    ].drop_duplicates(subset=["test_id"]),
+    on="test_id",
+    how="left",
+    validate="many_to_one"
+)
+
+print("\nVehicle makes:")
+print(
+    unmatched_vehicle_data["make"]
+    .value_counts()
+    .head(15)
+    .to_string()
+)
+
+print("\nVehicle models:")
+print(
+    unmatched_vehicle_data["model"]
+    .value_counts()
+    .head(15)
+    .to_string()
+)
+print("\nAvailable columns:")
+print(unmatched_vehicle_data.columns.tolist())
+
+print("\nRecords by test class:")
+print(
+    unmatched_vehicle_data["test_class_id"]
+    .value_counts(dropna=False)
+    .to_string()
+)
+
+print("\nDetailed unmatched records:")
+print(
+    unmatched_vehicle_data[
+        [
+            "rfr_id",
+            "test_class_id",
+            "make",
+            "model",
+            "test_type",
+            "test_result"
+        ]
+    ].drop_duplicates()
+    .head(25)
+    .to_string(index=False)
+)
+
+print("Total unmatched records:", len(unmatched))
+print("Unmatched records with conflicting test classes:", len(ambiguous_unmatched))
+print("Other unmatched records:", len(other_unmatched))
+print("Other records without a test class:", len(missing_class))
+print("Records with a valid class but no defect lookup:", len(valid_class_unmatched))
+
+print("\nUnmatched records grouped by RFR ID and test class:")
+
+print(
+    valid_class_unmatched
+    .groupby(["rfr_id", "test_class_id", "rfr_type_code"], dropna=False)
+    .size()
+    .reset_index(name="record_count")
+    .sort_values("record_count", ascending=False)
+    .head(20)
+    .to_string(index=False)
+)
+
+print("\nExample unmatched records with valid classes:")
+
+print(
+    valid_class_unmatched[
+        ["test_id", "rfr_id", "test_class_id", "rfr_type_code"]
+    ]
+    .head(15)
+    .to_string(index=False)
+)
+
+
 matched_defects = (decoded["_merge"] == "both").sum()
 unmatched_defects = (decoded["_merge"] == "left_only").sum()
 
@@ -199,6 +430,41 @@ print("Total result rows:", len(results))
 print("Unique test IDs:", results["test_id"].nunique())
 print("Duplicate rows:", results.duplicated().sum())
 
+print("\n========== DUPLICATE FREQUENCY CHECK ==========")
+
+duplicate_counts = results.value_counts(dropna=False).reset_index(name="count")
+
+print("Number of rows appearing more than once:",
+      (duplicate_counts["count"] > 1).sum())
+
+print("\nMost frequently duplicated result rows:")
+print(
+    duplicate_counts
+    .sort_values("count", ascending=False)
+    .head(10)
+    .to_string(index=False)
+)
+print("\n========== INVESTIGATING MOST DUPLICATED TEST ==========")
+
+target_test_id = "1586552547"
+
+target_rows = results[
+    results["test_id"] == target_test_id
+]
+
+print("Total rows for test ID:", len(target_rows))
+print("Unique complete records:", len(target_rows.drop_duplicates()))
+
+print("\nResult records:")
+print(target_rows.drop_duplicates().to_string(index=False))
+
+target_failures = failures[
+    failures["test_id"] == target_test_id
+]
+
+print("\nRelated failure records:", len(target_failures))
+print("\nDistinct failure records:")
+print(target_failures.drop_duplicates().to_string(index=False))
 
 print("\n========== DUPLICATE TEST ID INVESTIGATION ==========")
 
@@ -226,7 +492,137 @@ if not duplicate_ids.empty:
         results[results["test_id"] == example_id]
         .to_string(index=False)
     )
-    print("\n========== CONFLICTING TEST ID CHECK ==========")
+print("\n========== EXACT DUPLICATE RESULT CHECK ==========")
+
+target_test_id = "1586552547"
+
+target_rows = results[
+    results["test_id"] == target_test_id
+]
+
+print("Total result rows:", len(target_rows))
+print("Unique result rows:", len(target_rows.drop_duplicates()))
+print("Duplicate result rows:", target_rows.duplicated().sum())
+
+print("\nDistinct result records:")
+print(target_rows.drop_duplicates().to_string(index=False))
+
+print("\n========== MATCHING FAILURE DUPLICATE CHECK ==========")
+
+target_failures = failures[
+    failures["test_id"] == target_test_id
+]
+
+print("Total failure rows:", len(target_failures))
+print("Unique failure rows:", len(target_failures.drop_duplicates()))
+print("Duplicate failure rows:", target_failures.duplicated().sum())
+
+print("\nDistinct failure records:")
+print(target_failures.drop_duplicates().to_string(index=False))
+
+print("\n========== FAILURE DUPLICATE FREQUENCIES ==========")
+
+# Re-select the records directly from the cleaned failure dataset.
+target_failures_check = failures[
+    failures["test_id"] == target_test_id
+].copy()
+
+# Include rows containing missing values when counting identical records.
+failure_frequencies = (
+    target_failures_check
+    .value_counts(dropna=False)
+    .reset_index(name="frequency")
+)
+
+print(failure_frequencies.to_string(index=False))
+print("Total failure rows:", len(target_failures_check))
+
+print("\n========== RESULT DUPLICATE FREQUENCY ==========")
+
+target_results_check = results[
+    results["test_id"] == target_test_id
+].copy()
+
+result_frequencies = (
+    target_results_check
+    .value_counts(dropna=False)
+    .reset_index(name="frequency")
+)
+
+print(result_frequencies.to_string(index=False))
+print("Total result rows:", len(target_results_check))
+print("\n========== ORIGINAL CSV ROW POSITION CHECK ==========")
+
+# Check the original row positions retained by pandas
+target_result_positions = results[
+    results["test_id"] == target_test_id
+].index.tolist()
+
+target_failure_positions = failures[
+    failures["test_id"] == target_test_id
+].index.tolist()
+
+print("\nMOT result row positions:")
+print(target_result_positions[:30])
+
+print("\nMOT result position differences:")
+print(pd.Series(target_result_positions).diff().dropna().head(30).tolist())
+
+print("\nFailure item row positions:")
+print(target_failure_positions[:50])
+
+print("\nFailure position differences:")
+print(pd.Series(target_failure_positions).diff().dropna().head(50).tolist())
+
+print("\n========== DUPLICATE BLOCK BOUNDARY CHECK ==========")
+
+print("\nMOT results around duplicated block:")
+
+start = target_result_positions[0]
+end = target_result_positions[-1]
+
+print("\nRows immediately before:")
+print(results.loc[start - 3:start - 1, ["test_id", "make", "model", "test_date"]])
+
+print("\nFirst duplicated rows:")
+print(results.loc[start:start + 2, ["test_id", "make", "model", "test_date"]])
+
+print("\nLast duplicated rows:")
+print(results.loc[end - 2:end, ["test_id", "make", "model", "test_date"]])
+
+print("\nRows immediately after:")
+print(results.loc[end + 1:end + 3, ["test_id", "make", "model", "test_date"]])
+
+print("\n========== SECOND DUPLICATE TEST CHECK ==========")
+
+second_test_id = "1502694417"
+
+second_positions = results[
+    results["test_id"] == second_test_id
+].index.tolist()
+
+print("Number of occurrences:", len(second_positions))
+print("Number of unique records:", results[
+    results["test_id"] == second_test_id
+].drop_duplicates().shape[0])
+
+print("\nFirst rows:")
+print(results.loc[second_positions[0]:second_positions[0] + 2,
+                  ["test_id", "make", "model", "test_date"]])
+
+print("\nLast rows:")
+print(results.loc[second_positions[-1] - 2:second_positions[-1],
+                  ["test_id", "make", "model", "test_date"]])
+
+print("\nRows immediately before:")
+print(results.loc[second_positions[0] - 2:second_positions[0] - 1,
+                  ["test_id", "make", "model", "test_date"]])
+
+print("\nRows immediately after:")
+print(results.loc[second_positions[-1] + 1:second_positions[-1] + 2,
+                  ["test_id", "make", "model", "test_date"]])
+
+print("\n========== CONFLICTING TEST ID CHECK ==========")
 
 # Remove completely identical rows
 unique_rows = results.drop_duplicates()
@@ -252,37 +648,6 @@ if not conflicting_ids.empty:
         conflicting_ids[conflicting_ids["test_id"] == example_id]
         .to_string(index=False)
     )
-    print("\n========== CONFLICTING COLUMN ANALYSIS ==========")
-
-# Use the data after removing exact duplicate rows
-conflict_columns = [
-    "vehicle_id",
-    "test_date",
-    "test_class_id",
-    "test_type",
-    "test_result",
-    "test_mileage",
-    "postcode_area",
-    "make",
-    "model",
-    "colour",
-    "fuel_type",
-    "cylinder_capacity",
-    "first_use_date",
-    "completed_date"
-]
-
-# Count how many distinct values each test ID has in each column
-variation = unique_rows.groupby("test_id")[conflict_columns].nunique(
-    dropna=False
-)
-
-# Count test IDs with more than one value in each column
-for column in conflict_columns:
-    count = (variation[column] > 1).sum()
-
-    print(f"{column}: {count:,} conflicting test IDs")
-
 print("\n========== CONFLICTING COLUMN ANALYSIS ==========")
 
 # Use the data after removing exact duplicate rows
@@ -313,6 +678,83 @@ for column in conflict_columns:
     count = (variation[column] > 1).sum()
 
     print(f"{column}: {count:,} conflicting test IDs")
+
+print("\n========== CORE DATA CONFLICT ANALYSIS ==========")
+
+unique_results = results.drop_duplicates()
+
+core_columns = [
+    "test_date",
+    "test_class_id",
+    "test_type",
+    "test_result",
+    "test_mileage",
+    "completed_date"
+]
+conflict_counts = (
+    unique_results
+    .groupby("test_id")[core_columns]
+    .nunique(dropna=False)
+)
+
+core_conflicts = conflict_counts[
+    (conflict_counts > 1).any(axis=1)
+]
+
+print("Unique test IDs:", conflict_counts.shape[0])
+print("Test IDs with core data conflicts:", len(core_conflicts))
+
+print("\nConflicts by core column:")
+print((conflict_counts > 1).sum().sort_values(ascending=False))
+
+print("\nExamples of core conflicts:")
+example_ids = core_conflicts.head(5).index
+
+print(
+    unique_results[
+        unique_results["test_id"].isin(example_ids)
+    ][["test_id"] + core_columns].to_string(index=False)
+)
+print("\n========== FULL TEST CLASS DISTRIBUTION ==========")
+
+class_distribution = (
+    unique_results
+    .groupby("test_class_id")
+    .agg(
+        total_records=("test_id", "size"),
+        unique_test_ids=("test_id", "nunique")
+    )
+    .sort_index()
+)
+
+print("\n========== CLASS 4 DATA QUALITY CHECK ==========")
+
+class_4 = unique_results[
+    unique_results["test_class_id"] == "4"
+].copy()
+
+class_4_conflicts = (
+    class_4.groupby("test_id")[core_columns]
+    .nunique(dropna=False)
+)
+
+class_4_conflicts = class_4_conflicts[
+    (class_4_conflicts > 1).any(axis=1)
+]
+
+print("Class 4 records:", len(class_4))
+print("Unique Class 4 test IDs:", class_4["test_id"].nunique())
+print("Class 4 test IDs with core conflicts:", len(class_4_conflicts))
+
+print("\nConflicts by column:")
+print(
+    (class_4.groupby("test_id")[core_columns]
+     .nunique(dropna=False) > 1)
+    .sum()
+    .sort_values(ascending=False)
+)
+
+print(class_distribution.to_string())
 print("\n========== TEST CLASS CONFLICT INVESTIGATION ==========")
 
 # Find test IDs with multiple test classes
