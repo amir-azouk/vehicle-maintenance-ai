@@ -938,3 +938,42 @@ print(
     "Duplicate failure entries removed for comparison:",
     len(class_4_failures) - len(class_4_failures_unique)
 )
+
+
+print("\n========== CLASS 4 MOST COMMON DEFECTS ==========")
+
+# Add vehicle-group descriptions to the existing decoded defect records
+class_4_failures_decoded = class_4_failures_unique.merge(
+    groups[
+        ["test_item_id", "test_class_id", "item_name"]
+    ],
+    on=["test_item_id", "test_class_id"],
+    how="left",
+    validate="many_to_one"
+)
+
+# Count the most common defects
+common_defects = (
+    class_4_failures_decoded
+    .groupby(
+        ["rfr_id", "rfr_desc", "rfr_deficiency_category", "item_name"],
+        dropna=False
+    )
+    .size()
+    .reset_index(name="record_count")
+    .sort_values("record_count", ascending=False)
+)
+
+print("\nTop 30 most common defects:")
+print(common_defects.head(30).to_string(index=False))
+
+print(
+    "\nNumber of distinct defect descriptions:",
+    class_4_failures_decoded["rfr_desc"].nunique()
+)
+
+print("\nDefect records by deficiency category:")
+print(
+    class_4_failures_decoded["rfr_deficiency_category"]
+    .value_counts(dropna=False)
+)
