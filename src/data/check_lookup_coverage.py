@@ -753,6 +753,55 @@ print(
     .sum()
     .sort_values(ascending=False)
 )
+print("\n========== CLASS 4 MILEAGE CONFLICT INVESTIGATION ==========")
+
+mileage_conflict_ids = class_4_conflicts[
+    class_4_conflicts["test_mileage"] > 1
+].index
+
+mileage_conflict_examples = class_4[
+    class_4["test_id"].isin(mileage_conflict_ids)
+]
+
+print("Mileage-conflicting test IDs:", len(mileage_conflict_ids))
+
+print("\nFirst 20 examples:")
+print(
+    mileage_conflict_examples[
+        ["test_id", "make", "model", "test_date", "test_mileage"]
+    ]
+    .sort_values("test_id")
+    .head(20)
+    .to_string(index=False)
+)
+print("\n========== CLASS 4 MILEAGE QUALITY BREAKDOWN ==========")
+
+mileage_stats = (
+    class_4.groupby("test_id")["test_mileage"]
+    .agg(
+        unique_values=lambda x: x.nunique(),
+        has_missing=lambda x: x.isna().any(),
+        all_missing=lambda x: x.isna().all()
+    )
+)
+
+multiple_readings = mileage_stats[
+    mileage_stats["unique_values"] > 1
+]
+
+mixed_missing = mileage_stats[
+    mileage_stats["has_missing"]
+    & ~mileage_stats["all_missing"]
+]
+
+all_missing = mileage_stats[
+    mileage_stats["all_missing"]
+]
+
+print("Test IDs with multiple distinct mileage readings:", len(multiple_readings))
+print("Test IDs with both missing and recorded mileage:", len(mixed_missing))
+print("Test IDs with entirely missing mileage:", len(all_missing))
+print("Total unique Class 4 test IDs:", len(mileage_stats))
 
 print(class_distribution.to_string())
 print("\n========== TEST CLASS CONFLICT INVESTIGATION ==========")
