@@ -888,3 +888,53 @@ if not unique_conflict_failures.empty:
         ][["test_id", "rfr_id", "rfr_type_code"]]
         .to_string(index=False)
     )
+
+
+print("\n========== CLASS 4 FAILURE LABEL DISTRIBUTION ==========")
+
+# Keep only failure records confidently linked to Class 4
+class_4_failures = decoded[
+    (decoded["test_class_id"] == "4")
+    & (decoded["_merge"] == "both")
+].copy()
+
+print("Total Class 4 failure records:", len(class_4_failures))
+print(
+    "Unique Class 4 test IDs:",
+    class_4_failures["test_id"].nunique()
+)
+
+# Count the original records by failure-record type
+print("\nFailure-record types (including duplicates):")
+print(
+    class_4_failures["rfr_type_code"]
+    .value_counts(dropna=False)
+)
+
+# Remove exact duplicate failure entries for comparison
+deduplication_columns = [
+    "test_id",
+    "rfr_id",
+    "rfr_type_code",
+    "mot_test_rfr_location_type_id",
+    "completed_date"
+]
+
+class_4_failures_unique = class_4_failures.drop_duplicates(
+    subset=deduplication_columns
+)
+
+print("\nFailure-record types (after exact duplicate removal):")
+print(
+    class_4_failures_unique["rfr_type_code"]
+    .value_counts(dropna=False)
+)
+
+print(
+    "\nUnique failure entries:",
+    len(class_4_failures_unique)
+)
+print(
+    "Duplicate failure entries removed for comparison:",
+    len(class_4_failures) - len(class_4_failures_unique)
+)
