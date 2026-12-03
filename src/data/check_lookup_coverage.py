@@ -23,19 +23,13 @@ results = pd.read_csv(
     results_path,
     sep=",",
     escapechar="\\",
-    dtype={
-        "test_id": "string",
-        "test_class_id": "string"
-    }
+    dtype="string"
 )
 
 failures = pd.read_csv(
     failures_path,
     sep=",",
-    dtype={
-        "test_id": "string",
-        "rfr_id": "string"
-    }
+    dtype="string"
 )
 
 print("\n========== REPEATED HEADER INVESTIGATION ==========")
