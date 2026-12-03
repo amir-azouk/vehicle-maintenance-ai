@@ -36,6 +36,16 @@ for month in range(1, 13):
     # Count completely identical failure records
     exact_duplicate_rows = failures.duplicated().sum()
 
+    # Count rows identical to the immediately preceding row
+    consecutive_duplicate_rows = (
+        failures.eq(failures.shift()).all(axis=1).sum()
+    )
+
+    # Count duplicate occurrences that are not immediately consecutive
+    non_consecutive_duplicate_rows = (
+        exact_duplicate_rows - consecutive_duplicate_rows
+    )
+
     # Remove exact duplicates temporarily
     unique_failure_rows = failures.drop_duplicates()
 
@@ -46,7 +56,9 @@ for month in range(1, 13):
         "total_rows": total_rows,
         "unique_test_ids": unique_test_ids,
         "unique_defect_rows": unique_defect_rows,
-        "exact_duplicate_rows": exact_duplicate_rows
+        "exact_duplicate_rows": exact_duplicate_rows,
+        "consecutive_duplicate_rows": consecutive_duplicate_rows,
+        "non_consecutive_duplicate_rows": non_consecutive_duplicate_rows
     })
 
     del failures
