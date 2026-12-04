@@ -1,0 +1,157 @@
+
+from pathlib import Path
+
+import pandas as pd
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+RESULTS_PATH = (
+    PROJECT_ROOT
+    / "data/raw/MOT testing data results (2024)/test_result_202401.csv"
+)
+
+FAILURES_PATH = (
+    PROJECT_ROOT
+    / "data/raw/MOT Testing data failure item (2024)/test_item_202401.csv"
+)
+
+LOOKUP_PATH = (
+    PROJECT_ROOT
+    / "data/raw/MOT lookup tables/item_detail.csv"
+)
+
+
+def main():
+    print("Loading January 2024 data...")
+
+    results = pd.read_csv(
+        RESULTS_PATH,
+        sep=",",
+        escapechar="\\",
+        dtype="string",
+    )
+
+    failures = pd.read_csv(
+        FAILURES_PATH,
+        sep=",",
+        dtype="string",
+    )
+
+    lookup = pd.read_csv(
+        LOOKUP_PATH,
+        sep="|",
+        dtype="string",
+    )
+
+    # Remove repeated header rows found in the bulk files.
+    results = results[
+        results["test_id"] != "test_id"
+    ].copy()
+
+    failures = failures[
+        failures["test_id"] != "test_id"
+    ].copy()
+
+    print(f"Results rows: {len(results):,}")
+    print(f"Failure-item rows: {len(failures):,}")
+
+    # Remove exact duplicate result rows.
+    results = results.drop_duplicates()
+
+    # Keep only test IDs with one consistent result record.
+    result_counts = results.groupby("test_id").size()
+    consistent_ids = result_counts[result_counts == 1].index
+
+    results = results[
+        results["test_id"].isin(consistent_ids)
+    ].copy()
+
+    # Restrict the analysis to Class 4 vehicles.
+    class_4_results = results[
+        results["test_class_id"] == "4"
+    ].copy()
+
+    print(f"\nClass 4 result records: {len(class_4_results):,}")
+
+    # Link failure items to their MOT test results.
+    class_4_failures = failures.merge(
+        class_4_results[
+            ["test_id", "test_class_id", "test_result"]
+        ],
+        on="test_id",
+        how="inner",
+        validate="many_to_one",
+    )
+
+    # Remove repeated failure-item records using the
+    # provisional deduplication key used in the earlier audit.
+    deduplication_columns = [
+        "test_id",
+        "rfr_id",
+        "rfr_type_code",
+        "mot_test_rfr_location_type_id",
+        "completed_date",
+    ]
+
+    class_4_failures = class_4_failures.drop_duplicates(
+        subset=deduplication_columns
+    )
+
+    # Attach the defect descriptions and categories.
+    class_4_failures = class_4_failures.merge(
+        lookup[
+            [
+                "rfr_id",
+                "test_class_id",
+                "rfr_deficiency_category",
+                "rfr_desc",
+            ]
+        ],
+        on=["rfr_id", "test_class_id"],
+        how="left",
+        validate="many_to_one",
+    )
+
+    print(
+        f"Unique Class 4 failure-item records: "
+        f"{len(class_4_failures):,}"
+    )
+
+    print("\n1. Failure-item type distribution:")
+    print(
+        class_4_failures["rfr_type_code"]
+        .value_counts(dropna=False)
+        .sort_index()
+    )
+
+    print("\n2. Failure-item types by overall MOT outcome:")
+    print(
+        pd.crosstab(
+            class_4_failures["test_result"],
+            class_4_failures["rfr_type_code"],
+            margins=True,
+        )
+    )
+
+    print("\n3. Failure-item types by defect category:")
+    print(
+        pd.crosstab(
+            class_4_failures["rfr_deficiency_category"],
+            class_4_failures["rfr_type_code"],
+            margins=True,
+        )
+    )
+
+    print("\n4. Missing lookup descriptions:")
+    print(
+        class_4_failures[
+            "rfr_deficiency_category"
+        ].isna().sum()
+    )
+
+    print("\nAudit complete.")
+
+
+if __name__ == "__main__":
+    main()
