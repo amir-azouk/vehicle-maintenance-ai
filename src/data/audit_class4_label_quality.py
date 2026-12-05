@@ -55,6 +55,20 @@ def main():
 
     print(f"Results rows: {len(results):,}")
     print(f"Failure-item rows: {len(failures):,}")
+    
+    target_test_id = "777978475"
+
+    print("\nOriginal results record for test 777978475:")
+    print(
+        results[results["test_id"] == target_test_id]
+        .to_string(index=False)
+    )
+
+    print("\nOriginal failure-item records for test 777978475:")
+    print(
+        failures[failures["test_id"] == target_test_id]
+        .to_string(index=False)
+    )
 
     # Remove exact duplicate result rows.
     results = results.drop_duplicates()
