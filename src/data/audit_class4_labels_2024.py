@@ -117,6 +117,8 @@ def main():
         )
 
         # Attach official defect descriptions and categories.
+        # The merge indicator identifies whether each record
+        # successfully matched the lookup table.
         class_4_failures = class_4_failures.merge(
             lookup[
                 [
@@ -129,7 +131,66 @@ def main():
             on=["rfr_id", "test_class_id"],
             how="left",
             validate="many_to_one",
+            indicator=True,
         )
+
+        # Identify records with no matching lookup entry.
+        unmatched_lookup = class_4_failures[
+            class_4_failures["_merge"] == "left_only"
+        ]
+
+        # Identify records that matched the lookup table
+        # but have no recorded deficiency category.
+        missing_categories = class_4_failures[
+            (class_4_failures["_merge"] == "both")
+            & (class_4_failures["rfr_deficiency_category"].isna())
+        ]
+
+        # Report unmatched lookup records.
+        if not unmatched_lookup.empty:
+            print(
+                f"\nWARNING: {len(unmatched_lookup):,} "
+                "records have no matching lookup entry."
+            )
+
+            print("\nUnmatched records by RFR ID:")
+            print(
+                unmatched_lookup["rfr_id"]
+                .value_counts(dropna=False)
+                .head(20)
+            )
+
+            print("\nUnmatched RFR and test class combinations:")
+            print(
+                unmatched_lookup[
+                    ["rfr_id", "test_class_id"]
+                ]
+                .value_counts(dropna=False)
+                .head(20)
+            )
+
+            print("\nUnmatched records by failure-item type:")
+            print(
+                unmatched_lookup["rfr_type_code"]
+                .value_counts(dropna=False)
+            )
+
+        # Report matched records with missing categories.
+        if not missing_categories.empty:
+            print(
+                f"\nWARNING: {len(missing_categories):,} "
+                "matched records have no deficiency category."
+            )
+
+            print(
+                "\nMatched records with missing categories by RFR ID:"
+            )
+
+            print(
+                missing_categories["rfr_id"]
+                .value_counts(dropna=False)
+                .head(20)
+            )
 
         # Count failure-item types against overall MOT outcomes.
         outcome_counts = (
@@ -186,6 +247,8 @@ def main():
                     "rfr_deficiency_category"
                 ].isna().sum()
             ),
+            "unmatched_lookup_records": len(unmatched_lookup),
+            "matched_missing_categories": len(missing_categories),
         })
 
         print(
@@ -206,6 +269,16 @@ def main():
         print(
             f"P items with overall fail: "
             f"{monthly_summary[-1]['P_items_with_fail']:,}"
+        )
+
+        print(
+            f"Unmatched lookup records: "
+            f"{len(unmatched_lookup):,}"
+        )
+
+        print(
+            f"Matched records with missing categories: "
+            f"{len(missing_categories):,}"
         )
 
     # Combine the monthly results.
