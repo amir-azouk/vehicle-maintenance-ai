@@ -55,6 +55,73 @@ def main():
 
     print(f"Results rows: {len(results):,}")
     print(f"Failure-item rows: {len(failures):,}")
+
+    target_vehicle_id = "636592604"
+
+    vehicle_history = results[
+        results["vehicle_id"] == target_vehicle_id
+    ].copy()
+
+    print("\nAll January 2024 tests for this vehicle:")
+    print(
+        vehicle_history[
+            [
+                "test_id",
+                "test_date",
+                "test_type",
+                "test_result",
+                "test_mileage",
+                "completed_date",
+            ]
+        ].sort_values("test_date").to_string(index=False)
+    )
+
+    print("\nSearching all 2024 results files for this vehicle...")
+
+    results_folder = (
+        PROJECT_ROOT / "data/raw/MOT testing data results (2024)"
+    )
+
+    history_records = []
+
+    columns_to_read = [
+        "test_id",
+        "vehicle_id",
+        "test_date",
+        "test_type",
+        "test_result",
+        "test_mileage",
+        "completed_date",
+    ]
+
+    for file_path in sorted(results_folder.glob("test_result_*.csv")):
+        for chunk in pd.read_csv(
+            file_path,
+            sep=",",
+            escapechar="\\",
+            dtype="string",
+            usecols=columns_to_read,
+            chunksize=500_000,
+        ):
+            matching = chunk[
+                chunk["vehicle_id"] == target_vehicle_id
+            ]
+
+            if not matching.empty:
+                history_records.append(matching)
+
+    if history_records:
+        full_history = pd.concat(history_records, ignore_index=True)
+        full_history = full_history.drop_duplicates()
+
+        print("\nFull 2024 test history:")
+        print(
+            full_history.sort_values("test_date")
+            .to_string(index=False)
+        )
+    else:
+        print("No matching records found.")
+
     
     target_test_id = "777978475"
 
