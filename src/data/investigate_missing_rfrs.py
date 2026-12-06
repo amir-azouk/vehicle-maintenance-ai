@@ -9,9 +9,19 @@ FAILURES_DIR = (
     / "data/raw/MOT Testing data failure item (2024)"
 )
 
+RESULTS_DIR = (
+    PROJECT_ROOT
+    / "data/raw/MOT testing data results (2024)"
+)
+
 LOOKUP_PATH = (
     PROJECT_ROOT
     / "data/raw/MOT lookup tables/item_detail.csv"
+)
+
+OUTPUT_PATH = (
+    PROJECT_ROOT
+    / "data/processed/missing_rfr_vehicle_classes_2024.csv"
 )
 
 MISSING_RFR_IDS = [
@@ -22,92 +32,192 @@ MISSING_RFR_IDS = [
 
 
 def main():
-    print("Loading lookup table...")
+    print("Loading lookup table...", flush=True)
+
     lookup = pd.read_csv(
         LOOKUP_PATH,
         sep="|",
-        dtype="string"
+        dtype="string",
+        usecols=["rfr_id", "test_class_id"]
     )
 
-    print("\nChecking lookup coverage:")
+    print("\nExisting lookup definitions:", flush=True)
+
     for rfr_id in MISSING_RFR_IDS:
         matches = lookup[lookup["rfr_id"] == rfr_id]
 
-        print(
-            f"RFR {rfr_id}: "
-            f"{len(matches)} lookup records"
-        )
+        if not matches.empty:
+            classes = sorted(
+                matches["test_class_id"].dropna().unique()
+            )
+            print(f"RFR {rfr_id}: Classes {classes}", flush=True)
+        else:
+            print(f"RFR {rfr_id}: No lookup definitions", flush=True)
 
-    monthly_records = []
+    monthly_summaries = []
 
     for month in range(1, 13):
         month_str = f"{month:02d}"
-        file_path = (
-            FAILURES_DIR
-            / f"test_item_2024{month_str}.csv"
+
+        failures_path = (
+            FAILURES_DIR / f"test_item_2024{month_str}.csv"
         )
 
-        print(f"\nProcessing {month_str}/2024...")
+        results_path = (
+            RESULTS_DIR / f"test_result_2024{month_str}.csv"
+        )
 
-        failures = pd.read_csv(
-            file_path,
+        print(
+            f"\nProcessing {month_str}/2024...",
+            flush=True
+        )
+
+        # Load only the two columns needed to map test IDs to classes.
+        results = pd.read_csv(
+            results_path,
             sep=",",
-            dtype="string"
+            escapechar="\\",
+            dtype="string",
+            usecols=["test_id", "test_class_id"]
         )
 
-        # Remove repeated header rows.
-        failures = failures[
-            failures["test_id"] != "test_id"
-        ].copy()
+        results = results[
+            results["test_id"] != "test_id"
+        ].dropna(subset=["test_id"]).copy()
 
-        missing = failures[
-            failures["rfr_id"].isin(MISSING_RFR_IDS)
-        ].copy()
+        class_mapping = results.drop_duplicates()
 
-        missing["month"] = month_str
-        monthly_records.append(missing)
+        # Identify test IDs associated with more than one class.
+        class_counts = (
+            class_mapping.groupby("test_id")["test_class_id"]
+            .nunique()
+        )
 
-        print(f"Matching records: {len(missing)}")
+        ambiguous_ids = class_counts[
+            class_counts > 1
+        ].index
 
-    all_missing = pd.concat(
-        monthly_records,
-        ignore_index=True
+        print(
+            f"Ambiguous test IDs: {len(ambiguous_ids):,}",
+            flush=True
+        )
+
+        class_mapping = class_mapping[
+            ~class_mapping["test_id"].isin(ambiguous_ids)
+        ].drop_duplicates(subset="test_id")
+
+        print(
+            "Reading failure records in chunks...",
+            flush=True
+        )
+
+        monthly_counts = {}
+
+        chunks = pd.read_csv(
+            failures_path,
+            sep=",",
+            dtype="string",
+            usecols=[
+                "test_id",
+                "rfr_id",
+                "rfr_type_code"
+            ],
+            chunksize=500_000
+        )
+
+        for chunk_number, chunk in enumerate(chunks, start=1):
+
+            # Remove repeated headers.
+            chunk = chunk[
+                chunk["test_id"] != "test_id"
+            ]
+
+            # Filter before performing the merge.
+            chunk = chunk[
+                chunk["rfr_id"].isin(MISSING_RFR_IDS)
+            ].copy()
+
+            if chunk.empty:
+                continue
+
+            chunk = chunk.merge(
+                class_mapping,
+                on="test_id",
+                how="left",
+                validate="many_to_one"
+            )
+
+            counts = (
+                chunk.groupby(
+                    ["rfr_id", "test_class_id", "rfr_type_code"],
+                    dropna=False
+                )
+                .size()
+            )
+
+            for key, count in counts.items():
+                monthly_counts[key] = (
+                    monthly_counts.get(key, 0) + count
+                )
+
+            print(
+                f"  Processed chunk {chunk_number:,}",
+                flush=True
+            )
+
+        for (rfr_id, vehicle_class, item_type), count in monthly_counts.items():
+            monthly_summaries.append({
+                "month": month_str,
+                "rfr_id": rfr_id,
+                "test_class_id": vehicle_class,
+                "rfr_type_code": item_type,
+                "records": count
+            })
+
+        print(
+            f"Finished {month_str}/2024. "
+            f"Matching records: {sum(monthly_counts.values()):,}",
+            flush=True
+        )
+
+    summary = pd.DataFrame(monthly_summaries)
+
+    if summary.empty:
+        print("\nNo matching records found.", flush=True)
+        return
+
+    summary = summary.sort_values(
+        ["rfr_id", "test_class_id", "month"]
     )
 
-    print("\nRecords by month and RFR ID:")
-    monthly_summary = (
-        all_missing
-        .groupby(["month", "rfr_id", "rfr_type_code"])
-        .size()
-        .reset_index(name="records")
+    print("\nRecords by RFR ID and vehicle class:", flush=True)
+
+    class_summary = (
+        summary.groupby(
+            ["rfr_id", "test_class_id"],
+            dropna=False
+        )["records"]
+        .sum()
+        .reset_index()
+        .sort_values(
+            ["rfr_id", "records"],
+            ascending=[True, False]
+        )
     )
 
-    print(monthly_summary.to_string(index=False))
+    print(class_summary.to_string(index=False), flush=True)
 
-    print("\nTotal records by RFR ID:")
-    rfr_summary = (
-        all_missing
-        .groupby("rfr_id")
-        .size()
-        .reset_index(name="records")
-        .sort_values("records", ascending=False)
-    )
-
-    print(rfr_summary.to_string(index=False))
-
-    output_path = (
-        PROJECT_ROOT
-        / "data/processed/missing_rfr_investigation_2024.csv"
-    )
-
-    output_path.parent.mkdir(
+    OUTPUT_PATH.parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    monthly_summary.to_csv(output_path, index=False)
+    summary.to_csv(OUTPUT_PATH, index=False)
 
-    print(f"\nMonthly investigation saved to: {output_path}")
+    print(
+        f"\nInvestigation saved to: {OUTPUT_PATH}",
+        flush=True
+    )
 
 
 if __name__ == "__main__":
