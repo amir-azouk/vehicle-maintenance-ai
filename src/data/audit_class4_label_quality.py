@@ -18,7 +18,7 @@ FAILURES_PATH = (
 
 LOOKUP_PATH = (
     PROJECT_ROOT
-    / "data/raw/MOT lookup tables/item_detail.csv"
+    / "data/raw/item_detail_latest.csv"
 )
 
 
@@ -40,7 +40,7 @@ def main():
 
     lookup = pd.read_csv(
         LOOKUP_PATH,
-        sep="|",
+        sep=",",
         dtype="string",
     )
 

@@ -15,7 +15,7 @@ FAILURES_FOLDER = (
 )
 
 LOOKUP_PATH = (
-    PROJECT_ROOT / "data/raw/MOT lookup tables/item_detail.csv"
+    PROJECT_ROOT / "data/raw/item_detail_latest.csv"
 )
 
 OUTPUT_FOLDER = PROJECT_ROOT / "data/processed"
@@ -26,7 +26,7 @@ def main():
 
     lookup = pd.read_csv(
         LOOKUP_PATH,
-        sep="|",
+        sep=",",
         dtype="string",
     )
 
