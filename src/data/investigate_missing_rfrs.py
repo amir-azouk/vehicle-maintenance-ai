@@ -90,7 +90,7 @@ def main():
         # Identify test IDs associated with more than one class.
         class_counts = (
             class_mapping.groupby("test_id")["test_class_id"]
-            .nunique()
+            .nunique(dropna=False)
         )
 
         ambiguous_ids = class_counts[
