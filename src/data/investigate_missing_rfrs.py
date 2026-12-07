@@ -206,6 +206,21 @@ def main():
     )
 
     print(class_summary.to_string(index=False), flush=True)
+    
+    print("\nDecember RFR breakdown:", flush=True)
+
+    december_summary = summary[
+        (summary["month"] == "12")
+        & (summary["rfr_id"].isin([
+            "32133", "32134", "32135", "32136",
+            "32138", "32139", "32140", "32141", "32142"
+        ]))
+    ]
+
+    print(
+        december_summary.to_string(index=False),
+        flush=True
+    )
 
     OUTPUT_PATH.parent.mkdir(
         parents=True,
