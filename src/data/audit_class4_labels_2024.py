@@ -18,6 +18,10 @@ LOOKUP_PATH = (
     PROJECT_ROOT / "data/raw/item_detail_latest.csv"
 )
 
+ITEM_GROUP_PATH = (
+    PROJECT_ROOT / "data/raw/MOT lookup tables/item_group.csv"
+)
+
 OUTPUT_FOLDER = PROJECT_ROOT / "data/processed"
 
 
@@ -30,10 +34,31 @@ def main():
         dtype="string",
     )
 
+    print("Loading Class 4 inspection categories...")
+
+    item_groups = pd.read_csv(
+        ITEM_GROUP_PATH,
+        sep="|",
+        dtype="string",
+    )
+
+    root_categories = item_groups[
+        (item_groups["test_class_id"] == "4")
+        & (item_groups["parent_id"] == "0")
+    ][
+        ["test_item_id", "item_name"]
+    ].rename(
+        columns={
+            "test_item_id": "test_item_set_section_id",
+            "item_name": "component_category",
+        }
+    )
+
     monthly_outcomes = []
     monthly_categories = []
     monthly_summary = []
     monthly_unmatched = []
+    monthly_components = []
 
     deduplication_columns = [
         "test_id",
@@ -131,12 +156,22 @@ def main():
                     "test_class_id",
                     "rfr_deficiency_category",
                     "rfr_desc",
+                    "test_item_id",
+                    "test_item_set_section_id",
                 ]
             ],
             on=["rfr_id", "test_class_id"],
             how="left",
             validate="many_to_one",
             indicator=True,
+        )
+
+                # Attach the top-level Class 4 inspection category.
+        class_4_failures = class_4_failures.merge(
+            root_categories,
+            on="test_item_set_section_id",
+            how="left",
+            validate="many_to_one",
         )
 
         # Identify records with no matching lookup entry.
@@ -246,6 +281,25 @@ def main():
 
         category_counts["month"] = month
         monthly_categories.append(category_counts)
+        
+        # Count records by top-level inspection category.
+        component_counts = (
+            class_4_failures[
+                class_4_failures["component_category"].notna()
+            ]
+            .groupby(
+                [
+                    "test_item_set_section_id",
+                    "component_category",
+                ],
+                dropna=False,
+            )
+            .size()
+            .reset_index(name="records")
+        )
+
+        component_counts["month"] = month
+        monthly_components.append(component_counts)
 
         # Record monthly dataset quality statistics.
         monthly_summary.append({
@@ -317,6 +371,24 @@ def main():
     )
 
     summary_df = pd.DataFrame(monthly_summary)
+
+    components_df = pd.concat(
+        monthly_components,
+        ignore_index=True,
+    )
+
+    full_year_components_df = (
+        components_df
+        .groupby(
+            [
+                "test_item_set_section_id",
+                "component_category",
+            ],
+            as_index=False,
+        )["records"]
+        .sum()
+        .sort_values("records", ascending=False)
+    )
     
     if monthly_unmatched:
         unmatched_df = pd.concat(
@@ -358,6 +430,15 @@ def main():
     )
     unmatched_df.to_csv(
         OUTPUT_FOLDER / "class4_unmatched_lookup_records_2024.csv",
+        index=False,
+    )
+    components_df.to_csv(
+        OUTPUT_FOLDER / "class4_component_categories_monthly_2024.csv",
+        index=False,
+    )
+
+    full_year_components_df.to_csv(
+        OUTPUT_FOLDER / "class4_component_categories_2024.csv",
         index=False,
     )
 
