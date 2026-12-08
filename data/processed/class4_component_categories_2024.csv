@@ -1,0 +1,86 @@
+test_item_set_section_id,component_category,rfr_type_code,rfr_deficiency_category,records
+20449,Tyres,A,Dangerous,16314188
+20218,Suspension,A,Major,13204487
+20003,Brakes,A,Dangerous,8552208
+20003,Brakes,A,Major,6247593
+20218,Suspension,F,Major,4064217
+20158,"Lamps, reflectors and electrical equipment",F,Major,3825610
+10000,Non-component advisories,A,Pre-EU Directive,2992945
+20003,Brakes,F,Major,2546302
+20158,"Lamps, reflectors and electrical equipment",M,Minor,2474314
+20385,"Noise, emissions and leaks",A,Major,2350778
+20449,Tyres,F,Dangerous,2092003
+20310,"Body, chassis, structure",A,Major,2046704
+20147,Visibility,M,Minor,1802526
+20158,"Lamps, reflectors and electrical equipment",P,Major,1704108
+20147,Visibility,F,Major,1276789
+20310,"Body, chassis, structure",F,Major,1259680
+20158,"Lamps, reflectors and electrical equipment",A,Major,1231709
+20385,"Noise, emissions and leaks",F,Major,1169918
+20000,Identification of the vehicle,A,Major,1160144
+20003,Brakes,F,Dangerous,1021441
+20218,Suspension,M,Minor,878032
+20106,Steering,A,Major,761011
+20106,Steering,F,Major,716397
+20449,Tyres,F,Major,682967
+20449,Tyres,A,Major,657400
+20310,"Body, chassis, structure",M,Minor,641813
+20147,Visibility,P,Major,514965
+20448,Road Wheels,A,Major,490367
+20106,Steering,M,Minor,440790
+20366,Seat belts and supplementary restraint systems,F,Major,313262
+20218,Suspension,F,Dangerous,185280
+20366,Seat belts and supplementary restraint systems,A,Major,181607
+20366,Seat belts and supplementary restraint systems,A,Dangerous,157606
+20448,Road Wheels,F,Major,119717
+20000,Identification of the vehicle,F,Major,116735
+20385,"Noise, emissions and leaks",P,Major,98679
+20449,Tyres,M,Minor,80851
+20449,Tyres,P,Dangerous,80109
+20003,Brakes,M,Minor,78278
+20310,"Body, chassis, structure",F,Dangerous,57631
+20310,"Body, chassis, structure",P,Major,52531
+20449,Tyres,P,Major,45508
+20003,Brakes,P,Major,44282
+20218,Suspension,P,Major,40709
+20147,Visibility,A,Major,40288
+20106,Steering,F,Dangerous,34942
+20158,"Lamps, reflectors and electrical equipment",F,Dangerous,33750
+20003,Brakes,A,Minor,29810
+20366,Seat belts and supplementary restraint systems,P,Major,27513
+20448,Road Wheels,F,Dangerous,26859
+20003,Brakes,P,Dangerous,26489
+20385,"Noise, emissions and leaks",A,Dangerous,23600
+20000,Identification of the vehicle,P,Major,22137
+20448,Road Wheels,P,Major,19199
+20106,Steering,P,Major,15658
+20310,"Body, chassis, structure",A,Minor,14599
+20366,Seat belts and supplementary restraint systems,F,Dangerous,10978
+20106,Steering,A,Minor,9901
+20158,"Lamps, reflectors and electrical equipment",P,Dangerous,9884
+20385,"Noise, emissions and leaks",F,Dangerous,9856
+20310,"Body, chassis, structure",P,Dangerous,5111
+20218,Suspension,P,Dangerous,4796
+20147,Visibility,F,Dangerous,3824
+20218,Suspension,A,Dangerous,2674
+20448,Road Wheels,P,Dangerous,1878
+20431,Seat belt installation check,F,Major,1467
+20365,Speedometer and speed limiter,F,Major,1225
+20106,Steering,A,Dangerous,896
+20106,Steering,P,Dangerous,833
+20448,Road Wheels,A,Dangerous,739
+20365,Speedometer and speed limiter,M,Minor,628
+20422,Buses and coaches supplementary tests,F,Major,488
+20422,Buses and coaches supplementary tests,M,Minor,475
+20385,"Noise, emissions and leaks",P,Dangerous,445
+20431,Seat belt installation check,P,Major,265
+20147,Visibility,P,Dangerous,248
+20366,Seat belts and supplementary restraint systems,P,Dangerous,193
+20158,"Lamps, reflectors and electrical equipment",A,Minor,147
+20422,Buses and coaches supplementary tests,F,Dangerous,86
+5800,Items Not Tested,F,Major,77
+20422,Buses and coaches supplementary tests,A,Minor,73
+20449,Tyres,A,Minor,67
+20365,Speedometer and speed limiter,P,Major,34
+20422,Buses and coaches supplementary tests,P,Major,24
+20422,Buses and coaches supplementary tests,P,Dangerous,1

@@ -291,6 +291,8 @@ def main():
                 [
                     "test_item_set_section_id",
                     "component_category",
+                    "rfr_type_code",
+                    "rfr_deficiency_category",
                 ],
                 dropna=False,
             )
@@ -383,8 +385,11 @@ def main():
             [
                 "test_item_set_section_id",
                 "component_category",
+                "rfr_type_code",
+                "rfr_deficiency_category",
             ],
             as_index=False,
+            dropna=False,
         )["records"]
         .sum()
         .sort_values("records", ascending=False)
