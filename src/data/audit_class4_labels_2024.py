@@ -33,6 +33,7 @@ def main():
     monthly_outcomes = []
     monthly_categories = []
     monthly_summary = []
+    monthly_unmatched = []
 
     deduplication_columns = [
         "test_id",
@@ -103,6 +104,10 @@ def main():
                     "test_id",
                     "test_class_id",
                     "test_result",
+                    "test_date",
+                    "make",
+                    "model",
+                    
                 ]
             ],
             on="test_id",
@@ -145,6 +150,25 @@ def main():
             (class_4_failures["_merge"] == "both")
             & (class_4_failures["rfr_deficiency_category"].isna())
         ]
+                # Preserve records that could not be matched to the lookup.
+        if not unmatched_lookup.empty:
+            unmatched_records = unmatched_lookup[
+                [
+                    "test_id",
+                    "test_date",
+                    "make",
+                    "model",
+                    "test_class_id",
+                    "test_result",
+                    "rfr_id",
+                    "rfr_type_code",
+                    "mot_test_rfr_location_type_id",
+                    "dangerous_mark",
+                ]
+            ].copy()
+
+            unmatched_records["month"] = month
+            monthly_unmatched.append(unmatched_records)
 
         # Report unmatched lookup records.
         if not unmatched_lookup.empty:
@@ -293,6 +317,28 @@ def main():
     )
 
     summary_df = pd.DataFrame(monthly_summary)
+    
+    if monthly_unmatched:
+        unmatched_df = pd.concat(
+            monthly_unmatched,
+            ignore_index=True,
+        )
+    else:
+        unmatched_df = pd.DataFrame(
+            columns=[
+                "test_id",
+                "test_date",
+                "make",
+                "model",
+                "test_class_id",
+                "test_result",
+                "rfr_id",
+                "rfr_type_code",
+                "mot_test_rfr_location_type_id",
+                "dangerous_mark",
+                "month",
+            ]
+        )
 
     OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
 
@@ -308,6 +354,10 @@ def main():
 
     summary_df.to_csv(
         OUTPUT_FOLDER / "class4_label_summary_2024.csv",
+        index=False,
+    )
+    unmatched_df.to_csv(
+        OUTPUT_FOLDER / "class4_unmatched_lookup_records_2024.csv",
         index=False,
     )
 
