@@ -59,6 +59,7 @@ def main():
     monthly_summary = []
     monthly_unmatched = []
     monthly_components = []
+    monthly_rfr_diagnostics = []
 
     deduplication_columns = [
         "test_id",
@@ -303,6 +304,29 @@ def main():
         component_counts["month"] = month
         monthly_components.append(component_counts)
 
+        # Investigate individual RFR definitions and their
+        # relationship with recorded MOT item types.
+        rfr_diagnostics = (
+            class_4_failures[
+                class_4_failures["component_category"].notna()
+            ]
+            .groupby(
+                [
+                    "rfr_id",
+                    "rfr_desc",
+                    "component_category",
+                    "rfr_type_code",
+                    "rfr_deficiency_category",
+                ],
+                dropna=False,
+            )
+            .size()
+            .reset_index(name="records")
+        )
+
+        rfr_diagnostics["month"] = month
+        monthly_rfr_diagnostics.append(rfr_diagnostics)
+
         # Record monthly dataset quality statistics.
         monthly_summary.append({
             "month": month,
@@ -379,6 +403,28 @@ def main():
         ignore_index=True,
     )
 
+    rfr_diagnostics_df = pd.concat(
+        monthly_rfr_diagnostics,
+        ignore_index=True,
+    )
+
+    # Combine monthly counts into full-year RFR frequencies.
+    rfr_diagnostics_df = (
+        rfr_diagnostics_df
+        .groupby(
+            [
+                "rfr_id",
+                "rfr_desc",
+                "component_category",
+                "rfr_type_code",
+                "rfr_deficiency_category",
+            ],
+            dropna=False,
+            as_index=False,
+        )["records"]
+        .sum()
+    )
+
     full_year_components_df = (
         components_df
         .groupby(
@@ -441,10 +487,13 @@ def main():
         OUTPUT_FOLDER / "class4_component_categories_monthly_2024.csv",
         index=False,
     )
-
     full_year_components_df.to_csv(
         OUTPUT_FOLDER / "class4_component_categories_2024.csv",
         index=False,
+    )
+    rfr_diagnostics_df.to_csv(
+    OUTPUT_FOLDER / "class4_rfr_type_diagnostics_2024.csv",
+    index=False,
     )
 
     print("\nFull-year audit summary:")
