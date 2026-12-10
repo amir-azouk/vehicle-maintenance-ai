@@ -130,6 +130,7 @@ def main():
                     "test_id",
                     "test_class_id",
                     "test_result",
+                    "test_type",
                     "test_date",
                     "make",
                     "model",
@@ -318,11 +319,15 @@ def main():
                     "rfr_type_code",
                     "rfr_deficiency_category",
                     "test_result",
+                    "test_type",
                 ],
                 dropna=False,
             )
-            .size()
-            .reset_index(name="records")
+            .agg(
+                records=("test_id", "size"),
+                unique_tests=("test_id", "nunique"),
+            )
+            .reset_index()
         )
 
         rfr_diagnostics["month"] = month
@@ -420,10 +425,11 @@ def main():
                 "rfr_type_code",
                 "rfr_deficiency_category",
                 "test_result",
+                "test_type",
             ],
             dropna=False,
             as_index=False,
-        )["records"]
+        )[["records", "unique_tests"]]
         .sum()
     )
 
@@ -494,8 +500,8 @@ def main():
         index=False,
     )
     rfr_diagnostics_df.to_csv(
-    OUTPUT_FOLDER / "class4_rfr_type_diagnostics_2024.csv",
-    index=False,
+        OUTPUT_FOLDER / "class4_rfr_type_diagnostics_2024.csv",
+        index=False,
     )
 
     print("\nFull-year audit summary:")
