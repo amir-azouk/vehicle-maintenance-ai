@@ -317,6 +317,7 @@ def main():
                     "component_category",
                     "rfr_type_code",
                     "rfr_deficiency_category",
+                    "test_result",
                 ],
                 dropna=False,
             )
@@ -418,6 +419,7 @@ def main():
                 "component_category",
                 "rfr_type_code",
                 "rfr_deficiency_category",
+                "test_result",
             ],
             dropna=False,
             as_index=False,
