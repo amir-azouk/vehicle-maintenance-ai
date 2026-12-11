@@ -1,0 +1,1818 @@
+rfr_id,rfr_desc,component_category,records,unique_tests
+10001,Nail in tyre,Non-component advisories,742931,707042
+10002,Spare tyre defective,Non-component advisories,27113,27111
+10003,Child Seat fitted not allowing full inspection of adult belt,Non-component advisories,911971,796202
+10004,Fuel Pipe/s corroded,Non-component advisories,87829,87617
+10005,Coolant leak,Non-component advisories,98274,98238
+10006,Non obligatory mirror damaged,Non-component advisories,29510,29378
+10012,Mudguard insecure,Non-component advisories,1636,1497
+10013,Chain guard missing,Non-component advisories,30,30
+10019,Play in steering rack inner joint(s),Non-component advisories,665973,613970
+10020,Towball/hitch not fitted at time of test,Non-component advisories,9428,9428
+10021,Items removed from drivers view prior to test,Non-component advisories,269615,269181
+10022,Vehicles internal headlight adjuster altered to recheck lights,Non-component advisories,76221,76117
+10023,Standard fitment seat belt missing,Non-component advisories,1914,1754
+10024,Wheel/tyre protruding beyond wheel arch,Non-component advisories,4645,3565
+10025,Gearbox mounting defective,Non-component advisories,33425,33293
+10027,Passenger seat(s) missing at time of test,Non-component advisories,32430,30742
+30001,across an axle,Brakes,869,809
+30002,across an axle,Brakes,93232,92198
+30003,more than 50% across an axle,Brakes,57,57
+30004,across an axle by more than 50%,Brakes,11707,11693
+30005,efficiency below requirements,Brakes,143,143
+30006,efficiency below requirements,Brakes,54052,54052
+30007,efficiency below requirements,Brakes,2485,2485
+30008,efficiency less than 50% of the required value,Brakes,10,10
+30009,efficiency less than 50% of the required value,Brakes,4020,4020
+30010,efficiency less than 50% of the required value,Brakes,307,307
+30011,efficiency below requirements,Brakes,778,778
+30012,efficiency below requirements,Brakes,361933,361933
+30013,efficiency below requirements,Brakes,11824,11824
+30014,efficiency below requirements,Brakes,1256,1256
+30015,efficiency less than 50% of the required value,Brakes,330,330
+30016,efficiency less than 50% of the required value,Brakes,92454,92454
+30017,efficiency less than 50% of the required value,Brakes,5239,5239
+30019,on a single line braking system imbalanced across an axle,Brakes,147,147
+30050,not tested,Items Not Tested,11,11
+30051,not tested,Items Not Tested,25,25
+30053,not tested,Items Not Tested,33,33
+30055,not tested,Items Not Tested,8,8
+30200,insecure,Identification of the vehicle,41612,40555
+30201,missing,Identification of the vehicle,5327,4993
+30202,inscription illegible,Identification of the vehicle,1174828,1067860
+30203,inscription missing,Identification of the vehicle,1782,1680
+30204,incorrect,Identification of the vehicle,4502,3031
+30205,does not conform to the specified requirements,Identification of the vehicle,70495,47855
+30206,not displayed,Identification of the vehicle,96,94
+30207,incomplete,Identification of the vehicle,48,48
+30208,not legible,Identification of the vehicle,166,148
+30209,obviously falsified,Identification of the vehicle,22,16
+30210,pivot excessively tight,Brakes,138,135
+30211,pivot has excessive wear or free play,Brakes,1164,1164
+30212,has insufficient reserve travel,Brakes,11917,11905
+30213,not releasing correctly,Brakes,498,496
+30214,not releasing correctly and functionality of brakes affected,Brakes,671,665
+30215,anti-slip provision loose,Brakes,619,619
+30216,anti-slip provision missing,Brakes,19512,19512
+30217,anti-slip provision worn smooth,Brakes,80081,80069
+30218,pivot excessively tight,Brakes,654,650
+30219,pivot has excessive wear or free play,Brakes,3248,3237
+30220,has insufficient reserve travel,Brakes,41303,41217
+30221,not releasing correctly,Brakes,1401,1382
+30222,not releasing correctly and functionality of brakes affected,Brakes,678,660
+30223,has insufficient reserve pressure/vacuum to provide assistance for at least four more brake applications after the warning device has operated (or gauge shows an unsafe reading),Brakes,759,756
+30224,has insufficient reserve pressure/vacuum to provide assistance for at least two more brake applications after the warning device has operated (or gauge shows an unsafe reading),Brakes,130,128
+30225,stored air pressure or vacuum depletes when ancillary equipment is operated,Brakes,17,17
+30226,has excessive oil discharge,Brakes,11,11
+30227,pressure/vacuum build up too slow,Brakes,836,835
+30228,leaking,Brakes,1123,1115
+30229,defective or ineffective,Brakes,1360,1359
+30230,inoperative,Brakes,577,577
+30231,damaged and function impaired,Brakes,867,867
+30232,damaged and function impaired,Brakes,18,18
+30233,leaking,Brakes,97,97
+30234,leaking such that brake functionality is affected,Brakes,17,15
+30235,has an excessive discharge of oil,Brakes,20,20
+30236,inadequately mounted,Brakes,6,6
+30237,insecure,Brakes,2,2
+30238,malfunctioning or defective,Brakes,605,602
+30239,not identifying low pressure,Brakes,25,25
+30240,malfunctioning or defective,Brakes,1737,1735
+30241,not identifying low pressure,Brakes,20,20
+30242,damaged,Brakes,20,20
+30243,excessively worn,Brakes,39,38
+30244,fractured,Brakes,1,1
+30245,operating spindle insecure,Brakes,1,1
+30246,connection loose,Brakes,60,58
+30247,insecure,Brakes,16,16
+30248,malfunctioning,Brakes,54,54
+30249,leaking,Brakes,6,5
+30250,ratchet not holding correctly,Brakes,1818,1806
+30251,pivot obviously worn,Brakes,4489,4481
+30252,ratchet mechanism obviously worn,Brakes,4239,4236
+30253,pivot worn to the extent that the brake may inadvertently release,Brakes,271,271
+30254,ratchet mechanism worn to the extent that the brake may inadvertently release,Brakes,259,259
+30255,has excessive movement indicating incorrect adjustment,Brakes,64547,64502
+30256,defective so that it cannot be satisfactorily operated,Brakes,22619,22593
+30257,inoperative,Brakes,1927,1912
+30258,missing,Brakes,113,113
+30259,control defective so that it cannot be satisfactorily operated,Brakes,7567,7508
+30260,control inoperative,Brakes,3349,3322
+30261,control missing,Brakes,82,82
+30262,warning indicates a malfunction,Brakes,5201,5200
+30263,has minor corrosion,Brakes,10,10
+30264,has minor damage,Brakes,3,3
+30267,leaking,Brakes,36,36
+30268,inadequately mounted,Brakes,1,1
+30269,insecure,Brakes,3,3
+30270,damaged and function impaired,Brakes,9,9
+30271,has minor corrosion,Brakes,9,9
+30272,has minor damage,Brakes,8,8
+30273,heavily corroded,Brakes,98,96
+30275,leaking,Brakes,33,33
+30276,drain device not operating correctly,Brakes,15,15
+30277,drain device inoperative,Brakes,6,6
+30279,insecure,Brakes,3,3
+30280,defective or ineffective,Brakes,636,636
+30281,inoperative,Brakes,330,330
+30282,defective but brake still operating,Brakes,337,336
+30283,leaking,Brakes,478,473
+30284,insecure,Brakes,31,31
+30285,below minimum mark,Brakes,2085,2082
+30286,fluid level below minimum level,Brakes,19110,19107
+30287,fluid level significantly below minimum level,Brakes,1920,1920
+30288,fluid not visible,Brakes,485,485
+30289,cap missing,Brakes,1243,1243
+30290,significantly below minimum mark,Brakes,35839,35835
+30291,not visible,Brakes,923,923
+30292,warning lamp defective,Brakes,451,451
+30293,warning lamp illuminated,Brakes,9789,9789
+30294,warning lamp functioning incorrectly,Brakes,258,258
+30295,contaminated,Brakes,5517,5517
+30296,inadequately mounted,Brakes,28,27
+30297,insecure,Brakes,49,49
+30298,leaking,Brakes,1293,1272
+30299,leaking such that brake functionality is affected,Brakes,521,508
+30300,at imminent risk of failure or fracture,Brakes,7113,5981
+30301,connection leaking on an air braking system,Brakes,413,406
+30302,leaking on an air braking system,Brakes,2575,2534
+30303,connection leaking on a hydraulic braking system,Brakes,4875,4749
+30304,leaking on a hydraulic braking system,Brakes,26288,25729
+30305,excessively corroded,Brakes,2829265,1770419
+30306,excessively damaged,Brakes,13879,12515
+30307,inadequately clipped or supported,Brakes,16991,15046
+30308,likely to become detached or damaged,Brakes,3298,2953
+30309,damaged and likely to fail,Brakes,3000,2544
+30310,slightly chafed,Brakes,9543,8436
+30311,slightly damaged,Brakes,12373,9987
+30312,slightly twisted,Brakes,24219,22855
+30313,excessively chafed,Brakes,3470,3178
+30314,excessively damaged,Brakes,6049,5075
+30315,excessively stretched,Brakes,961,874
+30316,excessively twisted,Brakes,10824,10319
+30317,connection leaking on an air braking system,Brakes,238,231
+30318,leaking on an air braking system,Brakes,436,429
+30319,connection leaking on a hydraulic braking system,Brakes,3677,3548
+30320,leaking on a hydraulic braking system,Brakes,4973,4826
+30321,bulging under pressure,Brakes,1192,1006
+30322,porous,Brakes,319,241
+30324,less than 1.5 mm thick,Brakes,19475,17060
+30325,contaminated,Brakes,406,384
+30326,incorrectly mounted,Brakes,576,552
+30327,missing,Brakes,164,162
+30329,less than 1.5 mm thick,Brakes,4295409,3502840
+30330,contaminated,Brakes,2933,2627
+30331,incorrectly mounted,Brakes,6208,5709
+30332,missing,Brakes,1257,1228
+30333,significantly and obviously worn,Brakes,1537149,1152850
+30334,fractured,Brakes,754,662
+30335,in such a condition that it is seriously weakened,Brakes,5051935,3695228
+30336,insecure,Brakes,138,121
+30337,contaminated,Brakes,4892,4054
+30338,missing,Brakes,33,29
+30339,significantly and obviously worn,Brakes,2526,1951
+30340,fractured,Brakes,25,21
+30341,in such a condition that it is seriously weakened,Brakes,6103,4829
+30342,insecure,Brakes,11,10
+30343,contaminated,Brakes,818,783
+30345,back plate insecure,Brakes,1049,856
+30346,excessively corroded,Brakes,237,218
+30347,excessively worn,Brakes,26,25
+30348,insecure,Brakes,34,30
+30349,has restricted free movement,Brakes,139,118
+30350,insecure,Brakes,6128,5428
+30351,guide defective and affecting operation,Brakes,1281,1169
+30352,has restricted free movement,Brakes,3056,2809
+30353,damaged,Brakes,45109,37463
+30354,knotted,Brakes,243,209
+30355,excessively corroded,Brakes,56,54
+30356,excessively worn,Brakes,634,626
+30357,has restricted free movement,Brakes,3007,2846
+30358,has abnormal movement of levers indicating excessive wear or maladjustment,Brakes,3412,3389
+30359,excessively corroded,Brakes,197,171
+30360,excessively worn,Brakes,165,150
+30361,has restricted free movement,Brakes,834,778
+30362,has abnormal movement of levers indicating excessive wear or maladjustment,Brakes,166,161
+30363,excessively corroded,Brakes,253,221
+30364,excessively corroded,Brakes,4,4
+30365,excessively worn,Brakes,97,90
+30366,excessively worn,Brakes,16,16
+30367,has restricted free movement,Brakes,171,165
+30368,has abnormal movement of levers indicating excessive wear or maladjustment,Brakes,30,28
+30369,excessively corroded,Brakes,129,114
+30370,excessively worn,Brakes,34,28
+30371,insecure,Brakes,23,22
+30372,has restricted free movement,Brakes,53,45
+30373,excessively corroded,Brakes,213,188
+30374,excessively worn,Brakes,82,76
+30375,has restricted free movement,Brakes,508,481
+30376,has restricted free movement,Brakes,44,41
+30377,damaged,Brakes,19,17
+30378,excessively worn,Brakes,31,31
+30379,has abnormal movement,Brakes,14,14
+30380,incorrectly adjusted,Brakes,2290,2271
+30381,seized,Brakes,49,47
+30382,obviously defective,Brakes,32,30
+30383,incorrectly installed,Brakes,4,4
+30384,cracked,Brakes,20,20
+30385,damaged,Brakes,1865,1750
+30386,cracked and braking performance affected,Brakes,32,31
+30387,damaged and braking performance affected,Brakes,572,536
+30388,leaking,Brakes,14573,14240
+30389,leaking and braking performance affected,Brakes,1798,1757
+30390,inadequately mounted,Brakes,1964,1791
+30391,insecurely mounted,Brakes,2637,2474
+30392,inadequately mounted and braking performance affected,Brakes,328,313
+30393,insecurely mounted and braking performance affected,Brakes,470,448
+30394,excessively weakened by corrosion,Brakes,3658,2560
+30395,excessively corroded and likely to crack,Brakes,43,35
+30396,cracked,Brakes,6,5
+30397,damaged,Brakes,138,126
+30398,cracked and braking performance affected,Brakes,15,15
+30399,damaged and braking performance affected,Brakes,42,37
+30400,leaking hydraulic fluid,Brakes,6474,6282
+30401,leaking and braking performance affected,Brakes,2963,2905
+30402,inadequately mounted,Brakes,33,30
+30403,insecurely mounted,Brakes,36,35
+30404,inadequately mounted and braking performance affected,Brakes,7,6
+30405,insecurely mounted and braking performance affected,Brakes,17,16
+30406,excessively weakened by corrosion,Brakes,2096,1486
+30407,excessively corroded and likely to crack,Brakes,53,39
+30408,operating mechanism has excessive travel,Brakes,472,463
+30409,has no reserve travel and braking performance affected,Brakes,97,95
+30410,cracked,Brakes,7,6
+30411,damaged,Brakes,19,13
+30412,cracked and braking performance affected,Brakes,1,1
+30413,damaged and braking performance affected,Brakes,3,3
+30414,leaking,Brakes,17,17
+30415,leaking and braking performance affected,Brakes,16,16
+30416,inadequately mounted,Brakes,1,1
+30417,insecurely mounted,Brakes,3,3
+30418,inadequately mounted and braking performance affected,Brakes,3,2
+30420,excessively corroded,Brakes,65,42
+30422,operating mechanism has excessive travel,Brakes,50,50
+30423,has no reserve travel and braking performance affected,Brakes,8,8
+30424,linkage defective and function impaired,Brakes,2386,2383
+30425,linkage obviously incorrectly adjusted,Brakes,130,130
+30426,inoperative but ABS functioning,Brakes,258,258
+30427,seized but ABS functioning,Brakes,2817,2811
+30428,inoperative and ABS not fitted or inoperative,Brakes,336,336
+30429,seized and ABS not fitted or inoperative,Brakes,3619,3613
+30430,missing where fitted as standard,Brakes,30,30
+30431,damaged to the extent that the braking system is adversely affected,Brakes,1802,1558
+30432,damaged to the extent that braking performance is affected,Brakes,99,96
+30433,leaking air,Brakes,17,17
+30434,leaking antifreeze,Brakes,9,9
+30435,leaking air and system functionality adversely affected,Brakes,15,15
+30436,leaking antifreeze and system functionality adversely affected,Brakes,7,7
+30437,inadequately mounted,Brakes,647,577
+30438,insecure,Brakes,1479,1364
+30439,modification unsafe,Brakes,243,202
+30440,modification adversely affecting braking performance,Brakes,37,30
+30441,prescribed area is excessively corroded,Brakes,2465,1749
+30442,prescribed area is excessively damaged,Brakes,69,59
+30443,prescribed area is fractured,Brakes,24,23
+30444,prescribed area is inadequately repaired,Brakes,143,140
+30445,prescribed area is excessively corroded and functionality of the braking system is affected,Brakes,50,41
+30446,prescribed area is excessively damaged and functionality of the braking system is affected,Brakes,15,14
+30447,prescribed area is fractured and functionality of the braking system is affected,Brakes,14,12
+30448,prescribed area is inadequately repaired and functionality of the braking system is affected,Brakes,3,3
+30449,prescribed area is excessively corroded,Brakes,192,169
+30450,prescribed area is excessively damaged,Brakes,10,10
+30451,prescribed area is fractured,Brakes,3,3
+30452,prescribed area is inadequately repaired,Brakes,8,7
+30453,prescribed area is excessively corroded and functionality of the braking system is affected,Brakes,12,11
+30454,prescribed area is excessively damaged and functionality of the braking system is affected,Brakes,1,1
+30455,prescribed area is fractured and functionality of the braking system is affected,Brakes,1,1
+30457,prescribed area is excessively corroded,Brakes,1620,1606
+30458,prescribed area is excessively damaged,Brakes,82,80
+30459,prescribed area is fractured,Brakes,7,7
+30460,prescribed area is inadequately repaired,Brakes,47,47
+30461,prescribed area is excessively corroded and functionality of the braking system is affected,Brakes,69,69
+30462,prescribed area is excessively damaged and functionality of the braking system is affected,Brakes,1,1
+30463,prescribed area is fractured and functionality of the braking system is affected,Brakes,3,3
+30464,prescribed area is inadequately repaired and functionality of the braking system is affected,Brakes,5,5
+30465,prescribed area fractured,Brakes,5,4
+30466,prescribed area is excessively corroded,Brakes,2438,1987
+30467,prescribed area is excessively damaged,Brakes,85,80
+30468,prescribed area is inadequately repaired,Brakes,287,269
+30469,prescribed area is excessively corroded and functionality of the braking system is affected,Brakes,53,47
+30470,prescribed area is excessively damaged and functionality of the braking system is affected,Brakes,6,5
+30471,prescribed area is fractured and functionality of the braking system is affected,Brakes,3,3
+30472,prescribed area is inadequately repaired and functionality of the braking system is affected,Brakes,5,5
+30473,effort inadequate at a wheel,Brakes,13423,11269
+30474,has no recorded effort at a wheel,Brakes,12564,10901
+30475,grabbing severely,Brakes,36935,35272
+30476,lagging in operation,Brakes,32989,32049
+30477,excessively fluctuating,Brakes,484071,388939
+30478,excessively binding,Brakes,893979,768711
+30479,across an axle,Brakes,184492,177185
+30480,across an axle by more than 50%,Brakes,11130,10956
+30481,efficiency below requirements,Brakes,4415,4263
+30482,efficiency less than 50% of the required value,Brakes,101,96
+30483,is causing the steering wheel to severely pull one way,Brakes,118,117
+30484,is causing the vehicle to swerve to the nearside,Brakes,244,244
+30485,is causing the vehicle to swerve to the offside,Brakes,211,211
+30486,grabbing severely,Brakes,7899,7130
+30487,efficiency below requirements,Brakes,388,381
+30488,efficiency less than 50% of the required value,Brakes,115,106
+30489,effort inadequate at a wheel,Brakes,459,409
+30490,has no recorded effort at a wheel,Brakes,485,428
+30491,grabbing severely,Brakes,1305,1229
+30492,lagging in operation,Brakes,178,172
+30493,excessively fluctuating,Brakes,3941,3400
+30494,imbalanced across an axle,Brakes,16322,15646
+30495,imbalanced more than 50% across an axle,Brakes,63,53
+30496,efficiency below requirements,Brakes,1550,1483
+30497,efficiency less than 50% of the required value,Brakes,20,18
+30499,inoperative on one side,Brakes,183878,169655
+30500,on a single line braking system has  inadequate effort at a wheel,Brakes,13363,11144
+30501,on a single line braking system has no recorded effort at a wheel,Brakes,4338,3814
+30504,on a single line braking system grabbing severely,Brakes,4070,3821
+30507,efficiency below requirements,Brakes,60519,59735
+30508,efficiency less than 50% of the required value,Brakes,770,714
+30509,is causing the vehicle to swerve to the nearside,Brakes,268,267
+30510,is causing the vehicle to swerve to the offside,Brakes,216,216
+30511,on a single line braking system is causing the vehicle to swerve to the nearside,Brakes,27,27
+30512,on a single line braking system is causing the vehicle to swerve to the offside,Brakes,7,6
+30513,on a single line braking system grabbing severely,Brakes,735,704
+30516,efficiency below requirements,Brakes,33099,32744
+30517,efficiency less than 50% of the required value,Brakes,793,749
+30518,inoperative on one side,Brakes,3060,2876
+30519,on a single line braking system has  inadequate effort at a wheel,Brakes,774,716
+30520,on a single line braking system has no recorded effort at a wheel,Brakes,2726,2522
+30523,on a single line braking system grabbing severely,Brakes,602,581
+30526,efficiency below requirements,Brakes,5175,5114
+30527,efficiency less than 50% of the required value,Brakes,150,146
+30528,connector insecure,Brakes,47,45
+30529,mounting insecure,Brakes,151,122
+30530,connector insecure and functionality of device affected,Brakes,43,39
+30531,mounting insecure and functionality of device affected,Brakes,63,59
+30532,obviously defective,Brakes,58,56
+30533,does not allow gradual variation in effort in the case of an electronic retarder,Brakes,1,1
+30534,inoperative,Brakes,43,41
+30535,warning lamp does not illuminate,Brakes,3126,3125
+30536,warning lamp indicates an ABS fault,Brakes,136012,136000
+30537,wheel speed sensor excessively damaged,Brakes,1628,1524
+30538,wheel speed sensor missing,Brakes,560,531
+30539,wiring excessively damaged,Brakes,4573,4238
+30540,component excessively damaged,Brakes,3718,3319
+30541,component missing,Brakes,156,145
+30542,warning device inoperative,Brakes,177,175
+30543,warning device indicates a fault,Brakes,4437,4436
+30544,excessively rough,Steering,10578,10383
+30545,fouling,Steering,768,716
+30546,sector shaft splines excessively worn,Steering,21,21
+30547,sector shaft splines twisted,Steering,1,1
+30549,sector shaft splines worn to the extent that functionality is affected,Steering,1,1
+30550,sector shaft excessively worn,Steering,92,91
+30551,sector shaft worn to the extent that functionality is affected,Steering,6,6
+30552,sector shaft has excessive movement,Steering,175,169
+30553,sector shaft movement so excessive that functionality is affected,Steering,1,1
+30554,leaking oil,Steering,6863,6851
+30555,leaking to the extent that oil is dripping,Steering,335,334
+30556,not properly attached,Steering,4,4
+30557,has relative movement to chassis/bodywork,Steering,18,18
+30558,retaining devices dangerously loose,Steering,3,3
+30560,fixing holes in chassis elongated to the extent that attachment is seriously affected,Steering,1,1
+30561,fixing bolts ineffective,Steering,5,5
+30562,fixing bolts missing,Steering,1,1
+30563,fixing bolts ineffective to the extent that attachment is seriously affected,Steering,1,1
+30564,fixing bolts missing to the extent that attachment is seriously affected,Steering,1,1
+30566,casing fractured and stability or attachment of casing affected,Steering,1,1
+30567,has relative movement between sector shaft and the drop arm,Steering,73,68
+30568,insecure,Steering,28,28
+30569,drop arm likely to become detached,Steering,65,63
+30570,has excessive movement between sector shaft and the drop arm,Steering,1042,1002
+30571,insecure to the extent there is excessive movement at the mountings,Steering,13,13
+30572,likely to become detached,Steering,8,8
+30573,not properly attached,Steering,80,80
+30574,has relative movement to chassis/bodywork,Steering,154,151
+30575,retaining devices dangerously loose,Steering,158,151
+30576,fixing holes in chassis elongated,Steering,1,1
+30577,fixing holes in chassis elongated to the extent that attachment is seriously affected,Steering,4,3
+30578,fixing bolts ineffective,Steering,58,57
+30579,fixing bolts missing,Steering,76,75
+30580,fixing bolts ineffective to the extent that attachment is seriously affected,Steering,35,34
+30581,fixing bolts missing to the extent that attachment is seriously affected,Steering,26,26
+30582,casing fractured,Steering,34,34
+30583,casing fractured and stability or attachment of casing affected,Steering,45,45
+30584,insecure,Steering,694,672
+30585,insecure to the extent there is excessive movement at the mountings,Steering,740,686
+30586,likely to become detached,Steering,155,149
+30587,modification unsafe,Steering,64,63
+30588,modified such that the steering is adversely affected,Steering,19,18
+30589,"gaiter damaged or deteriorated, but preventing the ingress of dirt",Steering,37163,33656
+30590,gaiter missing or no longer prevents the ingress of dirt,Steering,74377,64814
+30591,prescribed area is excessively corroded,Steering,1776,1492
+30592,prescribed area is excessively damaged,Steering,76,66
+30593,prescribed area is fractured,Steering,28,27
+30594,prescribed area is inadequately repaired,Steering,249,238
+30595,prescribed area fractured to the extent that control of the vehicle is likely to be adversely affected,Steering,9,9
+30596,prescribed area is corroded to the extent that control of the vehicle is likely to be adversely affected,Steering,93,83
+30597,prescribed area so damaged that control of the vehicle is likely to be adversely affected,Steering,7,5
+30598,prescribed area so inadequately repaired that control of the vehicle is likely to be adversely affected,Steering,6,5
+30599,has excessive play,Steering,48054,41574
+30600,worn to the extent there is a serious risk of detachment,Steering,1385,1280
+30601,modification unsafe,Steering,145,135
+30602,modified such that the steering is adversely affected,Steering,33,30
+30603,"ball joint dust cover damaged or  deteriorated, but preventing the ingress of dirt",Steering,10922,8556
+30604,ball joint dust cover excessively damaged or deteriorated so that it no longer prevents the ingress of dirt,Steering,3598,2939
+30605,ball joint dust cover insecure so that it no longer prevents the ingress of dirt,Steering,1086,953
+30606,ball joint dust cover missing,Steering,81,81
+30607,ball joint has excessive play,Steering,24355,21072
+30608,ball joint worn to the extent there is a serious risk of detachment,Steering,302,277
+30609,seriously misaligned,Steering,169,163
+30610,modification unsafe,Steering,17,15
+30611,modified such that the steering is adversely affected,Steering,3,3
+30612,"ball joint dust cover damaged or  deteriorated, but preventing the ingress of dirt",Steering,3028,2658
+30613,ball joint dust cover excessively damaged or deteriorated so that it no longer prevents the ingress of dirt,Steering,1442,1245
+30614,ball joint dust cover insecure so that it no longer prevents the ingress of dirt,Steering,681,589
+30615,ball joint dust cover missing,Steering,24,21
+30616,ball joint has excessive play,Steering,857088,763680
+30617,ball joint worn to the extent there is a serious risk of detachment,Steering,24926,22982
+30618,seriously misaligned,Steering,3593,3192
+30619,modification unsafe,Steering,1771,1576
+30620,modified such that the steering is adversely affected,Steering,140,128
+30621,"ball joint dust cover damaged or  deteriorated, but preventing the ingress of dirt",Steering,376033,283786
+30622,ball joint dust cover excessively damaged or deteriorated so that it no longer prevents the ingress of dirt,Steering,127669,99395
+30623,ball joint dust cover insecure so that it no longer prevents the ingress of dirt,Steering,33523,27502
+30624,ball joint dust cover missing,Steering,597,527
+30625,pivot housing casing not properly attached,Steering,5,5
+30626,pivot housing casing has relative movement to chassis/bodywork,Steering,20,20
+30627,pivot housing casing retaining devices dangerously loose,Steering,16,15
+30628,pivot housing casing fixing holes in chassis elongated,Steering,1,1
+30629,pivot housing casing fixing holes in chassis elongated to the extent that attachment is seriously affected,Steering,1,1
+30630,pivot housing casing fixing bolts ineffective,Steering,6,5
+30631,pivot housing casing fixing bolts missing,Steering,3,3
+30632,pivot housing casing fixing bolts ineffective to the extent that attachment is seriously affected,Steering,3,3
+30633,pivot housing casing fixing bolts missing to the extent that attachment is seriously affected,Steering,1,1
+30634,pivot housing casing fractured,Steering,1,1
+30636,insecure,Steering,143,141
+30637,insecure to the extent there is excessive movement at the mountings,Steering,150,142
+30638,likely to become detached,Steering,48,46
+30639,deformed,Steering,143,131
+30640,fractured,Steering,2,2
+30641,deformed to the extent that steering is affected,Steering,12,9
+30642,fractured to the extent that steering is affected,Steering,1,1
+30643,modification unsafe,Steering,15,14
+30644,modified such that the steering is adversely affected,Steering,8,7
+30645,deformed,Steering,1955,1787
+30646,fractured,Steering,68,63
+30647,deformed to the extent that steering is affected,Steering,419,388
+30648,fractured to the extent that steering is affected,Steering,53,49
+30649,modification unsafe,Steering,157,140
+30650,modified such that the steering is adversely affected,Steering,103,95
+30651,casing not properly attached,Steering,40,39
+30652,casing has relative movement to chassis/bodywork,Steering,11,9
+30653,casing retaining devices dangerously loose,Steering,59,58
+30656,casing fixing bolts ineffective,Steering,35,33
+30657,casing fixing bolts missing,Steering,21,19
+30658,casing fixing bolts ineffective to the extent that attachment is seriously affected,Steering,18,17
+30659,casing fixing bolts missing to the extent that attachment is seriously affected,Steering,10,10
+30660,casing fractured,Steering,2,2
+30661,casing fractured and stability or attachment of casing affected,Steering,10,8
+30662,deformed,Steering,435,421
+30663,fractured,Steering,14,14
+30664,deformed to the extent that steering is affected,Steering,99,94
+30665,fractured to the extent that steering is affected,Steering,11,11
+30666,modification unsafe,Steering,42,37
+30667,modified such that the steering is adversely affected,Steering,21,20
+30668,is not secure to the vehicle structure,Steering,27,24
+30669,insecure to the extent there is excessive movement at the mountings,Steering,391,358
+30670,likely to become detached,Steering,408,370
+30671,deformed,Steering,263,247
+30672,fractured,Steering,5,5
+30673,modification unsafe,Steering,16,15
+30674,modified such that the steering is adversely affected,Steering,17,17
+30675,fouling,Steering,371,339
+30676,locking device ineffective,Steering,1997,1797
+30677,locking device missing,Steering,3862,2923
+30680,incorrectly adjusted,Steering,52,45
+30681,missing,Steering,41,39
+30682,component insecure,Steering,2,2
+30683,insecure to the extent there is excessive movement at the mountings,Steering,1,1
+30685,ball joint has excessive play,Steering,356,322
+30686,ball joint worn to the extent there is a serious risk of detachment,Steering,7,5
+30687,deformed,Steering,4,3
+30688,fractured,Steering,1,1
+30689,deformed to the extent that steering is affected,Steering,4,4
+30690,fractured to the extent that steering is affected,Steering,2,2
+30691,modification unsafe,Steering,2,2
+30693,malfunctioning,Steering,5664,5664
+30694,fluid level below minimum,Steering,13408,13407
+30695,fluid reservoir empty,Steering,1771,1771
+30696,inoperative,Steering,1830,1830
+30697,inoperative and steering adversely affected,Steering,2233,2233
+30698,leaking,Steering,39720,39666
+30699,modification unsafe,Steering,209,209
+30700,modified and steering adversely affected,Steering,15,15
+30701,excessively corroded,Steering,37865,37752
+30702,excessively damaged,Steering,1637,1636
+30703,corroded such that the steering is adversely affected,Steering,81,81
+30704,damaged such that the steering is adversely affected,Steering,81,81
+30705,leaking,Steering,9028,9020
+30706,fractured,Steering,3,3
+30707,insecure,Steering,44,44
+30708,fractured and steering adversely affected,Steering,13,13
+30709,insecure and steering adversely affected,Steering,21,21
+30710,leaking,Steering,6084,5907
+30711,fractured,Steering,4,4
+30712,insecure,Steering,29,29
+30713,fractured and steering adversely affected,Steering,2,2
+30714,insecure and steering adversely affected,Steering,15,14
+30715,fouling,Steering,9,9
+30716,misaligned,Steering,60,57
+30717,fouling and steering adversely affected,Steering,2,2
+30718,misaligned and steering adversely affected,Steering,3,3
+30719,modification unsafe,Steering,4,4
+30720,modified and steering adversely affected,Steering,3,3
+30721,leaking,Steering,55932,55648
+30722,fractured,Steering,19,19
+30723,insecure,Steering,307,298
+30724,fractured and steering adversely affected,Steering,6,6
+30725,insecure and steering adversely affected,Steering,115,107
+30726,fouling,Steering,99,97
+30727,misaligned,Steering,164,164
+30728,fouling and steering adversely affected,Steering,35,34
+30729,misaligned and steering adversely affected,Steering,19,19
+30730,modification unsafe,Steering,62,62
+30731,modified and steering adversely affected,Steering,17,16
+30732,has movement relative to the column indicating looseness,Steering,941,941
+30733,has movement relative to the column such that there is a serious risk of detachment,Steering,124,124
+30734,retaining device missing,Steering,12,11
+30735,likely to become detached,Steering,88,87
+30736,rim fractured,Steering,84,80
+30737,rim loose,Steering,148,148
+30738,spokes fractured,Steering,7,7
+30739,spokes loose,Steering,17,17
+30740,rim likely to become detached,Steering,15,15
+30741,spokes likely to become detached,Steering,2,2
+30742,has excessive movement up and down,Steering,443,443
+30743,deformed,Steering,556,556
+30744,fractured,Steering,1,1
+30745,deformed to the extent that steering is affected,Steering,32,32
+30746,fractured to the extent that steering is affected,Steering,7,6
+30748,modified such that the steering is adversely affected,Steering,8,8
+30749,has excessive movement up and down,Steering,906,905
+30750,top bearing excessively worn,Steering,11197,11190
+30751,attachment defective,Steering,503,503
+30752,attachment defective to the extent that there is a serious risk of detachment,Steering,165,165
+30753,has an unsafe modification,Steering,19,19
+30754,deformed,Steering,198,197
+30755,fractured,Steering,2,2
+30757,deformed to the extent that steering is affected,Steering,14,14
+30759,fractured to the extent that steering is affected,Steering,5,5
+30760,modification unsafe,Steering,38,38
+30761,modified such that the steering is adversely affected,Steering,14,13
+30762,is excessively deteriorated,Steering,733,721
+30763,insecure,Steering,443,443
+30764,insecure to the extent there is excessive movement at the mountings,Steering,130,130
+30765,likely to become detached,Steering,107,107
+30766,deformed,Steering,201,200
+30767,fractured and unserviceable,Steering,6,6
+30768,deformed to the extent that steering is affected,Steering,63,63
+30769,fractured to the extent that steering is affected,Steering,5,5
+30770,locking device ineffective,Steering,50,50
+30771,locking device missing,Steering,11,10
+30772,modification unsafe,Steering,29,29
+30773,modified such that the steering is adversely affected,Steering,12,12
+30774,has excessive free play detected at the steering wheel (steering box fitted),Steering,7988,7930
+30775,has excessive free play detected at the steering wheel to the extent that safe steering is affected (steering box fitted),Steering,92,92
+30776,has excessive free play detected at the steering wheel (steering rack fitted),Steering,79874,77475
+30777,has excessive free play detected at the steering wheel to the extent that safe steering is affected (steering rack fitted),Steering,1724,1657
+30779,insecure,Steering,2,2
+30783,insecure to the extent that steering is adversely affected,Steering,1,1
+30784,excessively corroded,Steering,11,11
+30790,deformed to the extent that steering is adversely affected,Steering,1,1
+30791,grip missing,Steering,1,1
+30792,grip not secure to handlebars.,Steering,3,3
+30805,has excessive wear or free play,Steering,234,233
+30806,wiring excessively corroded,Steering,16,16
+30807,wiring excessively damaged,Steering,86,86
+30808,wiring corroded and steering adversely affected,Steering,1,1
+30809,wiring damaged and steering adversely affected,Steering,8,8
+30810,warning lamp indicates a system malfunction,Steering,5209,5209
+30811,that is 'fly by wire' has the angle of the steering wheel is inconsistent with the angle of the road wheels,Steering,30,30
+30812,that is 'fly by wire' has the angle of the steering wheel is inconsistent with the angle of the road wheels to the extent that the steering is adversely affected,Steering,29,29
+30813,not working,Steering,1018,1018
+30814,to the front outside the swept area of the windscreen wipers restricted by an obstruction,Visibility,7486,7466
+30815,to the sides outside the swept area of the windscreen wipers restricted by an obstruction,Visibility,1454,1438
+30818,cannot be secured in the closed position,Visibility,15846,15845
+30819,seriously at risk of opening inadvertently,Visibility,1634,1633
+30820,primary retaining device excessively deteriorated,Visibility,7971,7943
+30821,primary retaining device ineffective,Visibility,5941,5935
+30822,primary retaining device insecure,Visibility,989,987
+30823,damaged but not adversely affecting driver's view,Visibility,1041290,1037302
+30824,seriously discoloured but not adversely affecting driver's view,Visibility,2661,2655
+30825,damaged and affecting the driver's view of an obligatory external mirror,Visibility,716,714
+30826,damaged and affecting the driver's view of the road,Visibility,17994,17969
+30827,seriously discoloured and affecting  the driver's view of an obligatory external mirror,Visibility,14,13
+30828,seriously discoloured and affecting the driver's view of the road,Visibility,118,118
+30829,excessively tinted but not adversely affecting driver's view,Visibility,4791,4732
+30830,excessively tinted and visibility of an obligatory external mirror seriously affected,Visibility,28,25
+30831,excessively tinted and visibility through swept area of windscreen seriously affected,Visibility,202,201
+30832,in an unacceptable condition,Visibility,6174,6170
+30833,in such a condition that visibility through swept area is seriously affected,Visibility,2438,2434
+30834,damaged but not adversely affecting driver's view,Visibility,6871,6839
+30835,seriously discoloured but not adversely affecting driver's view,Visibility,262,227
+30836,damaged and affecting the driver's view of an obligatory external mirror,Visibility,174,171
+30837,seriously discoloured and affecting  the driver's view of an obligatory external mirror,Visibility,19,16
+30838,excessively tinted but not adversely affecting driver's view,Visibility,10205,6605
+30839,excessively tinted and visibility of an obligatory external mirror seriously affected,Visibility,293,186
+30840,in an unacceptable condition,Visibility,310,290
+30841,missing,Visibility,9030,8938
+30842,slightly damaged,Visibility,170385,165486
+30843,slightly loose,Visibility,53073,50725
+30844,insecure,Visibility,9647,9408
+30845,"seriously damaged, affecting the rear view",Visibility,21916,21553
+30846,does not provide a view to the rear,Visibility,5829,5708
+30847,missing,Visibility,171,167
+30848,slightly damaged,Visibility,4729,4587
+30849,slightly loose,Visibility,722,709
+30850,inoperative,Visibility,67,65
+30851,insecure,Visibility,443,438
+30852,"seriously damaged, affecting the rear view",Visibility,478,464
+30853,does not provide a view to the rear,Visibility,182,177
+30854,missing,Visibility,2138,2021
+30855,not working,Visibility,18293,17200
+30856,blade defective,Visibility,498597,433798
+30857,blade missing,Visibility,4376,4057
+30858,does not clear the windscreen effectively,Visibility,842735,675977
+30859,jets misaligned and not providing sufficient fluid to the windscreen,Visibility,40469,38792
+30860,not working,Visibility,271545,255608
+30861,provides insufficient washer liquid,Visibility,483371,460046
+30862,has less than 1/2 LEDs not functioning,"Lamps, reflectors and electrical equipment",1078,1023
+30863,has more than 1/2 LEDs not functioning,"Lamps, reflectors and electrical equipment",233,224
+30864,missing,"Lamps, reflectors and electrical equipment",340,324
+30865,not working on dipped beam,"Lamps, reflectors and electrical equipment",491946,469559
+30866,not working on main beam,"Lamps, reflectors and electrical equipment",82202,77005
+30867,lens slightly defective,"Lamps, reflectors and electrical equipment",523136,366151
+30868,reflector slightly defective,"Lamps, reflectors and electrical equipment",8323,6843
+30869,lens missing,"Lamps, reflectors and electrical equipment",195,187
+30870,lens seriously defective,"Lamps, reflectors and electrical equipment",76151,50462
+30871,reflector missing,"Lamps, reflectors and electrical equipment",87,84
+30872,reflector seriously defective,"Lamps, reflectors and electrical equipment",1186,1072
+30873,insecure,"Lamps, reflectors and electrical equipment",55485,50533
+30874,are incorrectly positioned,"Lamps, reflectors and electrical equipment",6371,5878
+30876,incorrect colour,"Lamps, reflectors and electrical equipment",1855,1586
+30877,light intensity severely reduced,"Lamps, reflectors and electrical equipment",41591,31590
+30878,has a product on the lens so that the  light output is severely reduced,"Lamps, reflectors and electrical equipment",497983,365758
+30879,has a product on the lens which changes emitted colour to other than white or yellow,"Lamps, reflectors and electrical equipment",710,588
+30880,has a product on the light source so that the light output is severely reduced,"Lamps, reflectors and electrical equipment",48537,41613
+30881,has a product on the light source which changes emitted colour to other than white or yellow,"Lamps, reflectors and electrical equipment",318,276
+30883,are incorrectly positioned,"Lamps, reflectors and electrical equipment",35,35
+30884,does not immediately illuminate all dipped beam headlamps,"Lamps, reflectors and electrical equipment",881,867
+30885,does not immediately illuminate all main beam headlamps,"Lamps, reflectors and electrical equipment",778,772
+30886,does not operate immediately when selected on dipped beam,"Lamps, reflectors and electrical equipment",690,680
+30887,does not operate immediately when selected on main beam,"Lamps, reflectors and electrical equipment",1118,1108
+30888,inoperative,"Lamps, reflectors and electrical equipment",45345,42216
+30889,cannot be operated from the driver's seat,"Lamps, reflectors and electrical equipment",3054,2907
+30890,inoperative,"Lamps, reflectors and electrical equipment",3180,2795
+30891,for LED or HID headlamp inoperative,"Lamps, reflectors and electrical equipment",12702,10339
+30893,too far to the left,"Lamps, reflectors and electrical equipment",5855,5525
+30894,too far to the right,"Lamps, reflectors and electrical equipment",11834,10578
+30895,too high,"Lamps, reflectors and electrical equipment",363568,281805
+30896,too high and too far to the left.,"Lamps, reflectors and electrical equipment",4069,3838
+30897,too high and too far to the right.,"Lamps, reflectors and electrical equipment",10146,9007
+30898,too low,"Lamps, reflectors and electrical equipment",472951,376836
+30899,too low and too far to the left.,"Lamps, reflectors and electrical equipment",6003,5622
+30900,too low and too far to the right.,"Lamps, reflectors and electrical equipment",9759,9049
+30903,light intensity obviously reduced,"Lamps, reflectors and electrical equipment",665,614
+30904,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",645,591
+30905,have a product on the lenses or light sources which changes the emitted colour,"Lamps, reflectors and electrical equipment",205,185
+30906,have a product on the lenses or light sources which obviously reduces light intensity,"Lamps, reflectors and electrical equipment",307,269
+30907,have a product on the lenses or light sources which significantly reduces light intensity,"Lamps, reflectors and electrical equipment",1203,1072
+30910,lens seriously defective,"Lamps, reflectors and electrical equipment",4240,4082
+30911,insecure,"Lamps, reflectors and electrical equipment",5001,4717
+30912,likely to become detached,"Lamps, reflectors and electrical equipment",1115,1068
+30913,incorrect colour,"Lamps, reflectors and electrical equipment",11987,8374
+30914,light intensity obviously reduced,"Lamps, reflectors and electrical equipment",22979,20780
+30915,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",469,448
+30916,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",12822,11285
+30917,showing red light to the front,"Lamps, reflectors and electrical equipment",355,251
+30918,showing white light to the rear,"Lamps, reflectors and electrical equipment",9787,9127
+30919,has a product on the lens or light source which changes the emitted colour,"Lamps, reflectors and electrical equipment",772,654
+30920,has a product on the lens or light source which obviously reduces light intensity,"Lamps, reflectors and electrical equipment",3409,2742
+30921,has a product on the lens or light source which shows red light to the front,"Lamps, reflectors and electrical equipment",36,25
+30922,has a product on the lens or light source which shows white light to the rear,"Lamps, reflectors and electrical equipment",1768,1674
+30923,has a product on the lens or light source which significantly reduces light intensity,"Lamps, reflectors and electrical equipment",10808,9437
+30924,allows the rear position lamps to be switched off when the headlamps are on,"Lamps, reflectors and electrical equipment",98,97
+30925,does not illuminate the front and rear position lamps with a single operation,"Lamps, reflectors and electrical equipment",590,568
+30926,cannot be operated from the normal driving position,"Lamps, reflectors and electrical equipment",68,67
+30927,insecure,"Lamps, reflectors and electrical equipment",254,254
+30931,light intensity obviously reduced,"Lamps, reflectors and electrical equipment",18,18
+30932,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",8,8
+30933,have a product on the lens or light sources which changes the emitted colour,"Lamps, reflectors and electrical equipment",7,7
+30934,have a product on the lens or light sources which obviously reduces light intensity,"Lamps, reflectors and electrical equipment",17,16
+30937,lens seriously defective,"Lamps, reflectors and electrical equipment",78,71
+30938,insecure,"Lamps, reflectors and electrical equipment",57,55
+30939,likely to become detached,"Lamps, reflectors and electrical equipment",7,7
+30943,light intensity obviously reduced,"Lamps, reflectors and electrical equipment",267,248
+30944,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",80,73
+30945,showing red light to the front,"Lamps, reflectors and electrical equipment",17,15
+30946,showing white light to the rear,"Lamps, reflectors and electrical equipment",131,125
+30947,has a product on the lens or light source which changes the emitted colour,"Lamps, reflectors and electrical equipment",10,9
+30948,has a product on the lens or light source which obviously reduces light intensity,"Lamps, reflectors and electrical equipment",16,14
+30950,has a product on the lens or light source which shows red light to the front,"Lamps, reflectors and electrical equipment",3,2
+30951,has a product on the lens or light source which shows white light to the rear,"Lamps, reflectors and electrical equipment",15,12
+30954,lens seriously defective,"Lamps, reflectors and electrical equipment",43,42
+30955,insecure,"Lamps, reflectors and electrical equipment",368,357
+30956,likely to become detached,"Lamps, reflectors and electrical equipment",70,69
+30957,incorrect colour,"Lamps, reflectors and electrical equipment",202,179
+30958,light intensity obviously reduced,"Lamps, reflectors and electrical equipment",250,232
+30959,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",298,278
+30960,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",33,30
+30961,showing red light to the front,"Lamps, reflectors and electrical equipment",11,9
+30962,has a product on the lens or light source which changes the emitted colour,"Lamps, reflectors and electrical equipment",10,10
+30963,has a product on the lens or light source which obviously reduces light intensity,"Lamps, reflectors and electrical equipment",31,30
+30964,has a product on the lens or light source which shows red light to the front,"Lamps, reflectors and electrical equipment",1,1
+30965,has a product on the lens or light source which significantly reduces light intensity,"Lamps, reflectors and electrical equipment",24,21
+30966,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",63428,62311
+30967,missing,"Lamps, reflectors and electrical equipment",1732,1670
+30968,not working,"Lamps, reflectors and electrical equipment",665216,622358
+30969,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",161602,161277
+30970,all missing,"Lamps, reflectors and electrical equipment",211,209
+30971,all not working,"Lamps, reflectors and electrical equipment",32198,31708
+30972,lens defective which has no effect on emitted light,"Lamps, reflectors and electrical equipment",20216,19510
+30973,lens defective such that the emitted light is adversely affected,"Lamps, reflectors and electrical equipment",2697,2616
+30974,insecure,"Lamps, reflectors and electrical equipment",1061,1040
+30975,likely to become detached,"Lamps, reflectors and electrical equipment",695,689
+30976,switch does not operate in accordance with the requirements,"Lamps, reflectors and electrical equipment",631,626
+30977,switch with a delay in operation,"Lamps, reflectors and electrical equipment",531,525
+30978,remains on when the brakes are released,"Lamps, reflectors and electrical equipment",6587,6259
+30985,missing,"Lamps, reflectors and electrical equipment",51,51
+30986,not working,"Lamps, reflectors and electrical equipment",6283,5990
+30987,incorrect colour,"Lamps, reflectors and electrical equipment",39414,32175
+30988,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",154,136
+30989,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",24,24
+30990,flashing less than 60 times a minute,"Lamps, reflectors and electrical equipment",246,238
+30991,flashing more than 120 times a minute,"Lamps, reflectors and electrical equipment",2834,2725
+30992,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",5822,5220
+30993,missing,"Lamps, reflectors and electrical equipment",572,541
+30994,not working,"Lamps, reflectors and electrical equipment",67084,63663
+30995,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",669,613
+30996,lens defective which has no effect on emitted light,"Lamps, reflectors and electrical equipment",19376,18629
+30997,lens defective such that the emitted light is adversely affected,"Lamps, reflectors and electrical equipment",1465,1384
+30998,insecure,"Lamps, reflectors and electrical equipment",2116,2001
+30999,likely to become detached,"Lamps, reflectors and electrical equipment",496,474
+31000,does not face the front,"Lamps, reflectors and electrical equipment",85,81
+31001,does not face the rear,"Lamps, reflectors and electrical equipment",18,18
+31002,incorrect colour,"Lamps, reflectors and electrical equipment",664073,468528
+31003,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",1957,1752
+31004,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",264,252
+31005,flashing less than 60 times a minute,"Lamps, reflectors and electrical equipment",460,410
+31006,flashing more than 120 times a minute,"Lamps, reflectors and electrical equipment",3167,2797
+31007,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",18910,18130
+31008,missing,"Lamps, reflectors and electrical equipment",7755,7275
+31009,not working,"Lamps, reflectors and electrical equipment",140068,134464
+31010,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",3816,3691
+31011,lens defective which has no effect on emitted light,"Lamps, reflectors and electrical equipment",70236,67092
+31012,lens defective such that the emitted light is adversely affected,"Lamps, reflectors and electrical equipment",5422,5210
+31013,insecure,"Lamps, reflectors and electrical equipment",7014,6806
+31014,likely to become detached,"Lamps, reflectors and electrical equipment",1244,1214
+31015,does not face the side,"Lamps, reflectors and electrical equipment",377,367
+31016,incorrect colour,"Lamps, reflectors and electrical equipment",84601,64859
+31017,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",7431,7229
+31018,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",738,720
+31019,flashing less than 60 times a minute,"Lamps, reflectors and electrical equipment",621,593
+31020,flashing more than 120 times a minute,"Lamps, reflectors and electrical equipment",1084,989
+31021,faulty,"Lamps, reflectors and electrical equipment",5215,5206
+31022,insecure,"Lamps, reflectors and electrical equipment",301,301
+31023,not able to be operated from the normal driving position,"Lamps, reflectors and electrical equipment",64,64
+31024,inoperative,"Lamps, reflectors and electrical equipment",2474,2455
+31025,missing,"Lamps, reflectors and electrical equipment",9,7
+31026,not working,"Lamps, reflectors and electrical equipment",55,51
+31027,lens defective which has no effect on emitted light,"Lamps, reflectors and electrical equipment",34,32
+31028,lens defective such that the emitted light is adversely affected,"Lamps, reflectors and electrical equipment",15,14
+31029,insecure,"Lamps, reflectors and electrical equipment",15,14
+31031,incorrect colour,"Lamps, reflectors and electrical equipment",720,619
+31032,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",3,3
+31033,faulty,"Lamps, reflectors and electrical equipment",73,73
+31034,insecure,"Lamps, reflectors and electrical equipment",3,3
+31035,not able to be operated from the normal driving position,"Lamps, reflectors and electrical equipment",4,4
+31036,inoperative,"Lamps, reflectors and electrical equipment",46,43
+31037,operated by more than one switch,"Lamps, reflectors and electrical equipment",35,35
+31038,faulty,"Lamps, reflectors and electrical equipment",8744,8744
+31039,insecure,"Lamps, reflectors and electrical equipment",420,420
+31040,inoperative,"Lamps, reflectors and electrical equipment",15791,15784
+31041,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",2492,2480
+31042,missing,"Lamps, reflectors and electrical equipment",4673,4670
+31043,not working,"Lamps, reflectors and electrical equipment",143264,143051
+31044,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",297,294
+31045,lens defective which has no effect on emitted light,"Lamps, reflectors and electrical equipment",15011,14886
+31046,lens defective such that emitted light is adversely affected,"Lamps, reflectors and electrical equipment",7553,7524
+31047,insecure,"Lamps, reflectors and electrical equipment",6424,6353
+31048,likely to become detached,"Lamps, reflectors and electrical equipment",1236,1229
+31049,does not emit a steady red light,"Lamps, reflectors and electrical equipment",12039,11974
+31050,does not face the rear,"Lamps, reflectors and electrical equipment",423,423
+31051,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",1766,1752
+31052,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",657,655
+31058,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",260,260
+31059,not working,"Lamps, reflectors and electrical equipment",6511,5876
+31060,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",17,17
+31061,lens defective which has no effect on emitted light,"Lamps, reflectors and electrical equipment",1526,1499
+31062,lens defective such that emitted light is adversely affected,"Lamps, reflectors and electrical equipment",260,248
+31063,insecure,"Lamps, reflectors and electrical equipment",2261,2183
+31064,likely to become detached,"Lamps, reflectors and electrical equipment",289,286
+31065,does not emit a steady white light,"Lamps, reflectors and electrical equipment",102,80
+31066,does not face the front,"Lamps, reflectors and electrical equipment",238,234
+31068,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",256,254
+31075,lens defective such that emitted light is adversely affected,"Lamps, reflectors and electrical equipment",3079,3044
+31076,insecure,"Lamps, reflectors and electrical equipment",684,680
+31077,likely to become detached,"Lamps, reflectors and electrical equipment",104,102
+31078,does not emit a steady white light,"Lamps, reflectors and electrical equipment",2166,2135
+31079,does not face the rear,"Lamps, reflectors and electrical equipment",59,59
+31082,does not operate automatically when reverse gear is selected,"Lamps, reflectors and electrical equipment",893,888
+31083,throwing direct white light to the rear,"Lamps, reflectors and electrical equipment",5043,4733
+31084,inoperative in the case of multiple lamps or light sources,"Lamps, reflectors and electrical equipment",1230477,1229913
+31085,missing in the case of multiple lamps or light sources,"Lamps, reflectors and electrical equipment",20543,20528
+31086,inoperative in the case of a single lamp or all lamps,"Lamps, reflectors and electrical equipment",394571,358039
+31087,missing in the case of a single lamp or all lamps,"Lamps, reflectors and electrical equipment",9368,8995
+31088,insecure,"Lamps, reflectors and electrical equipment",12819,12332
+31089,likely to become detached,"Lamps, reflectors and electrical equipment",2261,2154
+31090,does not illuminate simultaneously with the position lamps,"Lamps, reflectors and electrical equipment",58457,53578
+31091,defective or damaged by up to 50% of the reflecting surface,"Lamps, reflectors and electrical equipment",65863,63573
+31092,defective or damaged by more than 50% of the reflecting surface,"Lamps, reflectors and electrical equipment",8410,7855
+31093,insecure,"Lamps, reflectors and electrical equipment",4876,4755
+31094,likely to become detached,"Lamps, reflectors and electrical equipment",748,726
+31095,not facing the rear,"Lamps, reflectors and electrical equipment",116,114
+31096,not red in colour,"Lamps, reflectors and electrical equipment",1479,1118
+31097,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",285,278
+31098,missing,"Lamps, reflectors and electrical equipment",12747,11706
+31099,reflecting white to the rear,"Lamps, reflectors and electrical equipment",698,648
+31100,missing,"Lamps, reflectors and electrical equipment",105,105
+31101,not working,"Lamps, reflectors and electrical equipment",1583,1574
+31102,inoperative,"Lamps, reflectors and electrical equipment",7470,7036
+31103,missing,"Lamps, reflectors and electrical equipment",215,210
+31104,inoperative,"Lamps, reflectors and electrical equipment",1708,1700
+31105,missing,"Lamps, reflectors and electrical equipment",74,74
+31106,is not a flashing light,"Lamps, reflectors and electrical equipment",695,693
+31107,missing,"Lamps, reflectors and electrical equipment",339,338
+31108,not working,"Lamps, reflectors and electrical equipment",4278,4276
+31109,insecure,"Lamps, reflectors and electrical equipment",2335,2333
+31110,likely to become detached,"Lamps, reflectors and electrical equipment",562,562
+31111,wiring insulation damaged or deteriorated,"Lamps, reflectors and electrical equipment",1189,1189
+31112,wiring insulation damaged or deteriorated and likely to cause a short-circuit,"Lamps, reflectors and electrical equipment",505,505
+31113,(13 pin) not operating the trailer lamps as intended,"Lamps, reflectors and electrical equipment",2126,2117
+31114,(13 pin) not functioning at all,"Lamps, reflectors and electrical equipment",929,929
+31115,inadequately secured,"Lamps, reflectors and electrical equipment",3388,3176
+31116,insecure,"Lamps, reflectors and electrical equipment",3214,3054
+31117,insecure and connectors likely to become disconnected,"Lamps, reflectors and electrical equipment",1710,1650
+31118,insecure and in contact with sharp edges,"Lamps, reflectors and electrical equipment",644,595
+31119,connectors for braking disconnected,"Lamps, reflectors and electrical equipment",278,256
+31120,connectors for steering disconnected,"Lamps, reflectors and electrical equipment",6,6
+31121,likely to drag on the ground,"Lamps, reflectors and electrical equipment",478,471
+31122,likely to touch hot or rotating parts,"Lamps, reflectors and electrical equipment",2417,2287
+31123,slightly deteriorated,"Lamps, reflectors and electrical equipment",525,519
+31124,heavily deteriorated,"Lamps, reflectors and electrical equipment",242,237
+31125,for braking components extremely deteriorated,"Lamps, reflectors and electrical equipment",273,262
+31126,for steering components extremely deteriorated,"Lamps, reflectors and electrical equipment",12,12
+31127,insulation slightly damaged or deteriorated,"Lamps, reflectors and electrical equipment",737,726
+31128,insulation so damaged or deteriorated it is likely to cause a short-circuit,"Lamps, reflectors and electrical equipment",480,471
+31129,insulation in such a condition there is an imminent risk of fire or formation of sparks,"Lamps, reflectors and electrical equipment",245,240
+31130,insecure but not likely to fall from carrier,"Lamps, reflectors and electrical equipment",129690,129650
+31131,insecure and likely to cause a short circuit,"Lamps, reflectors and electrical equipment",10964,10954
+31132,insecure and likely to fall from carrier,"Lamps, reflectors and electrical equipment",15455,15431
+31133,leaking,"Lamps, reflectors and electrical equipment",911,911
+31134,fractured,Suspension,2065,1937
+31135,insecure,Suspension,181,162
+31136,with loose fixing bolts,Suspension,114,100
+31137,insecure such that functionality is affected,Suspension,137,125
+31138,insecure such that stability is impaired,Suspension,158,143
+31139,with an unsafe modification,Suspension,98,94
+31140,modified so that axle functionality is affected,Suspension,24,23
+31141,modified so that vehicle stability is impaired,Suspension,28,27
+31142,has excessive vertical movement between stub axle and axle beam,Suspension,2070,1594
+31143,has excessive vertical movement between stub axle and axle beam such that directional stability is impaired,Suspension,76,62
+31144,has excessive vertical movement between stub axle and axle beam such that the stub axle is likely to become insecure,Suspension,64,52
+31145,fractured,Suspension,33,31
+31146,swivel pin and/or bush excessively worn,Suspension,334180,222128
+31147,swivel pin and/or bush insecure,Suspension,384,299
+31148,swivel pin and/or bush so worn or insecure that directional stability is impaired,Suspension,1873,1258
+31149,has excessive vertical movement between stub axle and axle beam,Suspension,1023,795
+31150,has excessive vertical movement between stub axle and axle beam such that directional stability is impaired,Suspension,23,18
+31151,has excessive vertical movement between stub axle and axle beam such that it is likely to become insecure,Suspension,20,15
+31152,is loose in the axle beam,Suspension,188,152
+31153,so loose it is likely to affect directional stability,Suspension,62,47
+31154,insecure in a stub axle,Suspension,79,68
+31155,so worn or insecure in a stub axle that directional stability is impaired,Suspension,367,296
+31156,has excessive play,Suspension,278796,239391
+31157,play so excessive it is likely to break up,Suspension,5978,5820
+31158,rough when rotated,Suspension,250816,231915
+31159,so rough it is likely to overheat or break up,Suspension,6714,6376
+31160,fractured,Road Wheels,19356,16853
+31161,has a welding defect,Road Wheels,1421,1296
+31162,tyre retaining ring not correctly fitted,Road Wheels,243,213
+31163,tyre retaining ring likely to come off,Road Wheels,12,12
+31164,badly distorted,Road Wheels,503023,410649
+31165,spigot mounting excessively worn,Road Wheels,159,144
+31166,distorted to the extent the tyre is likely to become detached,Road Wheels,790,758
+31167,spigot mounting distorted to the extent the wheel is likely to become detached,Road Wheels,12,9
+31168,spigot mounting worn to the extent that wheel is likely to become detached,Road Wheels,16,12
+31169,fixings not compatible,Road Wheels,972,669
+31170,fixing loose,Road Wheels,3745,3487
+31171,fixing missing,Road Wheels,117912,83929
+31172,more than one fixing loose,Road Wheels,1315,1214
+31173,more than one fixing missing,Road Wheels,6231,5222
+31174,spigot mounting excessively worn,Road Wheels,488,404
+31175,spigot mounting damaged to the extent that wheel security is adversely affected,Road Wheels,97,90
+31176,spigot mounting worn to the extent that wheel security is adversely affected,Road Wheels,47,41
+31180,of different size tyres are fitted on twin wheels,Tyres,373,360
+31181,of different sizes are fitted on the same axle.,Tyres,34566,33065
+31182,with different aspect ratios are fitted on the same axle.,Tyres,5648,5342
+31183,with different aspect ratios are fitted on twin wheels,Tyres,122,115
+31184,with different structures are fitted across the same axle,Tyres,1034,959
+31186,has a cut in excess of the requirements deep enough to reach the ply or cords,Tyres,1183169,966761
+31188,has ply or cords damaged,Tyres,22684,20161
+31189,has ply or cords exposed,Tyres,545998,448207
+31190,fouling a part of the vehicle,Tyres,10179,8390
+31191,has had the tread recut,Tyres,1436,1205
+31194,tread depth below requirements of 1.6mm,Tyres,10605867,6905484
+31195,tread pattern not visible over the whole tread area when minimum depth required is 1.0mm,Tyres,1187594,833297
+31198,fractured,Suspension,8801,7517
+31199,seriously weakened,Suspension,232,177
+31200,main leaf fractured,Suspension,3585,2998
+31201,missing,Suspension,37,33
+31202,missing and directional control affected,Suspension,29,25
+31203,with an unsafe modification,Suspension,718,588
+31204,modified so the suspension is inoperative,Suspension,21,13
+31205,anchor bracket insecure,Suspension,59,47
+31206,anchor bracket insecure to the extent that relative movement is visible,Suspension,38,36
+31207,anchor bracket corroded and seriously weakened,Suspension,1542,1084
+31208,anchor bracket damaged and seriously weakened,Suspension,83,75
+31209,anchor bracket fractured,Suspension,154,131
+31210,shackle bracket insecure,Suspension,75,65
+31211,shackle bracket insecure to the extent that relative movement is visible,Suspension,71,57
+31212,shackle bracket corroded and seriously weakened,Suspension,2189,1536
+31213,shackle bracket damaged and seriously weakened,Suspension,60,50
+31214,shackle bracket fractured,Suspension,73,57
+31215,anchor pin or bush excessively worn,Suspension,4920,3416
+31216,shackle pin or bush excessively worn,Suspension,14327,9388
+31217,anchor pin or bush likely to become detached,Suspension,63,50
+31218,shackle pin or bush likely to become detached,Suspension,67,51
+31219,saddle is moving relative to the spring,Suspension,52,46
+31220,saddle in such a condition it is seriously weakened,Suspension,16,10
+31221,saddle is fractured,Suspension,190,158
+31222,fixing bolt insecure,Suspension,229,197
+31223,fixing bolt missing,Suspension,25,21
+31224,fixings loose to the extent that relative movement is visible,Suspension,217,181
+31225,insecure,Suspension,4018,3674
+31226,corroded so that its cross sectional area is reduced and seriously weakened,Suspension,2054132,1386849
+31227,fractured or broken,Suspension,748280,674063
+31228,worn so that its cross sectional area is reduced and seriously weakened,Suspension,13366,11818
+31229,missing,Suspension,267,259
+31230,missing and directional control affected,Suspension,419,406
+31231,with an unsafe modification,Suspension,3046,2632
+31232,modified so the suspension is inoperative,Suspension,187,161
+31233,mounting insecure,Suspension,1046,947
+31234,mounting insecure to the extent that relative movement is visible,Suspension,1312,1136
+31235,mounting corroded and seriously weakened,Suspension,36848,25551
+31236,mounting damaged and seriously weakened,Suspension,9169,7050
+31237,mounting fractured,Suspension,593,562
+31238,insecure at an end fixing,Suspension,11,11
+31239,fixings loose to the extent that relative movement is visible,Suspension,21,21
+31240,corroded and seriously weakened,Suspension,26,22
+31241,damaged and seriously weakened,Suspension,8,8
+31242,fractured,Suspension,27,27
+31243,missing,Suspension,1,1
+31244,missing and directional control affected,Suspension,4,4
+31245,with an unsafe modification,Suspension,24,21
+31246,modified so the suspension is inoperative,Suspension,11,9
+31247,attachment bracket insecure,Suspension,9,7
+31249,end fixing loose to the extent that relative movement is visible,Suspension,14,14
+31250,attachment bracket corroded and seriously weakened,Suspension,5,4
+31251,attachment bracket damaged and seriously weakened,Suspension,1,1
+31252,attachment bracket fractured,Suspension,3,3
+31253,insecurely attached,Suspension,17,15
+31254,missing,Suspension,9,7
+31255,missing and directional control affected,Suspension,4,4
+31257,modified so the suspension is inoperative,Suspension,4,4
+31258,insecurely attached,Suspension,7,6
+31259,insecure to the extent that relative movement is visible,Suspension,8,6
+31260,attachment bracket corroded and seriously weakened,Suspension,3,2
+31261,attachment bracket damaged and seriously weakened,Suspension,19,10
+31263,attachment corroded and seriously weakened,Suspension,79,69
+31264,attachment fractured,Suspension,2,2
+31265,missing,Suspension,146,135
+31266,insecurely attached,Suspension,5778,5271
+31267,likely to become detached,Suspension,4455,3935
+31268,damaged to the extent that it does not function,Suspension,189243,134163
+31270,insecurely attached,Suspension,1006,938
+31271,insecure and impairing directional stability,Suspension,562,515
+31272,likely to become detached,Suspension,638,575
+31273,missing,Suspension,9,9
+31274,corroded and seriously weakened,Suspension,137923,92254
+31275,damaged and seriously weakened,Suspension,9040,7871
+31276,fractured,Suspension,466,430
+31277,likely to fail,Suspension,517,475
+31278,has an unsafe modification,Suspension,1390,1220
+31279,modified so the suspension is inoperative,Suspension,44,40
+31280,modified so the suspension is likely to fail other components,Suspension,100,92
+31281,attachment bracket/mounting insecure and impairing directional stability,Suspension,2359,2029
+31282,attachment bracket/mounting likely to become detached,Suspension,1142,1026
+31283,attachment bracket/mounting missing,Suspension,117,108
+31284,mounting corroded and seriously weakened,Suspension,13319,9850
+31285,mounting damaged and seriously weakened,Suspension,24895,20726
+31286,mounting fractured,Suspension,654,594
+31287,mounting likely to fail,Suspension,2270,1997
+31288,mounting has an unsafe modification,Suspension,933,785
+31289,mounting modified so the suspension is inoperative,Suspension,42,38
+31290,mounting modified so the suspension is likely to fail other components,Suspension,109,97
+31291,ball joint excessively worn,Suspension,11049,9646
+31292,pin or bush excessively worn,Suspension,208357,162619
+31293,ball joint likely to become detached,Suspension,58,55
+31294,pin or bush likely to become detached,Suspension,566,516
+31295,ball joint dust cover severely deteriorated,Suspension,616,462
+31296,ball joint dust cover missing,Suspension,8,8
+31297,ball joint dust cover no longer prevents the ingress of dirt,Suspension,412,330
+31298,insecurely attached,Suspension,2709,2498
+31299,insecure and impairing directional stability,Suspension,1297,1186
+31300,likely to become detached,Suspension,1781,1574
+31301,missing,Suspension,14,14
+31302,corroded and seriously weakened,Suspension,870061,541666
+31303,damaged and seriously weakened,Suspension,11319,9837
+31304,fractured,Suspension,1767,1525
+31305,likely to fail,Suspension,1958,1620
+31306,has an unsafe modification,Suspension,1332,1141
+31307,modified so the suspension is inoperative,Suspension,28,24
+31309,attachment bracket/mounting insecure,Suspension,1536,1442
+31310,attachment bracket/mounting insecure and impairing directional stability,Suspension,646,590
+31311,attachment bracket/mounting likely to become detached,Suspension,598,553
+31312,attachment bracket/mounting missing,Suspension,224,203
+31313,attachment bracket/mounting corroded and seriously weakened,Suspension,11158,7829
+31314,attachment bracket/mounting damaged and seriously weakened,Suspension,1783,1254
+31315,attachment bracket/mounting fractured,Suspension,257,240
+31316,attachment bracket/mounting likely to fail,Suspension,170,151
+31317,attachment bracket modified and seriously weakened,Suspension,185,161
+31318,mounting has an unsafe modification,Suspension,463,408
+31319,mounting modified so the suspension is inoperative,Suspension,3,2
+31320,mounting modified so the suspension is likely to fail other components,Suspension,28,27
+31321,ball joint excessively worn,Suspension,1160518,1008335
+31322,pin or bush excessively worn,Suspension,3818527,2483649
+31323,ball joint likely to become detached,Suspension,30586,28382
+31324,pin or bush likely to become detached,Suspension,23559,19649
+31325,ball joint dust cover severely deteriorated,Suspension,446140,344470
+31326,ball joint dust cover missing,Suspension,1101,992
+31327,ball joint dust cover no longer prevents the ingress of dirt,Suspension,192318,153177
+31328,insecurely attached,Suspension,171,156
+31329,insecure and impairing directional stability,Suspension,80,76
+31330,likely to become detached,Suspension,113,97
+31331,missing,Suspension,19,17
+31332,attachment bracket/mounting corroded and seriously weakened,Suspension,224,186
+31333,attachment bracket/mounting damaged and seriously weakened,Suspension,121,106
+31334,corroded and seriously weakened,Suspension,4408,3082
+31335,damaged and seriously weakened,Suspension,720,659
+31336,fractured,Suspension,135,122
+31337,likely to fail,Suspension,82,64
+31338,has an unsafe modification,Suspension,36,31
+31339,modified so the suspension is inoperative,Suspension,2,2
+31340,modified so the suspension is likely to fail other components,Suspension,4,3
+31341,attachment bracket/mounting insecure,Suspension,70,66
+31342,attachment bracket/mounting insecure and impairing directional stability,Suspension,75,66
+31343,attachment bracket/mounting likely to become detached,Suspension,31,26
+31344,attachment bracket/mounting missing,Suspension,9,8
+31345,attachment bracket/mounting fractured,Suspension,19,18
+31346,attachment bracket/mounting likely to fail,Suspension,20,18
+31347,mounting has an unsafe modification,Suspension,50,43
+31349,mounting modified so the suspension is likely to fail other components,Suspension,1,1
+31350,ball joint excessively worn,Suspension,10924,9492
+31351,pin or bush excessively worn,Suspension,21208,14923
+31352,ball joint likely to become detached,Suspension,161,150
+31353,pin or bush likely to become detached,Suspension,109,94
+31354,ball joint dust cover severely deteriorated,Suspension,7757,5903
+31355,ball joint dust cover missing,Suspension,101,90
+31356,ball joint dust cover no longer prevents the ingress of dirt,Suspension,6096,4581
+31357,insecurely attached,Suspension,1602,1517
+31358,insecure and impairing directional stability,Suspension,730,694
+31359,likely to become detached,Suspension,807,715
+31360,missing,Suspension,601,566
+31361,corroded and seriously weakened,Suspension,78710,71788
+31362,damaged and seriously weakened,Suspension,5253,4619
+31363,fractured,Suspension,2100,2028
+31364,likely to fail,Suspension,266,236
+31365,has an unsafe modification,Suspension,1027,905
+31366,modified so the suspension is inoperative,Suspension,17,13
+31367,modified so the suspension is likely to fail other components,Suspension,157,146
+31368,attachment bracket/mounting insecure,Suspension,1275,1191
+31369,attachment bracket/mounting insecure and impairing directional stability,Suspension,654,605
+31370,attachment bracket/mounting likely to become detached,Suspension,297,272
+31371,attachment bracket/mounting missing,Suspension,433,397
+31372,attachment bracket/mounting corroded and seriously weakened,Suspension,3493,2656
+31373,attachment bracket/mounting damaged and seriously weakened,Suspension,979,861
+31374,attachment bracket/mounting fractured,Suspension,930,874
+31375,attachment bracket/mounting likely to fail,Suspension,82,68
+31376,mounting has an unsafe modification,Suspension,166,150
+31377,mounting modified so the suspension is inoperative,Suspension,15,15
+31378,mounting modified so the suspension is likely to fail other components,Suspension,39,36
+31379,ball joint excessively worn,Suspension,217330,183016
+31380,pin or bush excessively worn,Suspension,257934,187074
+31381,ball joint likely to become detached,Suspension,4652,4249
+31382,pin or bush likely to become detached,Suspension,1216,1093
+31383,ball joint dust cover severely deteriorated,Suspension,125579,106190
+31384,ball joint dust cover missing,Suspension,956,870
+31385,ball joint dust cover no longer prevents the ingress of dirt,Suspension,115564,95128
+31386,insecurely attached,Suspension,11096,10417
+31387,insecure and impairing directional stability,Suspension,4610,4297
+31388,likely to become detached,Suspension,2326,2152
+31389,missing,Suspension,4505,4044
+31390,corroded and seriously weakened,Suspension,10473,7222
+31391,damaged and seriously weakened,Suspension,12923,11381
+31392,attachment bracket/mounting fractured,Suspension,1763,1626
+31393,attachment bracket/mounting likely to fail,Suspension,473,407
+31394,fractured,Suspension,17260,16018
+31395,likely to fail,Suspension,812,705
+31396,has an unsafe modification,Suspension,1323,1133
+31397,ball joint excessively worn,Suspension,839351,706062
+31398,pin or bush excessively worn,Suspension,274108,187355
+31399,ball joint likely to become detached,Suspension,9612,9066
+31400,pin or bush likely to become detached,Suspension,5590,4997
+31401,ball joint dust cover severely deteriorated,Suspension,257522,218221
+31402,ball joint dust cover missing,Suspension,1563,1402
+31403,ball joint dust cover no longer prevents the ingress of dirt,Suspension,281752,230764
+31404,insecurely attached,Suspension,872,824
+31405,insecure and impairing directional stability,Suspension,322,307
+31406,likely to become detached,Suspension,512,491
+31407,corroded and seriously weakened,Suspension,1100850,954388
+31408,damaged and seriously weakened,Suspension,4444,4366
+31409,fractured,Suspension,1295,1224
+31410,likely to fail,Suspension,842,808
+31411,has an unsafe modification,Suspension,997,961
+31412,modified so the suspension is inoperative,Suspension,1,1
+31413,modified so the suspension is likely to fail other components,Suspension,44,43
+31414,attachment bracket/mounting insecure,Suspension,1043,943
+31415,attachment bracket/mounting insecure and impairing directional stability,Suspension,244,222
+31416,attachment bracket/mounting likely to become detached,Suspension,409,329
+31417,attachment bracket/mounting missing,Suspension,329,305
+31418,attachment bracket/mounting fractured,Suspension,429,371
+31419,attachment bracket/mounting likely to fail,Suspension,417,330
+31420,mounting has an unsafe modification,Suspension,449,379
+31421,mounting modified so the suspension is inoperative,Suspension,1,1
+31422,mounting modified so the suspension is likely to fail other components,Suspension,15,14
+31423,ball joint excessively worn,Suspension,3443,3119
+31424,pin or bush excessively worn,Suspension,128415,90580
+31425,ball joint likely to become detached,Suspension,47,44
+31426,pin or bush likely to become detached,Suspension,368,279
+31427,ball joint dust cover severely deteriorated,Suspension,645,545
+31428,ball joint dust cover missing,Suspension,1,1
+31429,ball joint dust cover no longer prevents the ingress of dirt,Suspension,201,170
+31430,insecurely attached,Suspension,798,693
+31431,insecure and impairing directional stability,Suspension,169,150
+31432,likely to become detached,Suspension,159,142
+31433,missing,Suspension,330,262
+31434,corroded and seriously weakened,Suspension,140705,124048
+31435,damaged and seriously weakened,Suspension,2525,2019
+31436,fractured,Suspension,177,163
+31437,likely to fail,Suspension,179,155
+31438,has an unsafe modification,Suspension,601,515
+31439,modified so the suspension is inoperative,Suspension,53,45
+31440,modified so the suspension is likely to fail other components,Suspension,70,60
+31441,attachment bracket/mounting insecure and impairing directional stability,Suspension,282,256
+31442,attachment bracket/mounting likely to become detached,Suspension,226,194
+31443,attachment bracket/mounting missing,Suspension,133,118
+31444,attachment bracket/mounting corroded and seriously weakened,Suspension,1214,943
+31445,attachment bracket/mounting damaged and seriously weakened,Suspension,503,435
+31446,attachment bracket/mounting fractured,Suspension,396,342
+31447,attachment bracket/mounting likely to fail,Suspension,221,193
+31448,mounting has an unsafe modification,Suspension,107,95
+31449,mounting modified so the suspension is inoperative,Suspension,10,10
+31450,mounting modified so the suspension is likely to fail other components,Suspension,43,36
+31451,ball joint excessively worn,Suspension,62552,53524
+31452,pin or bush excessively worn,Suspension,85342,59924
+31453,ball joint likely to become detached,Suspension,2133,1955
+31454,pin or bush likely to become detached,Suspension,394,310
+31455,ball joint dust cover severely deteriorated,Suspension,39773,31185
+31456,ball joint dust cover missing,Suspension,95,81
+31457,ball joint dust cover no longer prevents the ingress of dirt,Suspension,12619,10269
+31458,system inoperative,Suspension,1431,1387
+31459,damaged or deteriorated and function affected,Suspension,667,556
+31460,modified so that its function is affected,Suspension,104,89
+31461,damaged or deteriorated and function is seriously affected,Suspension,97,87
+31462,modified so that its function is seriously affected,Suspension,15,13
+31463,leaking,Suspension,518,473
+31464,damaged or deteriorated and function affected,Suspension,49,48
+31465,modified so that its function is affected,Suspension,8,4
+31466,damaged or deteriorated and function is seriously affected,Suspension,5,4
+31467,modified so that its function is seriously affected,Suspension,1,1
+31468,leaking,Suspension,25,25
+31469,damaged or deteriorated and function affected,Suspension,1493,1135
+31470,modified so that its function is affected,Suspension,28,24
+31471,damaged or deteriorated and function is seriously affected,Suspension,128,112
+31472,modified so that its function is seriously affected,Suspension,6,6
+31473,leaking,Suspension,195,173
+31474,damaged or deteriorated and function affected,Suspension,171,162
+31475,modified so that its function is affected,Suspension,30,28
+31476,damaged or deteriorated and function is seriously affected,Suspension,63,60
+31477,modified so that its function is seriously affected,Suspension,7,7
+31478,leaking,Suspension,16,16
+31479,damaged or deteriorated and function affected,Suspension,918,826
+31480,modified so that its function is affected,Suspension,29,27
+31481,damaged or deteriorated and function is seriously affected,Suspension,32,29
+31483,leaking,Suspension,333,326
+31484,component leaking,Suspension,345,318
+31485,prescribed area excessively corroded significantly reducing structural strength,Suspension,646721,406941
+31486,prescribed area excessively damaged significantly reducing structural strength,Suspension,19196,15640
+31487,prescribed area fractured significantly reducing structural strength,Suspension,2700,2073
+31488,prescribed area is inadequately repaired,Suspension,19377,14834
+31489,prescribed area damaged to the extent that control of the vehicle is likely to be adversely affected,Suspension,271,235
+31490,prescribed area fractured to the extent that control of the vehicle is likely to be adversely affected,Suspension,463,372
+31491,prescribed area is corroded to the extent that control of the vehicle is likely to be adversely affected,Suspension,7637,5441
+31492,prescribed area so inadequately repaired that control of the vehicle is likely to be adversely affected,Suspension,340,283
+31493,prescribed area excessively corroded significantly reducing structural strength,Suspension,51783,34386
+31494,prescribed area excessively damaged significantly reducing structural strength,Suspension,1947,1537
+31495,prescribed area fractured significantly reducing structural strength,Suspension,162,138
+31496,prescribed area is inadequately repaired,Suspension,843,680
+31497,prescribed area damaged to the extent that control of the vehicle is likely to be adversely affected,Suspension,44,40
+31498,prescribed area fractured to the extent that control of the vehicle is likely to be adversely affected,Suspension,117,101
+31499,prescribed area is corroded to the extent that control of the vehicle is likely to be adversely affected,Suspension,993,788
+31500,prescribed area so inadequately repaired that control of the vehicle is likely to be adversely affected,Suspension,32,22
+31501,prescribed area excessively corroded significantly reducing structural strength,Suspension,166824,128452
+31502,prescribed area excessively damaged significantly reducing structural strength,Suspension,3535,3147
+31503,prescribed area fractured significantly reducing structural strength,Suspension,557,510
+31504,prescribed area is inadequately repaired,Suspension,3549,3029
+31505,prescribed area damaged to the extent that control of the vehicle is likely to be adversely affected,Suspension,143,125
+31506,prescribed area fractured to the extent that control of the vehicle is likely to be adversely affected,Suspension,215,197
+31507,prescribed area is corroded to the extent that control of the vehicle is likely to be adversely affected,Suspension,2229,1881
+31508,prescribed area so inadequately repaired that control of the vehicle is likely to be adversely affected,Suspension,154,137
+31509,is deformed and structural rigidity is significantly reduced,"Body, chassis, structure",8820,8007
+31510,is fractured and structural rigidity is significantly reduced,"Body, chassis, structure",2675,2252
+31511,has a fracture which is likely to adversely affect braking or steering,"Body, chassis, structure",313,254
+31512,is so deformed it is likely to adversely affect braking or steering,"Body, chassis, structure",56,49
+31513,strengthening plate or fastening insecure,"Body, chassis, structure",102,93
+31514,strengthening plate or fastening so insecure that structural rigidity is seriously reduced,"Body, chassis, structure",371,298
+31515,corroded to the extent that the rigidity of the assembly is significantly reduced,"Body, chassis, structure",221343,173493
+31516,has excessive corrosion which adversely affects braking or steering,"Body, chassis, structure",1811,1369
+31517,is deformed and structural rigidity is significantly reduced,"Body, chassis, structure",22504,20590
+31518,is fractured and structural rigidity is significantly reduced,"Body, chassis, structure",3325,2696
+31519,has a fractured which is likely to adversely affect braking or steering,"Body, chassis, structure",75,63
+31520,is so deformed it is likely to adversely affect braking or steering,"Body, chassis, structure",67,53
+31521,strengthening plate or fastening insecure,"Body, chassis, structure",88,81
+31522,strengthening plate or fastening so insecure that structural rigidity is seriously reduced,"Body, chassis, structure",410,314
+31523,corroded to the extent that the rigidity of the assembly is significantly reduced,"Body, chassis, structure",296619,207561
+31524,has excessive corrosion which adversely affects braking or steering,"Body, chassis, structure",1522,1059
+31525,is deformed and structural rigidity is significantly reduced,"Body, chassis, structure",830,784
+31526,is fractured and structural rigidity is significantly reduced,"Body, chassis, structure",364,334
+31527,has a fracture which is likely to adversely affect braking or steering,"Body, chassis, structure",99,91
+31528,is so deformed it is likely to adversely affect braking or steering,"Body, chassis, structure",29,28
+31529,strengthening plate or fastening insecure,"Body, chassis, structure",86,76
+31530,strengthening plate or fastening so insecure that structural rigidity is seriously reduced,"Body, chassis, structure",88,71
+31531,corroded to the extent that the rigidity of the assembly is significantly reduced,"Body, chassis, structure",67143,58382
+31532,has excessive corrosion which adversely affects braking or steering,"Body, chassis, structure",643,595
+31533,has a major leak of exhaust gases,"Body, chassis, structure",1101712,1081485
+31534,system insecure,"Body, chassis, structure",454924,441178
+31535,fumes entering cabin,"Body, chassis, structure",5303,5303
+31536,fumes causing a danger to health of persons on board,"Body, chassis, structure",2218,2215
+31537,shield missing where fitted as original equipment creating a risk of fire,"Body, chassis, structure",6854,6784
+31538,noise is clearly in excess of that emitted by a similar vehicle fitted with a standard silencer in average condition,"Body, chassis, structure",28566,28526
+31539,silencer insecure,"Body, chassis, structure",36557,36264
+31540,silencer likely to become detached,"Body, chassis, structure",5867,5838
+31541,insecure,"Body, chassis, structure",6482,6456
+31542,so insecure there is a risk of fire,"Body, chassis, structure",166,165
+31543,leaking,"Body, chassis, structure",3161,3161
+31544,leaking excessively or a risk of fire,"Body, chassis, structure",457,457
+31545,exhaust shield missing where fitted as original equipment creating a risk of fire,"Body, chassis, structure",4277,4275
+31546,insecure,"Body, chassis, structure",308,308
+31547,so insecure there is a risk of fire,"Body, chassis, structure",42,42
+31548,leaking,"Body, chassis, structure",1581,1581
+31549,leaking excessively or a risk of fire,"Body, chassis, structure",192,192
+31550,chafing,"Body, chassis, structure",212,211
+31552,insecure,"Body, chassis, structure",2146,2140
+31553,so insecure there is a risk of fire,"Body, chassis, structure",158,158
+31554,leaking,"Body, chassis, structure",4203,4193
+31555,union leaking,"Body, chassis, structure",759,759
+31556,leaking excessively or a risk of fire,"Body, chassis, structure",695,694
+31557,union leaking excessively or a risk of fire,"Body, chassis, structure",47,47
+31558,chafing,"Body, chassis, structure",854,853
+31559,damaged,"Body, chassis, structure",587,584
+31560,component leaking,"Body, chassis, structure",613,613
+31561,ineffective,"Body, chassis, structure",21703,21701
+31562,missing,"Body, chassis, structure",9891,9890
+31563,component leaking excessively or a risk of fire,"Body, chassis, structure",1593,1593
+31564,component defective in the case of LPG/CNG/ LNG or hydrogen systems,"Body, chassis, structure",18,18
+31565,damaged and likely to cause injury when grazed or contacted,"Body, chassis, structure",16013,15362
+31566,insecure,"Body, chassis, structure",30343,28818
+31567,likely to become detached,"Body, chassis, structure",2321,2262
+31568,carrier fractured,Road Wheels,85,85
+31569,carrier insecure,Road Wheels,1477,1477
+31570,insecure in carrier,Road Wheels,1179,1179
+31571,likely to become detached,Road Wheels,179,177
+31572,component defective,"Body, chassis, structure",131,130
+31573,component excessively damaged,"Body, chassis, structure",460,456
+31574,component fractured,"Body, chassis, structure",10,10
+31575,component excessively worn,"Body, chassis, structure",141,139
+31576,component so worn it is likely to fail,"Body, chassis, structure",10,10
+31577,attachment defective,"Body, chassis, structure",80,77
+31578,attachment insecure,"Body, chassis, structure",397,387
+31579,attachment likely to become detached,"Body, chassis, structure",82,81
+31580,safety device damaged,"Body, chassis, structure",19,19
+31581,safety device not operating correctly,"Body, chassis, structure",45,44
+31582,coupling indicator not working,"Body, chassis, structure",51,49
+31583,obstructing a lamp,"Body, chassis, structure",198,198
+31584,obstructing the registration plate,"Body, chassis, structure",799,798
+31585,obstructing the registration plate so that it is unreadable,"Body, chassis, structure",158,154
+31586,with an unsafe modification to secondary components,"Body, chassis, structure",23,23
+31587,with an unsafe modification to primary components,"Body, chassis, structure",90,90
+31588,coupling too weak,"Body, chassis, structure",23,23
+31595,securing bolt loose,"Body, chassis, structure",1154,1101
+31596,securing bolt missing,"Body, chassis, structure",420,412
+31597,likely to become detached,"Body, chassis, structure",642,619
+31598,bearing excessively worn,"Body, chassis, structure",1312,1286
+31599,bearing likely to break up,"Body, chassis, structure",388,377
+31600,badly damaged,"Body, chassis, structure",1410,1291
+31601,bent,"Body, chassis, structure",63,62
+31602,excessively worn,"Body, chassis, structure",19748,17480
+31603,so worn it is likely to fail,"Body, chassis, structure",640,613
+31604,constant velocity boot severely deteriorated,"Body, chassis, structure",627989,572700
+31605,constant velocity boot missing,"Body, chassis, structure",2457,2305
+31606,"constant velocity boot split or insecure, no longer prevents the ingress of dirt","Body, chassis, structure",502515,446580
+31607,excessively deteriorated,"Body, chassis, structure",3872,3526
+31608,so deteriorated it is likely to fail,"Body, chassis, structure",88,80
+31609,fractured,"Body, chassis, structure",60,58
+31610,insecure,"Body, chassis, structure",312,305
+31611,likely to fail,"Body, chassis, structure",185,183
+31612,securing bolt loose,"Body, chassis, structure",282,279
+31613,securing bolt missing,"Body, chassis, structure",222,220
+31614,likely to become detached,"Body, chassis, structure",408,403
+31615,bearing excessively worn,"Body, chassis, structure",16779,16655
+31616,bearing likely to break up,"Body, chassis, structure",317,316
+31617,badly damaged,"Body, chassis, structure",436,435
+31618,bent,"Body, chassis, structure",3,3
+31619,excessively worn,"Body, chassis, structure",12483,11970
+31620,so worn it is likely to fail,"Body, chassis, structure",910,887
+31621,constant velocity boot severely deteriorated,"Body, chassis, structure",4008,3864
+31622,constant velocity boot missing,"Body, chassis, structure",182,173
+31623,constant velocity boot no longer prevents the ingress of dirt,"Body, chassis, structure",13018,12175
+31624,excessively deteriorated,"Body, chassis, structure",23649,23515
+31625,so deteriorated it is likely to fail,"Body, chassis, structure",198,197
+31626,fractured,"Body, chassis, structure",103,103
+31627,insecure,"Body, chassis, structure",380,378
+31628,likely to fail,"Body, chassis, structure",314,312
+31629,securing bolt loose,"Body, chassis, structure",16,15
+31630,securing bolt missing,"Body, chassis, structure",13,11
+31631,likely to become detached,"Body, chassis, structure",29,28
+31632,excessively worn,"Body, chassis, structure",97,96
+31633,so worn it is likely to fail,"Body, chassis, structure",6,6
+31634,excessively worn,"Body, chassis, structure",6664,6653
+31635,so worn it is likely to fail,"Body, chassis, structure",227,227
+31636,bracket damaged or deteriorated resulting in excessive movement,"Body, chassis, structure",1896,1861
+31637,damaged or deteriorated resulting in excessive movement,"Body, chassis, structure",35980,35307
+31638,bracket excessively loose,"Body, chassis, structure",404,400
+31639,bracket fractured,"Body, chassis, structure",186,182
+31640,bracket missing,"Body, chassis, structure",44,44
+31641,excessively loose,"Body, chassis, structure",836,824
+31642,fractured,"Body, chassis, structure",266,264
+31643,missing,"Body, chassis, structure",50,50
+31644,component corroded and likely to cause injury,"Body, chassis, structure",2943,2447
+31645,component damaged and likely to cause injury,"Body, chassis, structure",16274,15373
+31646,component insecure,"Body, chassis, structure",9716,8982
+31647,panel corroded and likely to cause injury,"Body, chassis, structure",5631,4747
+31648,panel damaged and likely to cause injury,"Body, chassis, structure",4614,4370
+31649,panel insecure,"Body, chassis, structure",7966,7023
+31650,component likely to become detached,"Body, chassis, structure",1272,1177
+31651,panel likely to become detached,"Body, chassis, structure",370,330
+31652,likely to become detached,"Body, chassis, structure",8070,7946
+31653,pillar insecure,"Body, chassis, structure",13,13
+31654,pillar so insecure that load stability or security is likely to be seriously impaired,"Body, chassis, structure",25,19
+31655,passenger compartment in such a condition that it permits the entry of exhaust fumes,"Body, chassis, structure",136,136
+31656,passenger compartment in such a condition that exhaust fumes lead to a danger to health of persons on board,"Body, chassis, structure",167,166
+31657,has an unsafe modification,"Body, chassis, structure",350,294
+31658,modification likely to adversely affect braking or steering,"Body, chassis, structure",80,43
+31659,insecure,"Body, chassis, structure",3949,3563
+31660,insecure to the extent that stability is seriously impaired,"Body, chassis, structure",219,168
+31661,obviously not squarely located on chassis,"Body, chassis, structure",56,38
+31662,mounting fixings insecure,"Body, chassis, structure",2394,1929
+31663,mounting fixings missing,"Body, chassis, structure",486,405
+31664,mounting fixings insecure such that stability is seriously impaired,"Body, chassis, structure",215,146
+31665,mounting fixings missing such that stability is seriously impaired,"Body, chassis, structure",40,31
+31669,component corroded and likely to cause injury,"Body, chassis, structure",131,129
+31670,component damaged and likely to cause injury,"Body, chassis, structure",1031,1015
+31671,component insecure,"Body, chassis, structure",357,357
+31672,corroded and likely to cause injury,"Body, chassis, structure",58,58
+31673,damaged and likely to cause injury,"Body, chassis, structure",138,137
+31674,insecure,"Body, chassis, structure",1004,1003
+31675,component likely to become detached,"Body, chassis, structure",70,70
+31676,likely to become detached,"Body, chassis, structure",40,39
+31677,cannot be secured in the closed position,"Body, chassis, structure",3326,3325
+31678,component corroded and likely to cause injury,"Body, chassis, structure",4,4
+31679,component damaged and likely to cause injury,"Body, chassis, structure",32,30
+31680,component insecure,"Body, chassis, structure",35,35
+31681,corroded and likely to cause injury,"Body, chassis, structure",9,8
+31682,damaged and likely to cause injury,"Body, chassis, structure",15,15
+31683,insecure,"Body, chassis, structure",214,213
+31684,component likely to become detached,"Body, chassis, structure",9,9
+31685,likely to become detached,"Body, chassis, structure",9,8
+31687,pillar so insecure that load stability or security is likely to be seriously impaired,"Body, chassis, structure",1,1
+31688,cannot be secured in the closed position,"Body, chassis, structure",413,413
+31689,cannot be secured in the closed position,"Body, chassis, structure",236,231
+31690,likely to open inadvertently or not remain closed in the case of a sliding door,"Body, chassis, structure",98,93
+31691,likely to open inadvertently or not remain closed,"Body, chassis, structure",127,124
+31692,component corroded and likely to cause injury,"Body, chassis, structure",1,1
+31693,component damaged and likely to cause injury,"Body, chassis, structure",4,3
+31694,component insecure,"Body, chassis, structure",3,3
+31695,corroded and likely to cause injury,"Body, chassis, structure",2,2
+31696,damaged and likely to cause injury,"Body, chassis, structure",1,1
+31697,insecure,"Body, chassis, structure",13,11
+31698,component likely to become detached,"Body, chassis, structure",1,1
+31699,likely to become detached,"Body, chassis, structure",4,3
+31702,cannot be secured in the closed position,"Body, chassis, structure",5,5
+31703,cannot be secured in the closed position,"Body, chassis, structure",97,96
+31704,insecure,"Body, chassis, structure",9,9
+31705,insecure to the extent that stability is seriously impaired,"Body, chassis, structure",3,2
+31706,obviously not squarely located on chassis,"Body, chassis, structure",2,2
+31707,mounting fixings insecure,"Body, chassis, structure",66,59
+31708,mounting fixings missing,"Body, chassis, structure",17,16
+31709,mounting fixings insecure such that stability is seriously impaired,"Body, chassis, structure",12,9
+31710,mounting fixings missing such that stability is seriously impaired,"Body, chassis, structure",3,2
+31711,"or chassis has excessive corrosion, seriously affecting its strength within 30cm of a cab mounting","Body, chassis, structure",20312,14124
+31712,or chassis has excessive corrosion to the extent that overall security or stability of the cab is impaired,"Body, chassis, structure",188,133
+31713,cannot be opened from inside the vehicle,"Body, chassis, structure",5673,5660
+31714,cannot be opened from outside the vehicle,"Body, chassis, structure",6151,6124
+31715,does not latch securely closed,"Body, chassis, structure",480,479
+31716,likely to open inadvertently or not remain closed in the case of a sliding door,"Body, chassis, structure",11,11
+31717,likely to open inadvertently or not remain closed,"Body, chassis, structure",330,327
+31718,catch deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",4526,4486
+31719,hinge deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",7069,6994
+31720,pillar deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",341,330
+31721,catch insecure,"Body, chassis, structure",413,411
+31722,catch missing,"Body, chassis, structure",146,146
+31723,hinge insecure,"Body, chassis, structure",412,408
+31724,hinge missing,"Body, chassis, structure",40,40
+31725,pillar insecure,"Body, chassis, structure",16,15
+31726,pillar missing,"Body, chassis, structure",4,4
+31727,cannot be opened from inside the vehicle,"Body, chassis, structure",8088,8072
+31728,cannot be opened from outside the vehicle,"Body, chassis, structure",11591,11526
+31729,does not latch securely closed,"Body, chassis, structure",308,308
+31730,likely to open inadvertently or not remain closed in the case of a sliding door,"Body, chassis, structure",8,8
+31731,likely to open inadvertently or not remain closed,"Body, chassis, structure",143,142
+31732,catch deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",2332,2302
+31733,hinge deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",919,856
+31734,pillar deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",135,130
+31735,catch insecure,"Body, chassis, structure",192,191
+31736,catch missing,"Body, chassis, structure",103,103
+31737,hinge insecure,"Body, chassis, structure",148,147
+31738,hinge missing,"Body, chassis, structure",2,2
+31739,pillar insecure,"Body, chassis, structure",3,3
+31740,pillar missing,"Body, chassis, structure",4,4
+31741,cannot be opened from outside the vehicle,"Body, chassis, structure",23858,22998
+31742,does not latch securely closed,"Body, chassis, structure",629,607
+31743,likely to open inadvertently or not remain closed in the case of a sliding door,"Body, chassis, structure",156,153
+31744,likely to open inadvertently or not remain closed,"Body, chassis, structure",304,286
+31745,catch deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",4848,4659
+31746,hinge deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",1559,1535
+31747,pillar deteriorated so the door cannot be readily opened or closed,"Body, chassis, structure",191,182
+31748,catch insecure,"Body, chassis, structure",362,354
+31749,catch missing,"Body, chassis, structure",116,114
+31750,hinge insecure,"Body, chassis, structure",195,188
+31751,hinge missing,"Body, chassis, structure",13,13
+31752,pillar insecure,"Body, chassis, structure",3,3
+31753,pillar missing,"Body, chassis, structure",2,2
+31754,excessively deteriorated,"Body, chassis, structure",1666,1301
+31755,insecure,"Body, chassis, structure",320,287
+31756,in such a condition it is likely to cause injury,"Body, chassis, structure",14,12
+31757,in such a condition it is likely to cause load insecurity or instability,"Body, chassis, structure",99,85
+31758,in such a condition it is likely to cause loss of control of the vehicle,"Body, chassis, structure",15,14
+31759,with a defective structure,"Body, chassis, structure",1125,1111
+31760,insecure,"Body, chassis, structure",3795,3789
+31761,fore and aft adjustment mechanism not functioning as intended.,"Body, chassis, structure",6985,6933
+31762,backrest cannot be secured in the upright position.,"Body, chassis, structure",402,398
+31763,moving inadvertently,"Body, chassis, structure",1042,1041
+31764,backrest cannot be secured in the upright position.,"Body, chassis, structure",5250,4891
+31765,with a defective structure,"Body, chassis, structure",586,574
+31766,insecure,"Body, chassis, structure",3861,3623
+31769,insecure,"Body, chassis, structure",413,340
+31770,ring insecure,"Body, chassis, structure",19,16
+31771,ring so insecure it is likely to cause injury,"Body, chassis, structure",5,5
+31772,so insecure it is likely to cause injury,"Body, chassis, structure",149,121
+31773,in such a condition that it is likely to cause injury,"Body, chassis, structure",182,147
+31774,ring in such a condition that it is likely to cause injury,"Body, chassis, structure",20,19
+31775,insecure,"Body, chassis, structure",2,2
+31776,missing,"Body, chassis, structure",3,3
+31777,insecure,"Body, chassis, structure",1,1
+31779,prescribed area strength or continuity significantly reduced,Seat belts and supplementary restraint systems,127174,89652
+31780,likely to become detached in the event of a collision,Seat belts and supplementary restraint systems,402,306
+31781,likely to become detached in the event of a collision,Seat belts and supplementary restraint systems,776,692
+31782,anchorage loose,Seat belts and supplementary restraint systems,1839,1705
+31783,missing,Seat belts and supplementary restraint systems,6016,5388
+31784,of the wrong type,Seat belts and supplementary restraint systems,81,65
+31785,flexible stalk damaged,Seat belts and supplementary restraint systems,6907,6355
+31786,damaged,Seat belts and supplementary restraint systems,49747,45394
+31787,flexible stalk stretched or damaged likely to lead to failure under load,Seat belts and supplementary restraint systems,203,190
+31788,webbing significantly stretched,Seat belts and supplementary restraint systems,115,109
+31789,webbing significantly weakened,Seat belts and supplementary restraint systems,167281,153996
+31790,not functioning as intended,Seat belts and supplementary restraint systems,27765,26255
+31791,buckle damaged,Seat belts and supplementary restraint systems,51167,46853
+31792,buckle missing,Seat belts and supplementary restraint systems,10382,9311
+31793,buckle not functioning as intended,Seat belts and supplementary restraint systems,36388,34551
+31794,retracting mechanism defective,Seat belts and supplementary restraint systems,12613,11678
+31795,'folded webbing' type load limiter deployed,Seat belts and supplementary restraint systems,34,31
+31796,load limiter missing where fitted as original equipment,Seat belts and supplementary restraint systems,11,9
+31797,pretensioner deployed,Seat belts and supplementary restraint systems,398,344
+31798,pretensioner missing where fitted as original equipment,Seat belts and supplementary restraint systems,165,152
+31799,missing,Seat belts and supplementary restraint systems,452,451
+31800,obviously inoperative,Seat belts and supplementary restraint systems,2933,2932
+31801,missing,Seat belts and supplementary restraint systems,44,42
+31802,obviously inoperative,Seat belts and supplementary restraint systems,592,592
+31803,warning lamp indicates a fault,Seat belts and supplementary restraint systems,168181,168088
+31804,missing,Steering,75,74
+31805,not functioning,Steering,3199,3199
+31806,inadvertently engaging,Steering,49,49
+31809,control insecure,"Lamps, reflectors and electrical equipment",753,752
+31818,not fitted,Speedometer and speed limiter,8,8
+31819,operation impaired,Speedometer and speed limiter,312,312
+31820,clearly inoperative,Speedometer and speed limiter,793,793
+31821,not sufficiently illuminated,Speedometer and speed limiter,316,316
+31822,cannot be illuminated,Speedometer and speed limiter,418,418
+31824,obviously inoperative,Speedometer and speed limiter,16,16
+31825,set speed incorrect,Speedometer and speed limiter,3,3
+31826,tamperproof device defective,Speedometer and speed limiter,2,2
+31828,illegible,Speedometer and speed limiter,15,15
+31829,missing,Speedometer and speed limiter,4,4
+31830,wheel speed sensor excessively damaged,Brakes,45,44
+31831,wheel speed sensor missing,Brakes,132,132
+31832,wiring excessively damaged,Brakes,136,133
+31833,component excessively damaged,Brakes,258,241
+31834,component missing,Brakes,22,21
+31835,switch excessively damaged,Brakes,21,21
+31836,switch not functioning correctly,Brakes,1698,1698
+31837,warning lamp indicates a fault,Brakes,66947,66938
+31838,insecure,"Noise, emissions and leaks",6509,6464
+31839,likely to become detached,"Noise, emissions and leaks",220,217
+31840,insecure,"Noise, emissions and leaks",25637,25282
+31841,likely to become detached,"Noise, emissions and leaks",310,310
+31842,missing where one was fitted as standard,"Noise, emissions and leaks",1964,1952
+31844,obviously defective,"Noise, emissions and leaks",111,110
+31845,obviously modified,"Noise, emissions and leaks",293,283
+31847,missing where one was fitted as standard,"Noise, emissions and leaks",25,25
+31848,obviously defective,"Noise, emissions and leaks",32,32
+31849,obviously modified,"Noise, emissions and leaks",7,7
+31850,missing where one was fitted as standard,"Noise, emissions and leaks",91,89
+31851,obviously defective,"Noise, emissions and leaks",579,578
+31852,obviously modified,"Noise, emissions and leaks",32,32
+31853,missing where one was fitted as standard,"Noise, emissions and leaks",8,8
+31854,obviously defective,"Noise, emissions and leaks",364,364
+31855,obviously modified,"Noise, emissions and leaks",5,5
+31856,missing where one was fitted as standard,"Noise, emissions and leaks",11,11
+31857,obviously  defective,"Noise, emissions and leaks",23,23
+31858,obviously modified,"Noise, emissions and leaks",7,7
+31859,missing where fitted as standard,"Noise, emissions and leaks",101,101
+31860,obviously defective,"Noise, emissions and leaks",337,337
+31861,obviously modified,"Noise, emissions and leaks",41,40
+31862,emissions likely to be affected by an exhaust leak,"Noise, emissions and leaks",1180,1172
+31863,emissions likely to be affected by an induction leak,"Noise, emissions and leaks",132,131
+31864,emissions carbon monoxide content excessive,"Noise, emissions and leaks",3225,3224
+31865,emissions hydrocarbon content excessive,"Noise, emissions and leaks",1033,1033
+31866,emissions - engine idle speed too high,"Noise, emissions and leaks",343,343
+31867,emits dense blue smoke at idle,"Noise, emissions and leaks",175,175
+31868,emits visible black smoke at idle,"Noise, emissions and leaks",74,74
+31869,emits clearly visible black smoke during acceleration,"Noise, emissions and leaks",1014,1014
+31870,emits excessive dense blue smoke during acceleration,"Noise, emissions and leaks",5366,5364
+31871,emissions likely to be affected by an exhaust leak,"Noise, emissions and leaks",39606,39333
+31872,emissions likely to be affected by an induction leak,"Noise, emissions and leaks",1146,1144
+31873,carbon monoxide content after 2nd fast idle exceeds manufacturer's specified limits,"Noise, emissions and leaks",65465,65456
+31874,hydrocarbon content after 2nd fast idle exceeds manufacturer's specified limits,"Noise, emissions and leaks",23725,23724
+31875,carbon monoxide content after 2nd fast idle exceeds default limits,"Noise, emissions and leaks",40964,40959
+31876,carbon monoxide content at idle exceeds default limits,"Noise, emissions and leaks",18087,18086
+31877,carbon monoxide content at idle exceeds manufacturer's specified limits,"Noise, emissions and leaks",32436,32434
+31878,hydrocarbon content after 2nd fast idle exceeds default limits,"Noise, emissions and leaks",17141,17140
+31879,Lambda reading after 2nd fast idle outside specified limits,"Noise, emissions and leaks",172782,172720
+31880,emissions - engine idle speed too high,"Noise, emissions and leaks",2449,2449
+31881,emits dense blue smoke at idle,"Noise, emissions and leaks",731,731
+31882,emits visible black smoke at idle,"Noise, emissions and leaks",303,303
+31883,emits clearly visible black smoke during acceleration,"Noise, emissions and leaks",5927,5908
+31884,emits excessive dense blue smoke during acceleration,"Noise, emissions and leaks",14513,14498
+31885,inoperative or indicates a malfunction,"Noise, emissions and leaks",312179,312161
+31888,missing where one was fitted as standard,"Noise, emissions and leaks",762,758
+31889,obviously defective,"Noise, emissions and leaks",89,89
+31890,obviously modified,"Noise, emissions and leaks",187,186
+31892,missing where one was fitted as standard,"Noise, emissions and leaks",276,276
+31893,obviously defective,"Noise, emissions and leaks",489,489
+31894,obviously modified,"Noise, emissions and leaks",626,623
+31895,missing where one was fitted as standard,"Noise, emissions and leaks",20,20
+31896,obviously defective,"Noise, emissions and leaks",106,105
+31897,obviously modified,"Noise, emissions and leaks",10,10
+31898,missing where one was fitted as standard,"Noise, emissions and leaks",16,16
+31899,obviously defective,"Noise, emissions and leaks",91,91
+31900,obviously modified,"Noise, emissions and leaks",16,16
+31901,missing where one was fitted as standard,"Noise, emissions and leaks",218,218
+31902,obviously  defective,"Noise, emissions and leaks",220,220
+31903,obviously modified,"Noise, emissions and leaks",160,151
+31904,missing where fitted as standard,"Noise, emissions and leaks",115,114
+31905,obviously defective,"Noise, emissions and leaks",916,915
+31906,obviously modified,"Noise, emissions and leaks",60,60
+31907,emits excessive smoke or vapour likely to obscure the vision of other road users,"Noise, emissions and leaks",2101,2101
+31908,emissions likely to be affected by an exhaust leak,"Noise, emissions and leaks",1819,1810
+31909,emissions likely to be affected by an induction leak,"Noise, emissions and leaks",445,445
+31910,diesel particulate filter shows evidence of tampering.,"Noise, emissions and leaks",815,813
+31911,emissions exceed level of metered smoke for a turbo charged engine,"Noise, emissions and leaks",6099,6098
+31912,emits excessive smoke or vapour likely to obscure the vision of other road users,"Noise, emissions and leaks",12434,12402
+31913,on a vehicle fitted with a diesel particulate filter emits visible smoke of any colour,"Noise, emissions and leaks",1389,1388
+31915,emissions likely to be affected by an exhaust leak,"Noise, emissions and leaks",11047,10975
+31916,emissions likely to be affected by an induction leak,"Noise, emissions and leaks",26,26
+31917,diesel particulate filter shows evidence of tampering.,"Noise, emissions and leaks",43,43
+31918,emissions exceed level of metered smoke for a non-turbo charged engine,"Noise, emissions and leaks",2701,2701
+31919,emits excessive smoke or vapour likely to obscure the vision of other road users,"Noise, emissions and leaks",1047,1046
+31920,on a vehicle fitted with a diesel particulate filter emits visible smoke of any colour,"Noise, emissions and leaks",156,156
+31922,emissions likely to be affected by an exhaust leak,"Noise, emissions and leaks",2345,2336
+31923,emissions likely to be affected by an induction leak,"Noise, emissions and leaks",428,428
+31924,diesel particulate filter shows evidence of tampering.,"Noise, emissions and leaks",932,931
+31925,emissions exceed manufacturer's specified limit,"Noise, emissions and leaks",39226,39220
+31926,emissions exceed default limit of 1.5m-1,"Noise, emissions and leaks",11590,11587
+31927,emits excessive smoke or vapour likely to obscure the vision of other road users,"Noise, emissions and leaks",10274,10262
+31928,on a vehicle fitted with a diesel particulate filter emits visible smoke of any colour,"Noise, emissions and leaks",3641,3640
+31930,emissions likely to be affected by an exhaust leak,"Noise, emissions and leaks",2503,2493
+31931,emissions likely to be affected by an induction leak,"Noise, emissions and leaks",260,260
+31932,diesel particulate filter shows evidence of tampering.,"Noise, emissions and leaks",507,507
+31933,emissions exceed manufacturer's specified limit,"Noise, emissions and leaks",22693,22684
+31934,emissions exceed default limit of 0.7m-1,"Noise, emissions and leaks",6835,6835
+31935,emits excessive smoke or vapour likely to obscure the vision of other road users,"Noise, emissions and leaks",2955,2950
+31936,on a vehicle fitted with a diesel particulate filter emits visible smoke of any colour,"Noise, emissions and leaks",2599,2599
+31938,inoperative or indicates a malfunction,"Noise, emissions and leaks",178400,178394
+31940,leaking excessively from engine,"Noise, emissions and leaks",2041469,2039244
+31941,leaking continuously from engine posing a serious risk to road safety,"Noise, emissions and leaks",2519,2519
+31942,leaking excessively from transmission,"Noise, emissions and leaks",263260,260797
+31943,leaking continuously from transmission posing a serious risk to road safety,"Noise, emissions and leaks",228,225
+31944,fluid leaking excessively,"Noise, emissions and leaks",11531,11413
+31945,fluid leaking continuously posing a serious risk to road safety,"Noise, emissions and leaks",379,376
+31946,leak harmful to the environment or a risk to other road users,"Noise, emissions and leaks",35882,35534
+31947,leaking continuously posing a serious risk to road safety,"Noise, emissions and leaks",1434,1431
+31948,door cannot be opened from inside the vehicle,Buses and coaches supplementary tests,13,13
+31949,door cannot be opened from outside the vehicle,Buses and coaches supplementary tests,19,19
+31951,window cannot be opened from inside the vehicle,Buses and coaches supplementary tests,21,19
+31952,window cannot be opened from outside the vehicle,Buses and coaches supplementary tests,5,3
+31953,window does not latch securely closed,Buses and coaches supplementary tests,2,2
+31954,sign illegible,Buses and coaches supplementary tests,1,1
+31955,sign not in accordance with the requirements,Buses and coaches supplementary tests,2,2
+31956,sign missing,Buses and coaches supplementary tests,7,2
+31957,window 'break glass' hammer missing,Buses and coaches supplementary tests,17,17
+31958,access blocked,Buses and coaches supplementary tests,4,4
+31960,defective in operation,Buses and coaches supplementary tests,250,238
+31961,excessively deteriorated,Buses and coaches supplementary tests,93,84
+31962,deteriorated and likely to cause injury,Buses and coaches supplementary tests,20,18
+31963,emergency control inoperative,Buses and coaches supplementary tests,4,4
+31964,'door open' warning device inoperative,Buses and coaches supplementary tests,38,38
+31965,remote control inoperative,Buses and coaches supplementary tests,32,31
+31966,defective,Buses and coaches supplementary tests,38,38
+31967,insecure,Buses and coaches supplementary tests,11,11
+31968,unusable,Buses and coaches supplementary tests,9,9
+31969,in a deteriorated condition,Buses and coaches supplementary tests,390,294
+31970,significantly damaged,Buses and coaches supplementary tests,42,34
+31971,in such a condition as to affect the stability of passengers during use,Buses and coaches supplementary tests,87,69
+31972,not operating correctly,Buses and coaches supplementary tests,34,30
+31973,in a deteriorated condition,Buses and coaches supplementary tests,7,6
+31974,significantly damaged,Buses and coaches supplementary tests,1,1
+31976,does not use the standard seat belt mounting bolts and washers,Seat belt installation check,24,20
+31977,anchorage insecure,Seat belt installation check,491,457
+31978,has a tubular seat frame drilled for the purpose of attaching a seat belt,Seat belt installation check,7,6
+31979,has an anchorage without suitable reinforcement,Seat belt installation check,51,47
+31980,retro-fitted three point belt mounted to an unsuitable structure,Seat belt installation check,7,5
+31981,not reinforced with buttressing and diagonal bracing when required,Seat belt installation check,10,10
+31982,"retro-fitted three point belt, fitted to a seat with a leg and frame not suitably modified",Seat belt installation check,1,1
+31983,lower anchorage's less than 320mm apart,Seat belt installation check,15,12
+31984,attached to floor without reinforcement plates or with plates of an unsuitable size/contour,Seat belt installation check,10,10
+31985,load spreading washer(s) missing from anchorage,Seat belt installation check,68,64
+31986,has a claw type seat mounting with an inadequate means of securing the claw,Seat belt installation check,63,54
+31987,"has a seat fitted to a flat rail and the mounting bolt not passing through the leg, rail, floor, and a suitable structural member",Seat belt installation check,14,13
+31988,"has a seat fitted to a flat rail, on a floor which has not been suitably reinforced",Seat belt installation check,6,6
+31989,has tracking for securing seats and wheelchairs insecure,Seat belt installation check,10,10
+31990,upper anchorage of a three point belt less than 475mm above an uncompressed cushion measured parallel to the seat back,Seat belt installation check,10,8
+31992,has cut and/or reworked original webbing,Seat belt installation check,445,417
+31993,has a sharp edge which could or is likely to cut or abrade the webbing.,Seat belt installation check,48,47
+31994,has a rail or other harsh object fitted without suitable padding as required,Seat belt installation check,15,15
+31995,"in such a position that loading the belt causes the cushion to be raised or significantly compressed, allowing the occupant to effectively move forward",Seat belt installation check,36,35
+31996,allows in excess of 25mm movement at a looped belt anchorage,Seat belt installation check,20,17
+31997,causes a lap belt to be incorrectly positioned across the occupant,Seat belt installation check,164,154
+31998,causes a three point belt lap section to be incorrectly positioned across the occupant,Seat belt installation check,195,177
+31999,causes a seat belt component fitted to a seat to significantly intrude into a gangway and likely to injure a passenger,Seat belt installation check,22,21
+32000,incorrect colour,"Lamps, reflectors and electrical equipment",201,189
+32001,operation does not deflect all main beam headlamps to make them dipped beams,"Lamps, reflectors and electrical equipment",509,495
+32002,operation does not extinguish all main beam headlamps leaving at least one pair of dipped beam headlamps,"Lamps, reflectors and electrical equipment",368,363
+32003,play so excessive that directional control is impaired,Suspension,2374,2305
+32007,not fitted in accordance with side wall instructions,Tyres,23498,19950
+32008,inoperative,"Lamps, reflectors and electrical equipment",41925,41227
+32009,emissions exceed manufacturer's specified limit,"Noise, emissions and leaks",2731,2731
+32010,emissions exceed manufacturer's specified limit,"Noise, emissions and leaks",21407,21405
+32011,prescribed area is inadequately repaired,Seat belts and supplementary restraint systems,1259,1011
+32012,has more than one different number displayed,Identification of the vehicle,138,133
+32013,ferrule excessively corroded,Brakes,604461,378777
+32014,ferrule excessively corroded and likely to fail,Brakes,6454,4211
+32015,seriously misaligned,Tyres,2481,2040
+32016,seriously damaged,Tyres,33725,24135
+32017,projected beam image is obviously incorrect,"Lamps, reflectors and electrical equipment",533289,423688
+32018,excessively deteriorated,Brakes,268723,156999
+32019,has an excessively worn bush,Suspension,247693,175037
+32020,"has a lump, caused by separation or partial failure of its structure",Tyres,65630,59838
+32022,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",19421,18048
+32023,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",1215,1091
+32024,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",2909,2861
+32025,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",1726,1591
+32026,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",16,16
+32027,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",134,125
+32028,sound not in accordance with requirements,"Lamps, reflectors and electrical equipment",4626,4626
+32029,does not operate in accordance with the requirements,"Lamps, reflectors and electrical equipment",1317,1306
+32030,is not capable of being maintained in operation by direct mechanical action only,Brakes,767,763
+32031,incorrectly seated on the wheel rim,Tyres,901,824
+32032,worn down to wear indicator,Brakes,64356,55475
+32033,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",43907,38125
+32034,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",105,91
+32035,adversely affected by the operation of another lamp,"Lamps, reflectors and electrical equipment",12942,11760
+32036,"has a bulge, caused by separation or partial failure of its structure",Tyres,467797,413418
+32037,"has a tear, caused by separation or partial failure of its structure",Tyres,5552695,3665771
+32038,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",3158,2940
+32039,missing,"Lamps, reflectors and electrical equipment",2467,2260
+32040,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",119761,112040
+32041,not working,"Lamps, reflectors and electrical equipment",938624,814382
+32042,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",12401,11655
+32043,missing,"Lamps, reflectors and electrical equipment",16,10
+32044,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",150,131
+32045,not working,"Lamps, reflectors and electrical equipment",627,522
+32046,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",19,18
+32047,missing,"Lamps, reflectors and electrical equipment",187,158
+32048,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",915,799
+32049,not working,"Lamps, reflectors and electrical equipment",5590,4424
+32050,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",115,100
+32051,are not the same size,"Lamps, reflectors and electrical equipment",14,14
+32052,are not the same colour,"Lamps, reflectors and electrical equipment",1237,1229
+32053,not fitted,"Lamps, reflectors and electrical equipment",93,91
+32054,inoperative,"Lamps, reflectors and electrical equipment",5855,5692
+32055,malfunctioning or obviously inoperative,Tyres,124872,124759
+32056,obviously under inflated,Tyres,80836,73026
+32057,deformed and unserviceable,Suspension,3180,3121
+32058,component leaking,"Body, chassis, structure",15101,15087
+32059,top bush or bearing has excessive wear or free play,Suspension,33827,27794
+32060,modified so the suspension is likely to foul other components,Suspension,334,279
+32061,are not the same shape,"Lamps, reflectors and electrical equipment",72,70
+32062,emissions test not completed because smoke levels are significantly in excess of the specified limit values,"Noise, emissions and leaks",5142,5141
+32063,emissions test not completed because smoke levels are significantly in excess of the specified limit values,"Noise, emissions and leaks",651,651
+32064,emissions test not completed because smoke levels are significantly in excess of the specified limit values,"Noise, emissions and leaks",5325,5325
+32065,emissions test not completed because smoke levels are significantly in excess of the specified limit values,"Noise, emissions and leaks",1959,1959
+32066,excessively binding,Brakes,243521,212052
+32067,has excessive wear or play,Steering,17912,17874
+32068,do not illuminate simultaneously with the position lamps,"Lamps, reflectors and electrical equipment",32,28
+32069,does not illuminate simultaneously with the position lamps,"Lamps, reflectors and electrical equipment",300,236
+32070,incorrect colour,"Lamps, reflectors and electrical equipment",144,114
+32071,incorrectly positioned,"Lamps, reflectors and electrical equipment",47,44
+32072,has a product on the lens or light source  which significantly reduces light intensity,"Lamps, reflectors and electrical equipment",58,51
+32073,missing,"Lamps, reflectors and electrical equipment",212,201
+32074,with a multiple light source up to 1/2 not functioning,"Lamps, reflectors and electrical equipment",573,534
+32075,not working,"Lamps, reflectors and electrical equipment",8731,8011
+32076,with a multiple light source more than 1/2 not functioning,"Lamps, reflectors and electrical equipment",126,119
+32082,obviously removed,Brakes,63,61
+32083,insecure,"Lamps, reflectors and electrical equipment",174,174
+32084,not able to be operated from the normal driving position,"Lamps, reflectors and electrical equipment",83,83
+32085,not operating in accordance with the requirements,"Lamps, reflectors and electrical equipment",2086,2083
+32086,inoperative,"Lamps, reflectors and electrical equipment",4012,4005
+32087,missing,"Lamps, reflectors and electrical equipment",1098,1098
+32088,insecure,"Lamps, reflectors and electrical equipment",40,38
+32089,not able to be operated from the normal driving position,"Lamps, reflectors and electrical equipment",7,7
+32090,not operating in accordance with the requirements,"Lamps, reflectors and electrical equipment",103,100
+32091,inoperative,"Lamps, reflectors and electrical equipment",426,397
+32092,missing,"Lamps, reflectors and electrical equipment",39,38
+32093,damaged,"Body, chassis, structure",4995,4965
+32094,of an obligatory external mirror significantly affected by an obstruction,Visibility,37724,37633
+32095,of the road through the swept area of the windscreen significantly affected by an obstruction,Visibility,26839,26642
+32096,does not face the rear,"Lamps, reflectors and electrical equipment",62,61
+32097,light intensity obviously reduced,"Lamps, reflectors and electrical equipment",7366,6899
+32098,obviously incorrectly positioned,"Lamps, reflectors and electrical equipment",170,170
+32099,emits other than a steady red light,"Lamps, reflectors and electrical equipment",7858,6526
+32100,light intensity significantly reduced,"Lamps, reflectors and electrical equipment",4724,4398
+32101,component excessively corroded,"Body, chassis, structure",9899,9751
+32102,excessively corroded within 30cm of towbar mounting,"Body, chassis, structure",9745,8171
+32103,fractured seriously affecting its strength within 30cm of towbar mounting,"Body, chassis, structure",336,291
+32104,has excessive damage seriously affecting its strength within 30cm of a towbar mounting,"Body, chassis, structure",263,243
+32105,"is fractured and so weakened within 30cm of a towbar mounting, the towbar is likely to become detached","Body, chassis, structure",123,104
+32106,"is so weakened by corrosion within 30cm of a towbar mounting, the towbar is likely to become detached","Body, chassis, structure",385,320
+32107,"is so weakened by damage within 30cm of a towbar mounting, the towbar is likely to become detached","Body, chassis, structure",51,49
+32108,has negligible damping effect,Suspension,185860,138633
+32109,light source and lamp not compatible,"Lamps, reflectors and electrical equipment",20861,12301
+32110,over ten years old is fitted to a front axle of a bus or coach,Tyres,1205,1083
+32111,over ten years old is fitted to a rear axle of a minibus with a single wheel fitment,Tyres,624,567
+32112,date code illegible on a tyre fitted to a rear axle of a bus or coach,Tyres,82,74
+32113,date code illegible or not visible on a tyre fitted to a front steered axle of a bus or coach,Tyres,35,30
+32114,date code illegible or not visible on a tyre fitted to a rear axle on a minibus with a single wheel fitment,Tyres,42,37
+32115,has a serious fluid leak,Suspension,1762099,1444820
+32116,modified such that structural rigidity is significantly reduced,"Body, chassis, structure",675,580
+32117,inadequately repaired such that structural rigidity is significantly reduced,"Body, chassis, structure",7824,6194
+32118,modified such that structural rigidity is significantly reduced,"Body, chassis, structure",537,457
+32119,inadequately repaired such that structural rigidity is significantly reduced,"Body, chassis, structure",6259,4933
+32120,modified such that it is likely to adversely affect braking or steering,"Body, chassis, structure",8,7
+32121,inadequately repaired such that it is likely to adversely affect braking or steering,"Body, chassis, structure",63,52
+32122,modified such that it is likely to adversely affect braking or steering,"Body, chassis, structure",15,12
+32123,inadequately repaired such that it is likely to adversely affect braking or steering,"Body, chassis, structure",108,88
+32124,not working,"Lamps, reflectors and electrical equipment",93766,93764
+32125,inoperative and rear wheels are not held substantially in the straight ahead position,Steering,22,22
+32126,inoperative and control of vehicle adversely affected,Steering,6,5
+32127,"or chassis has excessive corrosion, seriously affecting its strength within 30cm of a body mounting","Body, chassis, structure",149884,99599
+32128,or chassis has excessive corrosion to the extent that overall security or stability of the body is impaired,"Body, chassis, structure",4350,3009
+32129,unable to be tested,Brakes,53774,53650
+32130,unable to be tested,"Lamps, reflectors and electrical equipment",92554,88242
+32131,unable to be completed,"Noise, emissions and leaks",39793,39784
+32132,unable to be completed,"Noise, emissions and leaks",93176,93159
+32133,webbing significantly stretched,Seat belts and supplementary restraint systems,33,32
+32134,webbing significantly weakened cut from edge greater than 2mm,Seat belts and supplementary restraint systems,7812,7179
+32135,webbing significantly weakened cut greater than 4mm,Seat belts and supplementary restraint systems,10349,9460
+32136,webbing significantly weakened by a cut on child seat belt,Seat belts and supplementary restraint systems,17,17
+32138,locking device ineffective,Brakes,38,36
+32139,locking device missing,Brakes,127,110
+32140,locking device ineffective,Suspension,105,94
+32141,locking device missing,Suspension,348,276
+32142,flexible stalk stretched or damaged likely to lead to failure under load,Seat belts and supplementary restraint systems,23,21

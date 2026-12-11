@@ -60,6 +60,7 @@ def main():
     monthly_unmatched = []
     monthly_components = []
     monthly_rfr_diagnostics = []
+    monthly_rfr_test_counts = []
 
     deduplication_columns = [
         "test_id",
@@ -134,7 +135,6 @@ def main():
                     "test_date",
                     "make",
                     "model",
-                    
                 ]
             ],
             on="test_id",
@@ -168,7 +168,7 @@ def main():
             indicator=True,
         )
 
-                # Attach the top-level Class 4 inspection category.
+        # Attach the top-level Class 4 inspection category.
         class_4_failures = class_4_failures.merge(
             root_categories,
             on="test_item_set_section_id",
@@ -187,7 +187,8 @@ def main():
             (class_4_failures["_merge"] == "both")
             & (class_4_failures["rfr_deficiency_category"].isna())
         ]
-                # Preserve records that could not be matched to the lookup.
+
+        # Preserve records that could not be matched to the lookup.
         if not unmatched_lookup.empty:
             unmatched_records = unmatched_lookup[
                 [
@@ -283,7 +284,7 @@ def main():
 
         category_counts["month"] = month
         monthly_categories.append(category_counts)
-        
+
         # Count records by top-level inspection category.
         component_counts = (
             class_4_failures[
@@ -332,6 +333,30 @@ def main():
 
         rfr_diagnostics["month"] = month
         monthly_rfr_diagnostics.append(rfr_diagnostics)
+
+        # Count records and distinct MOT tests for each RFR
+        # definition, regardless of record type or test outcome.
+        rfr_test_counts = (
+            class_4_failures[
+                class_4_failures["component_category"].notna()
+            ]
+            .groupby(
+                [
+                    "rfr_id",
+                    "rfr_desc",
+                    "component_category",
+                ],
+                dropna=False,
+            )
+            .agg(
+                records=("test_id", "size"),
+                unique_tests=("test_id", "nunique"),
+            )
+            .reset_index()
+        )
+
+        rfr_test_counts["month"] = month
+        monthly_rfr_test_counts.append(rfr_test_counts)
 
         # Record monthly dataset quality statistics.
         monthly_summary.append({
@@ -433,6 +458,28 @@ def main():
         .sum()
     )
 
+    # Combine monthly counts into full-year RFR totals.
+    # These counts are independent of record type, overall
+    # MOT result and test type.
+    rfr_test_counts_df = pd.concat(
+        monthly_rfr_test_counts,
+        ignore_index=True,
+    )
+
+    rfr_test_counts_df = (
+        rfr_test_counts_df
+        .groupby(
+            [
+                "rfr_id",
+                "rfr_desc",
+                "component_category",
+            ],
+            dropna=False,
+            as_index=False,
+        )[["records", "unique_tests"]]
+        .sum()
+    )
+
     full_year_components_df = (
         components_df
         .groupby(
@@ -448,7 +495,7 @@ def main():
         .sum()
         .sort_values("records", ascending=False)
     )
-    
+
     if monthly_unmatched:
         unmatched_df = pd.concat(
             monthly_unmatched,
@@ -487,20 +534,29 @@ def main():
         OUTPUT_FOLDER / "class4_label_summary_2024.csv",
         index=False,
     )
+
     unmatched_df.to_csv(
         OUTPUT_FOLDER / "class4_unmatched_lookup_records_2024.csv",
         index=False,
     )
+
     components_df.to_csv(
         OUTPUT_FOLDER / "class4_component_categories_monthly_2024.csv",
         index=False,
     )
+
     full_year_components_df.to_csv(
         OUTPUT_FOLDER / "class4_component_categories_2024.csv",
         index=False,
     )
+
     rfr_diagnostics_df.to_csv(
         OUTPUT_FOLDER / "class4_rfr_type_diagnostics_2024.csv",
+        index=False,
+    )
+
+    rfr_test_counts_df.to_csv(
+        OUTPUT_FOLDER / "class4_rfr_unique_tests_2024.csv",
         index=False,
     )
 
