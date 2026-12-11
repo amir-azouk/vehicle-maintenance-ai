@@ -2,6 +2,7 @@
 from pathlib import Path
 
 import pandas as pd
+import json
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -23,9 +24,53 @@ ITEM_GROUP_PATH = (
 )
 
 OUTPUT_FOLDER = PROJECT_ROOT / "data/processed"
+CACHE_FOLDER = OUTPUT_FOLDER / "monthly_cache"
+
+CACHE_VERSION = 1
+
+
+def get_cache_signature(source_paths):
+    return {
+        str(path.relative_to(PROJECT_ROOT)): {
+            "size": path.stat().st_size,
+            "modified_ns": path.stat().st_mtime_ns,
+        }
+        for path in source_paths
+    }
+
+
+def load_month_cache(cache_path, manifest_path, source_paths):
+    if not cache_path.exists() or not manifest_path.exists():
+        return None
+
+    try:
+        manifest = json.loads(manifest_path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+    if manifest.get("cache_version") != CACHE_VERSION:
+        return None
+
+    if manifest.get("sources") != get_cache_signature(source_paths):
+        return None
+
+    return pd.read_parquet(cache_path)
+
+
+def save_month_cache(data, cache_path, manifest_path, source_paths):
+    data.to_parquet(cache_path, index=False)
+
+    manifest = {
+        "cache_version": CACHE_VERSION,
+        "sources": get_cache_signature(source_paths),
+    }
+
+    manifest_path.write_text(json.dumps(manifest, indent=2))
 
 
 def main():
+    CACHE_FOLDER.mkdir(parents=True, exist_ok=True)
+
     print("Loading MOT defect lookup table...")
 
     lookup = pd.read_csv(
