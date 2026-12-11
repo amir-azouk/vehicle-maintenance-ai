@@ -54,15 +54,25 @@ def load_month_cache(cache_path, manifest_path, source_paths):
     if manifest.get("sources") != get_cache_signature(source_paths):
         return None
 
-    return pd.read_parquet(cache_path)
+    data = pd.read_parquet(cache_path)
+    class4_test_count = manifest["class4_test_count"]
+
+    return data, class4_test_count
 
 
-def save_month_cache(data, cache_path, manifest_path, source_paths):
+def save_month_cache(
+    data,
+    cache_path,
+    manifest_path,
+    source_paths,
+    class4_test_count,
+):
     data.to_parquet(cache_path, index=False)
 
     manifest = {
         "cache_version": CACHE_VERSION,
         "sources": get_cache_signature(source_paths),
+        "class4_test_count": int(class4_test_count),
     }
 
     manifest_path.write_text(json.dumps(manifest, indent=2))
