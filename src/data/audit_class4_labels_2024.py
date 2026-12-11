@@ -32,6 +32,14 @@ def main():
         LOOKUP_PATH,
         sep=",",
         dtype="string",
+        usecols=[
+            "rfr_id",
+            "test_class_id",
+            "rfr_deficiency_category",
+            "rfr_desc",
+            "test_item_id",
+            "test_item_set_section_id",
+        ],
     )
 
     print("Loading Class 4 inspection categories...")
@@ -40,6 +48,12 @@ def main():
         ITEM_GROUP_PATH,
         sep="|",
         dtype="string",
+        usecols=[
+            "test_class_id",
+            "parent_id",
+            "test_item_id",
+            "item_name",
+        ],
     )
 
     root_categories = item_groups[
