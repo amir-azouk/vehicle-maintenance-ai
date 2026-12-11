@@ -108,6 +108,14 @@ def main():
             failures_path,
             sep=",",
             dtype="string",
+            usecols=[
+                "test_id",
+                "rfr_id",
+                "rfr_type_code",
+                "mot_test_rfr_location_type_id",
+            "dangerous_mark",
+            "completed_date",
+            ],
         )
 
         # Remove repeated header rows.
