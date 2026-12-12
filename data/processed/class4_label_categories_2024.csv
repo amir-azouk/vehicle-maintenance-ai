@@ -1,0 +1,112 @@
+rfr_deficiency_category,rfr_type_code,records,month
+Dangerous,A,2288537,01
+Dangerous,F,335968,01
+Dangerous,P,12346,01
+Major,A,2540923,01
+Major,F,1562912,01
+Major,P,246676,01
+Minor,A,5254,01
+Minor,M,590927,01
+Pre-EU Directive,A,268744,01
+Dangerous,A,2112308,02
+Dangerous,F,301616,02
+Dangerous,P,11098,02
+Major,A,2362236,02
+Major,F,1410943,02
+Major,P,222382,02
+Minor,A,4964,02
+Minor,M,530067,02
+Pre-EU Directive,A,245418,02
+Dangerous,A,2408023,03
+Dangerous,F,325791,03
+Dangerous,P,12367,03
+Major,A,2518796,03
+Major,F,1442507,03
+Major,P,239813,03
+Minor,A,5016,03
+Minor,M,565037,03
+Pre-EU Directive,A,275682,03
+Dangerous,A,1801256,04
+Dangerous,F,263302,04
+Dangerous,P,9801,04
+Major,A,1947818,04
+Major,F,1194186,04
+Major,P,188494,04
+Minor,A,4024,04
+Minor,M,452897,04
+Pre-EU Directive,A,213864,04
+,A,4,04
+,F,1,04
+Dangerous,A,1753728,05
+Dangerous,F,248341,05
+Dangerous,P,9669,05
+Major,A,1883763,05
+Major,F,1117469,05
+Major,P,184900,05
+Minor,A,3521,05
+Minor,M,433061,05
+Pre-EU Directive,A,208723,05
+Dangerous,A,1878329,06
+Dangerous,F,257048,06
+Dangerous,P,9813,06
+Major,A,2011193,06
+Major,F,1155579,06
+Major,P,191183,06
+Minor,A,3729,06
+Minor,M,461782,06
+Pre-EU Directive,A,227061,06
+Dangerous,A,2092873,07
+Dangerous,F,288283,07
+Dangerous,P,10662,07
+Major,A,2353270,07
+Major,F,1338556,07
+Major,P,214498,07
+Minor,A,4189,07
+Minor,M,529670,07
+Pre-EU Directive,A,255343,07
+Dangerous,A,2029234,08
+Dangerous,F,272479,08
+Dangerous,P,10437,08
+Major,A,2360808,08
+Major,F,1290316,08
+Major,P,209586,08
+Minor,A,4113,08
+Minor,M,524907,08
+Pre-EU Directive,A,246933,08
+,F,1,08
+Dangerous,A,2343416,09
+Dangerous,F,308688,09
+Dangerous,P,11731,09
+Major,A,2642995,09
+Major,F,1429578,09
+Major,P,235034,09
+Minor,A,4705,09
+Minor,M,579621,09
+Pre-EU Directive,A,278831,09
+Dangerous,A,2536178,10
+Dangerous,F,352456,10
+Dangerous,P,12459,10
+Major,A,3080347,10
+Major,F,1677465,10
+Major,P,257413,10
+Minor,A,5746,10
+Minor,M,678383,10
+Pre-EU Directive,A,308556,10
+Dangerous,A,2219970,11
+Dangerous,F,307690,11
+Dangerous,P,11001,11
+Major,A,2743036,11
+Major,F,1472707,11
+Major,P,226574,11
+Minor,A,5390,11
+Minor,M,612951,11
+Pre-EU Directive,A,271972,11
+Dangerous,A,1588059,12
+Dangerous,F,214988,12
+Dangerous,P,8603,12
+Major,A,1926903,12
+Major,F,1002633,12
+Major,P,169059,12
+Minor,A,3946,12
+Minor,M,438404,12
+Pre-EU Directive,A,191818,12

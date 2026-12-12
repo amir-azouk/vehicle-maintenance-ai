@@ -21,3 +21,6 @@ __pycache__/
 
 # MOT Datasets
 data/raw/
+
+# Cache dataset.
+data/processed/monthly_cache/

@@ -152,106 +152,139 @@ def main():
             FAILURES_FOLDER / f"test_item_2024{month}.csv"
         )
 
-        results = pd.read_csv(
+        cache_path = CACHE_FOLDER / f"class4_failures_2024{month}.parquet"
+        manifest_path = CACHE_FOLDER / f"class4_failures_2024{month}.json"
+
+        source_paths = [
             results_path,
-            sep=",",
-            escapechar="\\",
-            dtype="string",
-        )
-
-        failures = pd.read_csv(
             failures_path,
-            sep=",",
-            dtype="string",
-            usecols=[
-                "test_id",
-                "rfr_id",
-                "rfr_type_code",
-                "mot_test_rfr_location_type_id",
-            "dangerous_mark",
-            "completed_date",
-            ],
+            LOOKUP_PATH,
+            ITEM_GROUP_PATH,
+        ]
+
+        cached_data = load_month_cache(
+            cache_path,
+            manifest_path,
+            source_paths,
         )
 
-        # Remove repeated header rows.
-        results = results[
-            results["test_id"] != "test_id"
-        ].copy()
+        if cached_data is not None:
+            print("Loading processed monthly data from cache...")
 
-        failures = failures[
-            failures["test_id"] != "test_id"
-        ].copy()
+            class_4_failures, class4_test_count = cached_data
 
-        # Remove exact duplicate result rows.
-        results = results.drop_duplicates()
+        else:
+            print("Processing raw monthly CSV files...")
 
-        # Exclude test IDs with conflicting result records.
-        result_counts = results.groupby("test_id").size()
+            results = pd.read_csv(
+                results_path,
+                sep=",",
+                escapechar="\\",
+                dtype="string",
+            )
 
-        consistent_ids = result_counts[
-            result_counts == 1
-        ].index
-
-        results = results[
-            results["test_id"].isin(consistent_ids)
-        ].copy()
-
-        # Restrict to Class 4 vehicles.
-        class_4_results = results[
-            results["test_class_id"] == "4"
-        ].copy()
-
-        # Link failure items to their MOT results.
-        class_4_failures = failures.merge(
-            class_4_results[
-                [
+            failures = pd.read_csv(
+                failures_path,
+                sep=",",
+                dtype="string",
+                usecols=[
                     "test_id",
-                    "test_class_id",
-                    "test_result",
-                    "test_type",
-                    "test_date",
-                    "make",
-                    "model",
-                ]
-            ],
-            on="test_id",
-            how="inner",
-            validate="many_to_one",
-        )
-
-        # Apply the same provisional deduplication key
-        # used in the January label-quality audit.
-        class_4_failures = class_4_failures.drop_duplicates(
-            subset=deduplication_columns
-        )
-
-        # Attach official defect descriptions and categories.
-        # The merge indicator identifies whether each record
-        # successfully matched the lookup table.
-        class_4_failures = class_4_failures.merge(
-            lookup[
-                [
                     "rfr_id",
-                    "test_class_id",
-                    "rfr_deficiency_category",
-                    "rfr_desc",
-                    "test_item_id",
-                    "test_item_set_section_id",
-                ]
-            ],
-            on=["rfr_id", "test_class_id"],
-            how="left",
-            validate="many_to_one",
-            indicator=True,
-        )
+                    "rfr_type_code",
+                    "mot_test_rfr_location_type_id",
+                    "dangerous_mark",
+                    "completed_date",
+                ],
+            )
 
-        # Attach the top-level Class 4 inspection category.
-        class_4_failures = class_4_failures.merge(
-            root_categories,
-            on="test_item_set_section_id",
-            how="left",
-            validate="many_to_one",
-        )
+            # Remove repeated header rows.
+            results = results[
+                results["test_id"] != "test_id"
+            ].copy()
+
+            failures = failures[
+                failures["test_id"] != "test_id"
+            ].copy()
+
+            # Remove exact duplicate result rows.
+            results = results.drop_duplicates()
+
+            # Exclude test IDs with conflicting result records.
+            result_counts = results.groupby("test_id").size()
+
+            consistent_ids = result_counts[
+                result_counts == 1
+            ].index
+
+            results = results[
+                results["test_id"].isin(consistent_ids)
+            ].copy()
+
+            # Restrict to Class 4 vehicles.
+            class_4_results = results[
+                results["test_class_id"] == "4"
+            ].copy()
+
+            class4_test_count = class_4_results["test_id"].nunique()
+
+            # Link failure items to their MOT results.
+            class_4_failures = failures.merge(
+                class_4_results[
+                    [
+                        "test_id",
+                        "test_class_id",
+                        "test_result",
+                        "test_type",
+                        "test_date",
+                        "make",
+                        "model",
+                    ]
+                ],
+                on="test_id",
+                how="inner",
+                validate="many_to_one",
+            )
+
+            # Apply the same provisional deduplication key.
+            class_4_failures = class_4_failures.drop_duplicates(
+                subset=deduplication_columns
+            )
+
+            # Attach official defect descriptions and categories.
+            class_4_failures = class_4_failures.merge(
+                lookup[
+                    [
+                        "rfr_id",
+                        "test_class_id",
+                        "rfr_deficiency_category",
+                        "rfr_desc",
+                        "test_item_id",
+                        "test_item_set_section_id",
+                    ]
+                ],
+                on=["rfr_id", "test_class_id"],
+                how="left",
+                validate="many_to_one",
+                indicator=True,
+            )
+
+            # Attach the top-level Class 4 inspection category.
+            class_4_failures = class_4_failures.merge(
+                root_categories,
+                on="test_item_set_section_id",
+                how="left",
+                validate="many_to_one",
+            )
+
+            save_month_cache(
+                class_4_failures,
+                cache_path,
+                manifest_path,
+                source_paths,
+                class4_test_count,
+            )
+
+            print("Saved processed monthly data to cache.")
 
         # Identify records with no matching lookup entry.
         unmatched_lookup = class_4_failures[
@@ -438,9 +471,7 @@ def main():
         # Record monthly dataset quality statistics.
         monthly_summary.append({
             "month": month,
-            "class_4_test_ids": (
-                class_4_results["test_id"].nunique()
-            ),
+            "class_4_test_ids": class4_test_count,
             "unique_failure_records": len(class_4_failures),
             "F_items_with_pass": len(
                 class_4_failures[
@@ -464,8 +495,7 @@ def main():
         })
 
         print(
-            f"Class 4 tests: "
-            f"{class_4_results['test_id'].nunique():,}"
+            f"Class 4 tests: {class4_test_count:,}"
         )
 
         print(
