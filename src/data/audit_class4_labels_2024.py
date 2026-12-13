@@ -26,7 +26,7 @@ ITEM_GROUP_PATH = (
 OUTPUT_FOLDER = PROJECT_ROOT / "data/processed"
 CACHE_FOLDER = OUTPUT_FOLDER / "monthly_cache"
 
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 
 
 def get_cache_signature(source_paths):
@@ -274,6 +274,11 @@ def main():
                 on="test_item_set_section_id",
                 how="left",
                 validate="many_to_one",
+            )
+
+            # Remove columns no longer required after processing.
+            class_4_failures = class_4_failures.drop(
+                columns=["completed_date", "test_item_id"]
             )
 
             save_month_cache(
