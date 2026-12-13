@@ -1,0 +1,106 @@
+component_category,fault_family,rfr_id,dvsa_defect_description,dvsa_inspection_item,distinct_tests,distinct_vehicles,defect_records,family_distinct_tests,percentage_of_family_tests
+Brakes,Brake discs and drums,30335,in such a condition that it is seriously weakened,Brake discs,3695228,2935010,5051935,4739735,77.96
+Brakes,Brake discs and drums,30333,significantly and obviously worn,Brake discs,1152850,965016,1537149,4739735,24.32
+Brakes,"Brake fluid, reservoirs and hydraulic components",30290,significantly below minimum mark,Brake fluid ,35835,30908,35839,68355,52.42
+Brakes,"Brake fluid, reservoirs and hydraulic components",30286,fluid level below minimum level,Reservoirs,19107,16073,19110,68355,27.95
+Brakes,"Brake fluid, reservoirs and hydraulic components",30388,leaking,Hydraulic brake callipers,14240,14122,14573,68355,20.83
+Brakes,Brake pads and linings,30329,less than 1.5 mm thick,Brake pads,3502840,3024274,4295409,3560810,98.37
+Brakes,Brake pads and linings,32032,worn down to wear indicator,Brake pads,55475,55313,64356,3560810,1.56
+Brakes,Brake pads and linings,30324,less than 1.5 mm thick,Brake linings,17060,15205,19475,3560810,0.48
+Brakes,"Brake pedals, controls and electronic systems",30536,warning lamp indicates an ABS fault,Anti-lock braking system,136000,133799,136012,318026,42.76
+Brakes,"Brake pedals, controls and electronic systems",30217,anti-slip provision worn smooth,Pedal,80069,57093,80081,318026,25.18
+Brakes,"Brake pedals, controls and electronic systems",31837,warning lamp indicates a fault,Electronic stability control,66938,65761,66947,318026,21.05
+Brakes,"Brake pedals, controls and electronic systems",30220,has insufficient reserve travel,Hand lever,41217,40928,41303,318026,12.96
+Brakes,"Brake pedals, controls and electronic systems",30216,anti-slip provision missing,Pedal,19512,19357,19512,318026,6.14
+Brakes,"Brake pedals, controls and electronic systems",30212,has insufficient reserve travel,Pedal,11905,11756,11917,318026,3.74
+Brakes,Flexible brake hoses,32013,ferrule excessively corroded,Flexible brake hoses,378777,275040,604461,552964,68.5
+Brakes,Flexible brake hoses,32018,excessively deteriorated,Flexible brake hoses,156999,116255,268723,552964,28.39
+Brakes,Flexible brake hoses,30312,slightly twisted,Flexible brake hoses,22855,17773,24219,552964,4.13
+Brakes,Flexible brake hoses,30316,excessively twisted,Flexible brake hoses,10319,10226,10824,552964,1.87
+Brakes,Parking brake performance and mechanisms,30012,efficiency below requirements,Rbt (sp),361933,356355,361933,675266,53.6
+Brakes,Parking brake performance and mechanisms,30499,inoperative on one side,Parking brake performance,169655,167392,183878,675266,25.12
+Brakes,Parking brake performance and mechanisms,30016,efficiency less than 50% of the required value,Rbt (sp),92454,91500,92454,675266,13.69
+Brakes,Parking brake performance and mechanisms,30255,has excessive movement indicating incorrect adjustment,Lever,64502,64045,64547,675266,9.55
+Brakes,Parking brake performance and mechanisms,30507,efficiency below requirements,"Parking brake efficiency (Trikes, quads and pre-68 vehicles)",59735,50694,60519,675266,8.85
+Brakes,Parking brake performance and mechanisms,30353,damaged,Cable,37463,29972,45109,675266,5.55
+Brakes,Parking brake performance and mechanisms,30516,efficiency below requirements,"Parking brake efficiency (Trikes, quads and pre-68 vehicles)",32744,27436,33099,675266,4.85
+Brakes,Parking brake performance and mechanisms,30256,defective so that it cannot be satisfactorily operated,Lever,22593,18502,22619,675266,3.35
+Brakes,Parking brake performance and mechanisms,30013,efficiency below requirements,Decelerometer (sp),11824,11723,11824,675266,1.75
+Brakes,Parking brake performance and mechanisms,30500,on a single line braking system has  inadequate effort at a wheel,Parking (secondary brake performance),11144,11056,13363,675266,1.65
+Brakes,Rigid brake pipes,30305,excessively corroded,Rigid brake pipes,1770419,1313248,2829265,1798331,98.45
+Brakes,Rigid brake pipes,30304,leaking on a hydraulic braking system,Rigid brake pipes,25729,25592,26288,1798331,1.43
+Brakes,Rigid brake pipes,30307,inadequately clipped or supported,Rigid brake pipes,15046,11510,16991,1798331,0.84
+Brakes,Rigid brake pipes,30306,excessively damaged,Rigid brake pipes,12515,10127,13879,1798331,0.7
+Brakes,Service brake performance and imbalance,30478,excessively binding,Service brake performance,768711,653107,893979,1618582,47.49
+Brakes,Service brake performance and imbalance,30477,excessively fluctuating,Service brake performance,388939,313660,484071,1618582,24.03
+Brakes,Service brake performance and imbalance,32066,excessively binding,Service brake performance,212052,179928,243521,1618582,13.1
+Brakes,Service brake performance and imbalance,30479,across an axle,Service brake imbalance,177185,152131,184492,1618582,10.95
+Brakes,Service brake performance and imbalance,30002,across an axle,Service brake imbalance,92198,91097,93232,1618582,5.7
+Brakes,Service brake performance and imbalance,30006,efficiency below requirements,Service brake performance,54052,53432,54052,1618582,3.34
+Brakes,Service brake performance and imbalance,30475,grabbing severely,Service brake performance,35272,29683,36935,1618582,2.18
+Brakes,Service brake performance and imbalance,30476,lagging in operation,Service brake performance,32049,31775,32989,1618582,1.98
+Brakes,Service brake performance and imbalance,30494,imbalanced across an axle,"Service brake efficiency (Trikes, quads and pre-68 vehicles)",15646,13383,16322,1618582,0.97
+Brakes,Service brake performance and imbalance,30004,across an axle by more than 50%,Service brake imbalance,11693,11531,11707,1618582,0.72
+Brakes,Service brake performance and imbalance,30473,effort inadequate at a wheel,Service brake performance,11269,11151,13423,1618582,0.7
+Brakes,Service brake performance and imbalance,30480,across an axle by more than 50%,Service brake imbalance,10956,10894,11130,1618582,0.68
+Brakes,Service brake performance and imbalance,30474,has no recorded effort at a wheel,Service brake performance,10901,10782,12564,1618582,0.67
+Suspension,Ball joint dust covers,31325,ball joint dust cover severely deteriorated,Ball joint dust cover,344470,267756,446140,1123000,30.67
+Suspension,Ball joint dust covers,31403,ball joint dust cover no longer prevents the ingress of dirt,Linkage ball joint dust cover,230764,229227,281752,1123000,20.55
+Suspension,Ball joint dust covers,31401,ball joint dust cover severely deteriorated,Linkage ball joint dust cover,218221,183872,257522,1123000,19.43
+Suspension,Ball joint dust covers,31327,ball joint dust cover no longer prevents the ingress of dirt,Ball joint dust cover,153177,151581,192318,1123000,13.64
+Suspension,Ball joint dust covers,31383,ball joint dust cover severely deteriorated,Ball joint dust cover,106190,90549,125579,1123000,9.46
+Suspension,Ball joint dust covers,31385,ball joint dust cover no longer prevents the ingress of dirt,Ball joint dust cover,95128,94656,115564,1123000,8.47
+Suspension,Ball joint dust covers,31455,ball joint dust cover severely deteriorated,Ball joint dust cover,31185,24787,39773,1123000,2.78
+Suspension,Ball joint dust covers,31457,ball joint dust cover no longer prevents the ingress of dirt,Ball joint dust cover,10269,10228,12619,1123000,0.91
+Suspension,Ball joints,31321,ball joint excessively worn,Ball joint,1008335,897195,1160518,1880341,53.63
+Suspension,Ball joints,31397,ball joint excessively worn,Linkage ball joints,706062,605407,839351,1880341,37.55
+Suspension,Ball joints,31379,ball joint excessively worn,Ball joint,183016,162151,217330,1880341,9.73
+Suspension,Ball joints,31451,ball joint excessively worn,Ball joint,53524,47986,62552,1880341,2.85
+Suspension,Ball joints,31323,ball joint likely to become detached,Ball joint,28382,28192,30586,1880341,1.51
+Suspension,Shock absorbers and damping,32115,has a serious fluid leak,Shock absorbers,1444820,1175819,1762099,1817678,79.49
+Suspension,Shock absorbers and damping,32019,has an excessively worn bush,Shock absorbers,175037,142342,247693,1817678,9.63
+Suspension,Shock absorbers and damping,32108,has negligible damping effect,Shock absorbers,138633,111514,185860,1817678,7.63
+Suspension,Shock absorbers and damping,31268,damaged to the extent that it does not function,Shock absorbers,134163,97005,189243,1817678,7.38
+Suspension,Springs and spring mountings,31226,corroded so that its cross sectional area is reduced and seriously weakened,Coil spring,1386849,1015526,2054132,2037169,68.08
+Suspension,Springs and spring mountings,31227,fractured or broken,Coil spring,674063,667663,748280,2037169,33.09
+Suspension,Springs and spring mountings,31235,mounting corroded and seriously weakened,Mounting,25551,20048,36848,2037169,1.25
+Suspension,Springs and spring mountings,31228,worn so that its cross sectional area is reduced and seriously weakened,Coil spring,11818,10228,13366,2037169,0.58
+Suspension,"Suspension arms, linkages and anti-roll bars",31302,corroded and seriously weakened,Suspension arm,541666,399793,870061,630448,85.92
+Suspension,"Suspension arms, linkages and anti-roll bars",31361,corroded and seriously weakened,Anti-roll bar,71788,52305,78710,630448,11.39
+Suspension,"Suspension arms, linkages and anti-roll bars",31394,fractured,Linkage,16018,15940,17260,630448,2.54
+Suspension,"Suspension arms, linkages and anti-roll bars",31391,damaged and seriously weakened,Linkage,11381,10200,12923,630448,1.81
+Suspension,"Suspension arms, linkages and anti-roll bars",31386,insecurely attached,Linkage,10417,10376,11096,630448,1.65
+Suspension,Suspension pins and bushes,31322,pin or bush excessively worn,Pins and bushes,2483649,1955501,3818527,3251823,76.38
+Suspension,Suspension pins and bushes,31146,swivel pin and/or bush excessively worn,Swivel pins and bushes,222128,172346,334180,3251823,6.83
+Suspension,Suspension pins and bushes,31398,pin or bush excessively worn,Linkage pins and bushes,187355,152300,274108,3251823,5.76
+Suspension,Suspension pins and bushes,31380,pin or bush excessively worn,Pins and bushes,187074,149389,257934,3251823,5.75
+Suspension,Suspension pins and bushes,31292,pin or bush excessively worn,Pins and bushes,162619,125640,208357,3251823,5.0
+Suspension,Suspension pins and bushes,31424,pin or bush excessively worn,Pins and bushes,90580,68797,128415,3251823,2.79
+Suspension,Suspension pins and bushes,31452,pin or bush excessively worn,Pins and bushes,59924,47015,85342,3251823,1.84
+Suspension,Suspension pins and bushes,31324,pin or bush likely to become detached,Pins and bushes,19649,19551,23559,3251823,0.6
+Suspension,Suspension pins and bushes,31351,pin or bush excessively worn,Pins and bushes,14923,12253,21208,3251823,0.46
+Suspension,"Suspension structures, struts and mountings",31407,corroded and seriously weakened,Sub-frame,954388,693184,1100850,1594840,59.84
+Suspension,"Suspension structures, struts and mountings",31485,prescribed area excessively corroded significantly reducing structural strength,Component mounting prescribed areas,406941,324864,646721,1594840,25.52
+Suspension,"Suspension structures, struts and mountings",31501,prescribed area excessively corroded significantly reducing structural strength,Sub-frame mounting prescribed areas,128452,97885,166824,1594840,8.05
+Suspension,"Suspension structures, struts and mountings",31434,corroded and seriously weakened,Other suspension component,124048,93909,140705,1594840,7.78
+Suspension,"Suspension structures, struts and mountings",31274,corroded and seriously weakened,Macpherson strut,92254,66088,137923,1594840,5.78
+Suspension,"Suspension structures, struts and mountings",31493,prescribed area excessively corroded significantly reducing structural strength,Spring mounting prescribed areas,34386,26317,51783,1594840,2.16
+Suspension,"Suspension structures, struts and mountings",32059,top bush or bearing has excessive wear or free play,Macpherson strut,27794,27639,33827,1594840,1.74
+Suspension,"Suspension structures, struts and mountings",31285,mounting damaged and seriously weakened,Attachment bracket and mounting,20726,16689,24895,1594840,1.3
+Suspension,"Suspension structures, struts and mountings",31486,prescribed area excessively damaged significantly reducing structural strength,Component mounting prescribed areas,15640,12618,19196,1594840,0.98
+Suspension,"Suspension structures, struts and mountings",31488,prescribed area is inadequately repaired,Component mounting prescribed areas,14834,12663,19377,1594840,0.93
+Suspension,Wheel bearings,31156,has excessive play,Wheel bearings,239391,192016,278796,454842,52.63
+Suspension,Wheel bearings,31158,rough when rotated,Wheel bearings,231915,198902,250816,454842,50.99
+Tyres,Inflation and pressure monitoring,32055,malfunctioning or obviously inoperative,Tyre pressure monitoring system,124759,123968,124872,196627,63.45
+Tyres,Inflation and pressure monitoring,32056,obviously under inflated,Condition,73026,65844,80836,196627,37.14
+Tyres,Tread depth and wear,31194,tread depth below requirements of 1.6mm,Tread depth,6905484,5678965,10605867,7665238,90.09
+Tyres,Tread depth and wear,31195,tread pattern not visible over the whole tread area when minimum depth required is 1.0mm,Tread depth,833297,697712,1187594,7665238,10.87
+Tyres,Tyre cuts and structural damage,31186,has a cut in excess of the requirements deep enough to reach the ply or cords,Condition,966761,857398,1183169,1400601,69.02
+Tyres,Tyre cuts and structural damage,31189,has ply or cords exposed,Condition,448207,446114,545998,1400601,32.0
+Tyres,Tyre cuts and structural damage,31188,has ply or cords damaged,Condition,20161,20122,22684,1400601,1.44
+Tyres,"Tyre fitment, size and valves",31181,of different sizes are fitted on the same axle.,Size/type,33065,32800,34566,76733,43.09
+Tyres,"Tyre fitment, size and valves",32016,seriously damaged,Valve stem,24135,19914,33725,76733,31.45
+Tyres,"Tyre fitment, size and valves",32007,not fitted in accordance with side wall instructions,Condition,19950,19828,23498,76733,26.0
+Tyres,"Tyre separation, bulges and lumps",32037,"has a tear, caused by separation or partial failure of its structure",Condition,3665771,2973510,5552695,4063198,90.22
+Tyres,"Tyre separation, bulges and lumps",32036,"has a bulge, caused by separation or partial failure of its structure",Condition,413418,361894,467797,4063198,10.17
+Tyres,"Tyre separation, bulges and lumps",32020,"has a lump, caused by separation or partial failure of its structure",Condition,59838,59690,65630,4063198,1.47
