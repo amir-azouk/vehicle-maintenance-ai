@@ -1,0 +1,22 @@
+component_category,fault_family,distinct_tests,distinct_vehicles,defect_records,rfr_label_count
+Brakes,Brake discs and drums,4739735,3792408,6589084,2
+Brakes,Brake pads and linings,3560810,3079226,4379240,3
+Brakes,Rigid brake pipes,1798331,1336343,2886423,4
+Brakes,Service brake performance and imbalance,1618582,1363597,2088417,13
+Brakes,Parking brake performance and mechanisms,675266,635725,889345,10
+Brakes,Flexible brake hoses,552964,406796,908227,4
+Brakes,"Brake pedals, controls and electronic systems",318026,291131,355772,6
+Brakes,"Brake fluid, reservoirs and hydraulic components",68355,60194,69522,3
+Suspension,Suspension pins and bushes,3251823,2553257,5151630,9
+Suspension,Springs and spring mountings,2037169,1652767,2852626,4
+Suspension,Ball joints,1880341,1641752,2310337,5
+Suspension,Shock absorbers and damping,1817678,1462323,2384895,4
+Suspension,"Suspension structures, struts and mountings",1594840,1195095,2342101,10
+Suspension,Ball joint dust covers,1123000,983340,1471267,8
+Suspension,"Suspension arms, linkages and anti-roll bars",630448,473091,990050,5
+Suspension,Wheel bearings,454842,375666,529612,2
+Tyres,Tread depth and wear,7665238,6294155,11793461,2
+Tyres,"Tyre separation, bulges and lumps",4063198,3324075,6086122,3
+Tyres,Tyre cuts and structural damage,1400601,1287870,1751851,3
+Tyres,Inflation and pressure monitoring,196627,188620,205708,2
+Tyres,"Tyre fitment, size and valves",76733,72109,91789,3
