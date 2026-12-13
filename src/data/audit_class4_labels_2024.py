@@ -26,7 +26,7 @@ ITEM_GROUP_PATH = (
 OUTPUT_FOLDER = PROJECT_ROOT / "data/processed"
 CACHE_FOLDER = OUTPUT_FOLDER / "monthly_cache"
 
-CACHE_VERSION = 2
+CACHE_VERSION = 3
 
 
 def get_cache_signature(source_paths):
@@ -232,6 +232,7 @@ def main():
                 class_4_results[
                     [
                         "test_id",
+                        "vehicle_id",
                         "test_class_id",
                         "test_result",
                         "test_type",
