@@ -1,0 +1,107 @@
+component_category,fault_family,rfr_id,dvsa_defect_description,dvsa_inspection_item,rfr_insp_manual_desc,distinct_tests,mapping_status,mapping_notes,include_in_model
+Brakes,Brake discs and drums,30335,in such a condition that it is seriously weakened,Brake discs,"Brake disc or drum excessively weakened, insecure or fractured",3695228,PROPOSED,,Yes
+Brakes,Brake pads and linings,30329,less than 1.5 mm thick,Brake pads,a brake lining or pad worn below 1.5mm,3502840,PROPOSED,,Yes
+Brakes,Rigid brake pipes,30305,excessively corroded,Rigid brake pipes,Brake pipe damaged or excessively corroded,1770419,PROPOSED,,Yes
+Brakes,Brake discs and drums,30333,significantly and obviously worn,Brake discs,Brake disc or drum significantly and obviously worn,1152850,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30478,excessively binding,Service brake performance,Significant brake effort recorded with no brake applied indicating a binding brake,768711,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30477,excessively fluctuating,Service brake performance,Excessive fluctuation in brake effort through each wheel revolution.,388939,PROPOSED,,Yes
+Brakes,Flexible brake hoses,32013,ferrule excessively corroded,Flexible brake hoses,A brake hose ferrule excessively corroded,378777,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30012,efficiency below requirements,Rbt (sp),Parking brake efficiency below minimum requirement,361933,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,32066,excessively binding,Service brake performance,Significant brake effort recorded with no brake applied indicating a binding brake,212052,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30479,across an axle,Service brake imbalance,Brakes imbalance across an axle such that the braking effort from any wheel is less than 70% of the maximum effort recorded from the other wheel on the same axle.,177185,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30499,inoperative on one side,Parking brake performance,Parking brake inoperative on one side,169655,PROPOSED,,Yes
+Brakes,Flexible brake hoses,32018,excessively deteriorated,Flexible brake hoses,"A flexible brake hose excessively damaged, deteriorated, chafed, twisted or stretched",156999,PROPOSED,,Yes
+Brakes,"Brake pedals, controls and electronic systems",30536,warning lamp indicates an ABS fault,Anti-lock braking system,Warning device shows system malfunction,136000,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30016,efficiency less than 50% of the required value,Rbt (sp),Parking brake efficiency less than 50% of the required value,92454,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30002,across an axle,Service brake imbalance,Brakes imbalance across an axle such that the braking effort from any wheel is less than 70% of the maximum effort recorded from the other wheel on the same axle.,92198,PROPOSED,,Yes
+Brakes,"Brake pedals, controls and electronic systems",30217,anti-slip provision worn smooth,Pedal,"Brake pedal anti-slip provision missing, loose or worn smooth",80069,PROPOSED,,Yes
+Brakes,"Brake pedals, controls and electronic systems",31837,warning lamp indicates a fault,Electronic stability control,ESC MIL indicates a system malfunction,66938,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30255,has excessive movement indicating incorrect adjustment,Lever,Parking brake lever has excessive movement indicating incorrect adjustment,64502,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30507,efficiency below requirements,"Parking brake efficiency (Trikes, quads and pre-68 vehicles)",Parking brake efficiency below minimum requirement,59735,PROPOSED,,Yes
+Brakes,Brake pads and linings,32032,worn down to wear indicator,Brake pads,Brake lining or pad worn down to wear indicator,55475,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30006,efficiency below requirements,Service brake performance,Service brake efficiency below minimum requirement,54052,PROPOSED,,Yes
+Brakes,Not a mechanical fault - unable to test,32129,unable to be tested,Brake performance not tested,Brake performance unable to be tested,53650,PROPOSED,Exclude from mechanical fault classification; retain separately as a testing-status record.,No
+Brakes,"Brake pedals, controls and electronic systems",30220,has insufficient reserve travel,Hand lever,A service brake control has insufficient reserve travel,41217,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30353,damaged,Cable,Cable damaged or knotted,37463,PROPOSED,,Yes
+Brakes,"Brake fluid, reservoirs and hydraulic components",30290,significantly below minimum mark,Brake fluid ,Brake fluid significantly below minimum mark,35835,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30475,grabbing severely,Service brake performance,A brake on any wheel grabbing severely,35272,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30516,efficiency below requirements,"Parking brake efficiency (Trikes, quads and pre-68 vehicles)",Parking brake efficiency below minimum requirement,32744,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30476,lagging in operation,Service brake performance,Abnormal lag in brake operation on a wheel,32049,PROPOSED,,Yes
+Brakes,Rigid brake pipes,30304,leaking on a hydraulic braking system,Rigid brake pipes,Leaking brake pipe or connection on a hydraulic system,25729,PROPOSED,,Yes
+Brakes,Flexible brake hoses,30312,slightly twisted,Flexible brake hoses,"Flexible brake hose slightly damaged, chafed or twisted",22855,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30256,defective so that it cannot be satisfactorily operated,Lever,"Parking brake control missing, defective or inoperative",22593,PROPOSED,,Yes
+Brakes,"Brake pedals, controls and electronic systems",30216,anti-slip provision missing,Pedal,"Brake pedal anti-slip provision missing, loose or worn smooth",19512,PROPOSED,,Yes
+Brakes,"Brake fluid, reservoirs and hydraulic components",30286,fluid level below minimum level,Reservoirs,Brake fluid below minimum mark,19107,PROPOSED,,Yes
+Brakes,Brake pads and linings,30324,less than 1.5 mm thick,Brake linings,a brake lining or pad worn below 1.5mm,17060,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30494,imbalanced across an axle,"Service brake efficiency (Trikes, quads and pre-68 vehicles)",Brakes imbalance across an axle such that the braking effort from any wheel is less than 70% of the maximum effort recorded from the other wheel on the same axle.,15646,PROPOSED,,Yes
+Brakes,Rigid brake pipes,30307,inadequately clipped or supported,Rigid brake pipes,Brake pipe inadequately clipped or supported,15046,PROPOSED,,Yes
+Brakes,"Brake fluid, reservoirs and hydraulic components",30388,leaking,Hydraulic brake callipers,Actuator leaking and braking performance not affected,14240,PROPOSED,,Yes
+Brakes,Rigid brake pipes,30306,excessively damaged,Rigid brake pipes,Brake pipe damaged or excessively corroded,12515,PROPOSED,,Yes
+Brakes,"Brake pedals, controls and electronic systems",30212,has insufficient reserve travel,Pedal,Service brake pedal has insufficient reserve travel,11905,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30013,efficiency below requirements,Decelerometer (sp),Parking brake efficiency below minimum requirement,11824,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30004,across an axle by more than 50%,Service brake imbalance,Brakes imbalance across an axle such that the braking effort from any wheel is less than 50% of the maximum effort recorded from the other wheel on a steered axle,11693,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30473,effort inadequate at a wheel,Service brake performance,Braking effort inadequate at a wheel,11269,PROPOSED,,Yes
+Brakes,Parking brake performance and mechanisms,30500,on a single line braking system has  inadequate effort at a wheel,Parking (secondary brake performance),Braking effort inadequate at any wheel,11144,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30480,across an axle by more than 50%,Service brake imbalance,Brakes imbalance across an axle such that the braking effort from any wheel is less than 50% of the maximum effort recorded from the other wheel on a steered axle,10956,PROPOSED,,Yes
+Brakes,Service brake performance and imbalance,30474,has no recorded effort at a wheel,Service brake performance,Braking effort not recording at a wheel,10901,PROPOSED,,Yes
+Brakes,Flexible brake hoses,30316,excessively twisted,Flexible brake hoses,"Flexible brake hose excessively damaged, chafed, twisted or stretched",10319,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31322,pin or bush excessively worn,Pins and bushes,"A suspension pin, bush or joint excessively worn",2483649,PROPOSED,,Yes
+Suspension,Shock absorbers and damping,32115,has a serious fluid leak,Shock absorbers,A shock absorber damaged to the extent that it does not function or showing signs of severe leakage,1444820,PROPOSED,,Yes
+Suspension,Springs and spring mountings,31226,corroded so that its cross sectional area is reduced and seriously weakened,Coil spring,A spring or spring component fractured or seriously weakened,1386849,PROPOSED,,Yes
+Suspension,Ball joints,31321,ball joint excessively worn,Ball joint,"A suspension pin, bush or joint excessively worn",1008335,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31407,corroded and seriously weakened,Sub-frame,A suspension component excessively damaged or corroded,954388,PROPOSED,,Yes
+Suspension,Ball joints,31397,ball joint excessively worn,Linkage ball joints,"A suspension pin, bush or joint excessively worn",706062,PROPOSED,,Yes
+Suspension,Springs and spring mountings,31227,fractured or broken,Coil spring,A spring or spring component fractured or seriously weakened,674063,PROPOSED,,Yes
+Suspension,"Suspension arms, linkages and anti-roll bars",31302,corroded and seriously weakened,Suspension arm,A suspension component excessively damaged or corroded,541666,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31485,prescribed area excessively corroded significantly reducing structural strength,Component mounting prescribed areas,"The strength or continuity of the load bearing structure within 30cm of any sub-frame, spring or suspension component mounting (a 'prescribed area') is significantly reduced or inadequately repaired",406941,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31325,ball joint dust cover severely deteriorated,Ball joint dust cover,A suspension joint dust cover severely deteriorated,344470,PROPOSED,,Yes
+Suspension,Wheel bearings,31156,has excessive play,Wheel bearings,A wheel bearing with excessive play,239391,PROPOSED,,Yes
+Suspension,Wheel bearings,31158,rough when rotated,Wheel bearings,A wheel bearing excessively rough,231915,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31403,ball joint dust cover no longer prevents the ingress of dirt,Linkage ball joint dust cover,A suspension joint dust cover missing or no longer prevents the ingress of dirt etc,230764,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31146,swivel pin and/or bush excessively worn,Swivel pins and bushes,A stub axle swivel pin and/or bush excessively worn,222128,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31401,ball joint dust cover severely deteriorated,Linkage ball joint dust cover,A suspension joint dust cover severely deteriorated,218221,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31398,pin or bush excessively worn,Linkage pins and bushes,"A suspension pin, bush or joint excessively worn",187355,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31380,pin or bush excessively worn,Pins and bushes,"A suspension pin, bush or joint excessively worn",187074,PROPOSED,,Yes
+Suspension,Ball joints,31379,ball joint excessively worn,Ball joint,"A suspension pin, bush or joint excessively worn",183016,PROPOSED,,Yes
+Suspension,Shock absorbers and damping,32019,has an excessively worn bush,Shock absorbers,A shock absorber bush excessively worn,175037,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31292,pin or bush excessively worn,Pins and bushes,"A suspension pin, bush or joint excessively worn",162619,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31327,ball joint dust cover no longer prevents the ingress of dirt,Ball joint dust cover,A suspension joint dust cover missing or no longer prevents the ingress of dirt etc,153177,PROPOSED,,Yes
+Suspension,Shock absorbers and damping,32108,has negligible damping effect,Shock absorbers,A shock absorber which has negligible damping effect,138633,PROPOSED,,Yes
+Suspension,Shock absorbers and damping,31268,damaged to the extent that it does not function,Shock absorbers,A shock absorber damaged to the extent that it does not function or showing signs of severe leakage,134163,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31501,prescribed area excessively corroded significantly reducing structural strength,Sub-frame mounting prescribed areas,"The strength or continuity of the load bearing structure within 30cm of any sub-frame, spring or suspension component mounting (a 'prescribed area') is significantly reduced or inadequately repaired",128452,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31434,corroded and seriously weakened,Other suspension component,A suspension component excessively damaged or corroded,124048,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31383,ball joint dust cover severely deteriorated,Ball joint dust cover,A suspension joint dust cover severely deteriorated,106190,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31385,ball joint dust cover no longer prevents the ingress of dirt,Ball joint dust cover,A suspension joint dust cover missing or no longer prevents the ingress of dirt etc,95128,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31274,corroded and seriously weakened,Macpherson strut,A suspension component excessively damaged or corroded,92254,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31424,pin or bush excessively worn,Pins and bushes,"A suspension pin, bush or joint excessively worn",90580,PROPOSED,,Yes
+Suspension,"Suspension arms, linkages and anti-roll bars",31361,corroded and seriously weakened,Anti-roll bar,A suspension component excessively damaged or corroded,71788,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31452,pin or bush excessively worn,Pins and bushes,"A suspension pin, bush or joint excessively worn",59924,PROPOSED,,Yes
+Suspension,Ball joints,31451,ball joint excessively worn,Ball joint,"A suspension pin, bush or joint excessively worn",53524,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31493,prescribed area excessively corroded significantly reducing structural strength,Spring mounting prescribed areas,"The strength or continuity of the load bearing structure within 30cm of any sub-frame, spring or suspension component mounting (a 'prescribed area') is significantly reduced or inadequately repaired",34386,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31455,ball joint dust cover severely deteriorated,Ball joint dust cover,A suspension joint dust cover severely deteriorated,31185,PROPOSED,,Yes
+Suspension,Ball joints,31323,ball joint likely to become detached,Ball joint,"A suspension pin, bush or joint likely to become detached",28382,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",32059,top bush or bearing has excessive wear or free play,Macpherson strut,"A suspension pin, bush, joint or bearing excessively worn",27794,PROPOSED,,Yes
+Suspension,Springs and spring mountings,31235,mounting corroded and seriously weakened,Mounting,A spring or spring component fractured or seriously weakened,25551,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31285,mounting damaged and seriously weakened,Attachment bracket and mounting,A suspension component excessively damaged or corroded,20726,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31324,pin or bush likely to become detached,Pins and bushes,"A suspension pin, bush or joint likely to become detached",19649,PROPOSED,,Yes
+Suspension,"Suspension arms, linkages and anti-roll bars",31394,fractured,Linkage,A suspension component fractured or likely to fail,16018,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31486,prescribed area excessively damaged significantly reducing structural strength,Component mounting prescribed areas,"The strength or continuity of the load bearing structure within 30cm of any sub-frame, spring or suspension component mounting (a 'prescribed area') is significantly reduced or inadequately repaired",15640,PROPOSED,,Yes
+Suspension,Suspension pins and bushes,31351,pin or bush excessively worn,Pins and bushes,"A suspension pin, bush or joint excessively worn",14923,PROPOSED,,Yes
+Suspension,"Suspension structures, struts and mountings",31488,prescribed area is inadequately repaired,Component mounting prescribed areas,"The strength or continuity of the load bearing structure within 30cm of any sub-frame, spring or suspension component mounting (a 'prescribed area') is significantly reduced or inadequately repaired",14834,PROPOSED,,Yes
+Suspension,Springs and spring mountings,31228,worn so that its cross sectional area is reduced and seriously weakened,Coil spring,A spring or spring component fractured or seriously weakened,11818,PROPOSED,,Yes
+Suspension,"Suspension arms, linkages and anti-roll bars",31391,damaged and seriously weakened,Linkage,A suspension component excessively damaged or corroded,11381,PROPOSED,,Yes
+Suspension,"Suspension arms, linkages and anti-roll bars",31386,insecurely attached,Linkage,A suspension component insecurely attached to chassis or axle,10417,PROPOSED,,Yes
+Suspension,Ball joint dust covers,31457,ball joint dust cover no longer prevents the ingress of dirt,Ball joint dust cover,A suspension joint dust cover missing or no longer prevents the ingress of dirt etc,10269,PROPOSED,,Yes
+Tyres,Tread depth and wear,31194,tread depth below requirements of 1.6mm,Tread depth,Tyre tread depth not in accordance with the requirements,6905484,PROPOSED,,Yes
+Tyres,"Tyre separation, bulges and lumps",32037,"has a tear, caused by separation or partial failure of its structure",Condition,A tyre seriously damaged,3665771,PROPOSED,,Yes
+Tyres,Tyre cuts and structural damage,31186,has a cut in excess of the requirements deep enough to reach the ply or cords,Condition,A tyre seriously damaged,966761,PROPOSED,,Yes
+Tyres,Tread depth and wear,31195,tread pattern not visible over the whole tread area when minimum depth required is 1.0mm,Tread depth,Tyre tread depth not in accordance with the requirements,833297,PROPOSED,,Yes
+Tyres,Tyre cuts and structural damage,31189,has ply or cords exposed,Condition,A tyre cords visible or damaged,448207,PROPOSED,,Yes
+Tyres,"Tyre separation, bulges and lumps",32036,"has a bulge, caused by separation or partial failure of its structure",Condition,A tyre seriously damaged,413418,PROPOSED,,Yes
+Tyres,Inflation and pressure monitoring,32055,malfunctioning or obviously inoperative,Tyre pressure monitoring system,A tyre pressure monitoring system malfunctioning or obviously inoperative,124759,PROPOSED,,Yes
+Tyres,Inflation and pressure monitoring,32056,obviously under inflated,Condition,Tyre obviously under inflated,73026,PROPOSED,,Yes
+Tyres,"Tyre separation, bulges and lumps",32020,"has a lump, caused by separation or partial failure of its structure",Condition,"A tyre has a lump, bulge or tear caused by separation or partial failure of its structure. This includes any lifting of the tread rubber",59838,PROPOSED,,Yes
+Tyres,"Tyre fitment, size and valves",31181,of different sizes are fitted on the same axle.,Size/type,Tyres on the same axle or on twin wheels are different sizes,33065,PROPOSED,,Yes
+Tyres,"Tyre fitment, size and valves",32016,seriously damaged,Valve stem,A tyre valve seriously damaged or misaligned likely to cause sudden deflation of the tyre,24135,PROPOSED,,Yes
+Tyres,Tyre cuts and structural damage,31188,has ply or cords damaged,Condition,A tyre cords visible or damaged,20161,PROPOSED,,Yes
+Tyres,"Tyre fitment, size and valves",32007,not fitted in accordance with side wall instructions,Condition,A tyre not fitted in compliance with the manufacturers sidewall instruction,19950,PROPOSED,,Yes
