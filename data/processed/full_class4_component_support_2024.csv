@@ -1,0 +1,17 @@
+component_name,defect_records,distinct_tests,distinct_vehicles,rfr_identifiers
+Tyres,19953093,11372678,9363913,26
+Brakes,18546403,9945232,8039000,349
+Suspension,18380195,9344987,7463770,339
+"Lamps, reflectors and electrical equipment",9279522,5782427,5059065,295
+"Body, chassis, structure",4080989,3186811,2619333,273
+"Noise, emissions and leaks",3653276,3171886,2505543,108
+Visibility,3638640,3085591,2699775,48
+Non-component advisories,2992945,2612141,2043095,16
+Steering,1980428,1597550,1368975,242
+Identification of the vehicle,1299016,1157962,885440,11
+Seat belts and supplementary restraint systems,691159,600875,507252,31
+Road Wheels,655839,519896,407062,17
+Speedometer and speed limiter,1887,1805,1624,10
+Seat belt installation check,1732,1586,1577,23
+Buses and coaches supplementary tests,1147,966,866,25
+Items Not Tested,77,49,49,4
