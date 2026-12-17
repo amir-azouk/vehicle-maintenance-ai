@@ -1,0 +1,48 @@
+component_category,fault_family,distinct_tests,distinct_vehicles,defect_records,rfr_label_count
+Brakes,Brake discs and drums,4739735,3792408,6589084,2
+Brakes,Brake pads and linings,3560810,3079226,4379240,3
+Brakes,Rigid brake pipes,1798331,1336343,2886423,4
+Brakes,Service brake performance and imbalance,1618582,1363597,2088417,13
+Brakes,Parking brake performance and mechanisms,675266,635725,889345,10
+Brakes,Flexible brake hoses,552964,406796,908227,4
+Brakes,"Brake pedals, controls and electronic systems",318026,291131,355772,6
+Brakes,"Brake fluid, reservoirs and hydraulic components",68355,60194,69522,3
+Suspension,Suspension pins and bushes,3251823,2553257,5151630,9
+Suspension,Springs and spring mountings,2037169,1652767,2852626,4
+Suspension,Ball joints,1880341,1641752,2310337,5
+Suspension,Shock absorbers and damping,1817678,1462323,2384895,4
+Suspension,"Suspension structures, struts and mountings",1594840,1195095,2342101,10
+Suspension,Ball joint dust covers,1123000,983340,1471267,8
+Suspension,"Suspension arms, linkages and anti-roll bars",630448,473091,990050,5
+Suspension,Wheel bearings,454842,375666,529612,2
+Tyres,Tread depth and wear,7665238,6294155,11793461,2
+Tyres,"Tyre separation, bulges and lumps",4063198,3324075,6086122,3
+Tyres,Tyre cuts and structural damage,1400601,1287870,1751851,3
+Tyres,Inflation and pressure monitoring,196627,188620,205708,2
+Tyres,"Tyre fitment, size and valves",76733,72109,91789,3
+Lighting,Registration plate lamps,1668012,1406869,1716867,5
+Lighting,"Headlamp operation, condition and compatibility",1386623,1213497,1837892,9
+Lighting,Headlamp aim and alignment,1034538,1021496,1381642,4
+Lighting,Position lamps,989063,947993,1150494,6
+Lighting,Stop lamps,899946,829218,962081,6
+Lighting,Direction indicators and side repeaters,839205,707552,1116704,9
+Lighting,Rear fog lamps,169383,163952,170314,3
+Lighting,Battery security and electrical safety,155811,120251,156109,3
+Lighting,Horns and warning devices,93764,92562,93766,1
+Lighting,Rear reflectors,74987,58205,78610,2
+Lighting,Headlamp cleaning and levelling systems,52326,51565,58047,2
+Lighting,Reversing lamps,41227,40823,41925,1
+Lighting,Lighting switches and controls,15784,15667,15791,1
+Steering,Steering ball joints and track rod ends,1206555,1059995,1491648,7
+Steering,Steering rack and gaiters,172450,147602,191414,3
+Steering,Steering pipes and hydraulic hoses,75369,54812,77585,2
+Steering,Other steering components,55648,41157,55932,1
+Steering,Steering operation and fluid condition,23718,18378,23986,2
+Steering,Steering universal joints,17874,13442,17912,1
+Steering,Steering column bearings,11190,8393,11197,1
+Visibility,Windscreen wipers,1109225,1049085,1359625,3
+Visibility,Windscreen condition,1055170,803978,1059284,2
+Visibility,Windscreen washers,750728,744636,795385,3
+Visibility,Mirrors and rear visibility,233492,176965,245374,3
+Visibility,Driver visibility and obstructions,64077,57892,64563,2
+Visibility,Bonnet securing and retention,15845,15741,15846,1
