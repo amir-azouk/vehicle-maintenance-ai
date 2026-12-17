@@ -1,3 +1,4 @@
+
 from pathlib import Path
 
 import duckdb
@@ -15,12 +16,6 @@ TARGET_COMPONENTS = {
     "lamps, reflectors and electrical equipment",
     "steering",
     "visibility",
-}
-
-SECTION_NAMES = {
-    20158: "Lamps, reflectors and electrical equipment",
-    20106: "Steering",
-    20147: "Visibility",
 }
 
 SECTION_NAMES = {
@@ -50,6 +45,14 @@ def build_mapping():
     group_lookup = groups.set_index("test_item_id").to_dict("index")
 
     def find_component(row):
+        section_id = row["test_item_set_section_id"]
+
+        # Use the official section ID for the selected components.
+        if pd.notna(section_id) and int(section_id) in {
+            20158, 20106, 20147
+        }:
+            return SECTION_NAMES[int(section_id)]
+
         current = row["test_item_id"]
         visited = set()
 
@@ -64,23 +67,17 @@ def build_mapping():
             parent = item["parent_id"]
 
             if pd.isna(parent) or int(parent) == 0:
-                section_id = row["test_item_set_section_id"]
-                if pd.notna(section_id) and int(section_id) in {
-                    20158, 20106, 20147
-                }:
-                    return SECTION_NAMES[int(section_id)]
-
                 return item["item_name"]
 
             current = parent
 
-        section_id = row["test_item_set_section_id"]
         if pd.notna(section_id):
             return SECTION_NAMES.get(int(section_id), "UNMAPPED")
 
         return "UNMAPPED"
 
     details["component_name"] = details.apply(find_component, axis=1)
+
     details["component_key"] = (
         details["component_name"].str.strip().str.lower()
     )
@@ -116,9 +113,17 @@ def build_mapping():
 
     mapping = mapping.drop_duplicates(subset=["rfr_id"])
 
-    print("Selected components:")
-    print(mapping.groupby("component_name")["rfr_id"].nunique().to_string())
-    print("\nTotal selected RFR identifiers:", mapping["rfr_id"].nunique())
+    print("Selected lookup definitions:")
+    print(
+        mapping.groupby("component_name")["rfr_id"]
+        .nunique()
+        .to_string()
+    )
+
+    print(
+        "\nTotal selected lookup RFR identifiers:",
+        mapping["rfr_id"].nunique(),
+    )
 
     return mapping
 
@@ -152,21 +157,36 @@ def main():
     """
 
     results = connection.execute(query).df()
+
+    # Calculate actual distinct tests and vehicles per component.
+    component_totals_query = f"""
+        SELECT
+            m.component_name,
+            COUNT(DISTINCT d.test_id) AS component_distinct_tests,
+            COUNT(DISTINCT d.vehicle_id) AS component_distinct_vehicles
+        FROM read_parquet('{CACHE_PATH.as_posix()}') AS d
+        INNER JOIN label_mapping AS m
+            ON d.rfr_id = m.rfr_id
+        GROUP BY m.component_name
+    """
+
+    component_totals = connection.execute(
+        component_totals_query
+    ).df()
+
     connection.close()
 
-    component_totals = (
-        results.groupby("component_name")["distinct_tests"]
-        .sum()
-        .to_dict()
+    results = results.merge(
+        component_totals,
+        on="component_name",
+        how="left",
     )
 
-    results["component_test_count_sum"] = (
-        results["component_name"].map(component_totals)
-    )
-
-    results["percentage_of_component_test_count_sum"] = (
+    # Each label's share of distinct tests in its component.
+    # Percentages can overlap because a test can contain multiple labels.
+    results["percentage_of_component_tests"] = (
         results["distinct_tests"]
-        / results["component_test_count_sum"]
+        / results["component_distinct_tests"]
         * 100
     )
 
@@ -178,13 +198,35 @@ def main():
     for component, group in results.groupby("component_name"):
         print(f"\n{component}")
         print("-" * 80)
-        print("RFR labels:", len(group))
-        print("Lowest distinct test support:", group["distinct_tests"].min())
-        print("Median distinct test support:", int(group["distinct_tests"].median()))
-        print("Highest distinct test support:", group["distinct_tests"].max())
-        print("Total defect records:", int(group["defect_records"].sum()))
+
+        print("Observed RFR labels:", len(group))
+        print(
+            "Distinct component tests:",
+            int(group["component_distinct_tests"].iloc[0]),
+        )
+        print(
+            "Distinct component vehicles:",
+            int(group["component_distinct_vehicles"].iloc[0]),
+        )
+        print(
+            "Lowest distinct test support:",
+            int(group["distinct_tests"].min()),
+        )
+        print(
+            "Median distinct test support:",
+            int(group["distinct_tests"].median()),
+        )
+        print(
+            "Highest distinct test support:",
+            int(group["distinct_tests"].max()),
+        )
+        print(
+            "Total defect records:",
+            int(group["defect_records"].sum()),
+        )
 
         print("\nLabels by distinct test support:")
+
         print(
             group[
                 [
@@ -192,6 +234,7 @@ def main():
                     "dvsa_defect_description",
                     "distinct_tests",
                     "distinct_vehicles",
+                    "percentage_of_component_tests",
                 ]
             ].to_string(index=False)
         )
