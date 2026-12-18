@@ -1,3 +1,4 @@
+
 from pathlib import Path
 import random
 
@@ -5,137 +6,133 @@ import duckdb
 import pandas as pd
 
 
-# ---------------------------------------------------------
-# Configuration
-# ---------------------------------------------------------
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-MAPPING_FILE = (
-    PROJECT_ROOT / "data/processed/six_component_candidate_mapping.csv"
-)
-
-PARQUET_GLOB = (
-    PROJECT_ROOT / "data/processed/monthly_cache/class4_failures_*.parquet"
-)
-
+MAPPING_FILE = PROJECT_ROOT / "data/processed/six_component_candidate_mapping.csv"
+PARQUET_GLOB = PROJECT_ROOT / "data/processed/monthly_cache/class4_failures_*.parquet"
 OUTPUT_DIR = PROJECT_ROOT / "data/processed/modeling"
 
-RFR_TRAIN_PROPORTION = 0.70
+DESCRIPTION_TRAIN_PROPORTION = 0.70
 VEHICLE_TEST_PROPORTION = 0.20
 MAX_EXAMPLES_PER_RFR = 10_000
 RANDOM_SEED = 42
 
 
-# ---------------------------------------------------------
-# Prepare and validate the RFR mapping
-# ---------------------------------------------------------
-
 def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     mapping = pd.read_csv(MAPPING_FILE)
-
     mapping = mapping[
         (mapping["include_in_model"] == "Yes")
         & mapping["fault_family"].notna()
     ].copy()
 
     mapping["rfr_id"] = mapping["rfr_id"].astype(str)
-
-    family_counts = (
-        mapping.groupby("fault_family")["rfr_id"]
-        .nunique()
+    mapping["description_key"] = (
+        mapping["dvsa_defect_description"].str.strip().str.lower()
     )
 
-    eligible_families = family_counts[
-        family_counts >= 2
-    ].index
+    # Identify descriptions associated with multiple families.
+    description_family_counts = (
+        mapping.groupby("description_key")["fault_family"].nunique()
+    )
 
-    eligible_mapping = mapping[
-        mapping["fault_family"].isin(eligible_families)
+    ambiguous_descriptions = set(
+        description_family_counts[
+            description_family_counts > 1
+        ].index
+    )
+
+    unambiguous = mapping[
+        ~mapping["description_key"].isin(ambiguous_descriptions)
     ].copy()
 
-    if len(eligible_families) != 40:
+    # Retain families with at least two distinct descriptions.
+    family_description_counts = (
+        unambiguous.groupby("fault_family")["description_key"].nunique()
+    )
+
+    eligible_families = family_description_counts[
+        family_description_counts >= 2
+    ].index
+
+    eligible_mapping = unambiguous[
+        unambiguous["fault_family"].isin(eligible_families)
+    ].copy()
+
+    if len(eligible_families) != 34:
         raise ValueError(
-            f"Expected 40 eligible families, found {len(eligible_families)}."
+            f"Expected 34 eligible families, found {len(eligible_families)}."
         )
 
-    if eligible_mapping["rfr_id"].nunique() != 182:
+    if eligible_mapping["rfr_id"].nunique() != 136:
         raise ValueError(
-            "Expected 182 eligible RFR identifiers, found "
+            "Expected 136 eligible RFR identifiers, found "
             f"{eligible_mapping['rfr_id'].nunique()}."
         )
 
     if eligible_mapping["rfr_id"].duplicated().any():
-        raise ValueError(
-            "An RFR identifier appears more than once in the mapping."
-        )
+        raise ValueError("Duplicate RFR identifiers found in mapping.")
 
-    # -----------------------------------------------------
-    # Split RFR identifiers within each fault family
-    # -----------------------------------------------------
-
+    # Split complete description groups within each family.
     rng = random.Random(RANDOM_SEED)
-    split_rows = []
+    description_rows = []
 
     for family, group in eligible_mapping.groupby("fault_family"):
-        rfr_ids = sorted(group["rfr_id"].tolist())
-        rng.shuffle(rfr_ids)
+        descriptions = sorted(group["description_key"].unique())
+        rng.shuffle(descriptions)
 
         test_count = max(
             1,
-            round(len(rfr_ids) * (1 - RFR_TRAIN_PROPORTION))
+            round(len(descriptions) * (1 - DESCRIPTION_TRAIN_PROPORTION))
         )
+        test_count = min(test_count, len(descriptions) - 1)
 
-        test_count = min(test_count, len(rfr_ids) - 1)
+        test_descriptions = set(descriptions[:test_count])
 
-        test_ids = set(rfr_ids[:test_count])
-
-        for rfr_id in rfr_ids:
-            split_rows.append({
-                "rfr_id": rfr_id,
+        for description in descriptions:
+            description_rows.append({
                 "fault_family": family,
-                "rfr_split": (
-                    "test" if rfr_id in test_ids else "train"
+                "description_key": description,
+                "dataset_split": (
+                    "test" if description in test_descriptions else "train"
                 )
             })
 
-    rfr_splits = pd.DataFrame(split_rows)
+    description_splits = pd.DataFrame(description_rows)
 
     eligible_mapping = eligible_mapping.merge(
-        rfr_splits[["rfr_id", "rfr_split"]],
-        on="rfr_id",
+        description_splits,
+        on=["fault_family", "description_key"],
         how="inner",
-        validate="one_to_one"
+        validate="many_to_one"
     )
 
-    manifest_path = OUTPUT_DIR / "rfr_split_manifest.csv"
-    rfr_splits.sort_values(
-        ["fault_family", "rfr_split", "rfr_id"]
-    ).to_csv(manifest_path, index=False)
+    if len(eligible_mapping) != 136:
+        raise ValueError("Some eligible RFR mappings were lost during splitting.")
 
-    print("RFR SPLIT")
+    eligible_mapping.to_csv(
+        OUTPUT_DIR / "eligible_fault_mapping.csv",
+        index=False
+    )
+
+    description_splits.to_csv(
+        OUTPUT_DIR / "description_split_manifest.csv",
+        index=False
+    )
+
+    print("DESCRIPTION SPLIT")
     print("=" * 65)
-    print(rfr_splits["rfr_split"].value_counts().to_string())
-    print(
-        "\nEligible families:",
-        eligible_mapping["fault_family"].nunique()
-    )
-
-    # -----------------------------------------------------
-    # Connect to DuckDB and register the mapping
-    # -----------------------------------------------------
+    print(description_splits["dataset_split"].value_counts().to_string())
+    print("Eligible families:", len(eligible_families))
+    print("Eligible RFR identifiers:", eligible_mapping["rfr_id"].nunique())
+    print("Unique descriptions:", len(description_splits))
+    print("Ambiguous descriptions excluded:", len(ambiguous_descriptions))
 
     con = duckdb.connect()
-
     con.register("mapping_df", eligible_mapping)
 
     parquet_path = str(PARQUET_GLOB).replace("'", "''")
-
-    # -----------------------------------------------------
-    # Deduplicate, label, split vehicles and sample
-    # -----------------------------------------------------
 
     query = f"""
     CREATE OR REPLACE TEMP TABLE sampled AS
@@ -151,13 +148,8 @@ def main():
             ANY_VALUE(test_type) AS test_type
         FROM read_parquet('{parquet_path}')
         WHERE vehicle_id IS NOT NULL
-          AND rfr_id IN (
-              SELECT rfr_id FROM mapping_df
-          )
-        GROUP BY
-            test_id,
-            vehicle_id,
-            rfr_id
+          AND rfr_id IN (SELECT rfr_id FROM mapping_df)
+        GROUP BY test_id, vehicle_id, rfr_id
     ),
 
     labelled AS (
@@ -171,7 +163,8 @@ def main():
             d.test_type,
             m.component_category,
             m.fault_family,
-            m.rfr_split
+            m.description_key,
+            m.dataset_split
         FROM deduplicated d
         INNER JOIN mapping_df m
             ON d.rfr_id = m.rfr_id
@@ -181,8 +174,7 @@ def main():
         SELECT
             *,
             CASE
-                WHEN hash(CAST(vehicle_id AS VARCHAR)) % 5 = 0
-                    THEN 'test'
+                WHEN HASH(CAST(vehicle_id AS VARCHAR)) % 5 = 0 THEN 'test'
                 ELSE 'train'
             END AS vehicle_split
         FROM labelled
@@ -191,10 +183,7 @@ def main():
     eligible_records AS (
         SELECT *
         FROM vehicle_partitioned
-        WHERE
-            (rfr_split = 'train' AND vehicle_split = 'train')
-            OR
-            (rfr_split = 'test' AND vehicle_split = 'test')
+        WHERE dataset_split = vehicle_split
     ),
 
     ranked AS (
@@ -202,9 +191,7 @@ def main():
             *,
             ROW_NUMBER() OVER (
                 PARTITION BY rfr_id
-                ORDER BY
-                    hash(CAST(test_id AS VARCHAR)),
-                    test_id
+                ORDER BY MD5(CAST(test_id AS VARCHAR)), test_id
             ) AS sample_rank
         FROM eligible_records
     )
@@ -214,12 +201,13 @@ def main():
         vehicle_id,
         rfr_id,
         rfr_desc,
+        description_key,
         component_category,
         fault_family,
         make,
         model,
         test_type,
-        rfr_split AS dataset_split
+        dataset_split
     FROM ranked
     WHERE sample_rank <= {MAX_EXAMPLES_PER_RFR}
     """
@@ -229,36 +217,22 @@ def main():
 
     con.execute(query)
 
-    # -----------------------------------------------------
-    # Export training and testing datasets
-    # -----------------------------------------------------
-
     train_path = OUTPUT_DIR / "fault_classification_train.parquet"
     test_path = OUTPUT_DIR / "fault_classification_test.parquet"
 
-    con.execute(f"""
-        COPY (
-            SELECT *
-            FROM sampled
-            WHERE dataset_split = 'train'
-        )
-        TO '{str(train_path).replace("'", "''")}'
-        (FORMAT PARQUET, COMPRESSION ZSTD)
-    """)
-
-    con.execute(f"""
-        COPY (
-            SELECT *
-            FROM sampled
-            WHERE dataset_split = 'test'
-        )
-        TO '{str(test_path).replace("'", "''")}'
-        (FORMAT PARQUET, COMPRESSION ZSTD)
-    """)
-
-    # -----------------------------------------------------
-    # Validate the resulting datasets
-    # -----------------------------------------------------
+    for split, output_path in [
+        ("train", train_path),
+        ("test", test_path)
+    ]:
+        safe_path = str(output_path).replace("'", "''")
+        con.execute(f"""
+            COPY (
+                SELECT * FROM sampled
+                WHERE dataset_split = '{split}'
+            )
+            TO '{safe_path}'
+            (FORMAT PARQUET, COMPRESSION ZSTD)
+        """)
 
     summary = con.execute("""
         SELECT
@@ -267,39 +241,50 @@ def main():
             COUNT(DISTINCT test_id) AS distinct_tests,
             COUNT(DISTINCT vehicle_id) AS distinct_vehicles,
             COUNT(DISTINCT rfr_id) AS rfr_labels,
+            COUNT(DISTINCT description_key) AS descriptions,
             COUNT(DISTINCT fault_family) AS fault_families
         FROM sampled
         GROUP BY dataset_split
         ORDER BY dataset_split
     """).df()
 
-    vehicle_overlap = con.execute("""
-        SELECT COUNT(*)
-        FROM (
-            SELECT DISTINCT vehicle_id
-            FROM sampled
-            WHERE dataset_split = 'train'
-        ) a
-        INNER JOIN (
-            SELECT DISTINCT vehicle_id
-            FROM sampled
-            WHERE dataset_split = 'test'
-        ) b USING (vehicle_id)
-    """).fetchone()[0]
+    overlap_queries = {
+        "vehicles": """
+            SELECT COUNT(*) FROM (
+                SELECT DISTINCT vehicle_id FROM sampled
+                WHERE dataset_split = 'train'
+            ) a
+            INNER JOIN (
+                SELECT DISTINCT vehicle_id FROM sampled
+                WHERE dataset_split = 'test'
+            ) b USING (vehicle_id)
+        """,
+        "RFR identifiers": """
+            SELECT COUNT(*) FROM (
+                SELECT DISTINCT rfr_id FROM sampled
+                WHERE dataset_split = 'train'
+            ) a
+            INNER JOIN (
+                SELECT DISTINCT rfr_id FROM sampled
+                WHERE dataset_split = 'test'
+            ) b USING (rfr_id)
+        """,
+        "descriptions": """
+            SELECT COUNT(*) FROM (
+                SELECT DISTINCT description_key FROM sampled
+                WHERE dataset_split = 'train'
+            ) a
+            INNER JOIN (
+                SELECT DISTINCT description_key FROM sampled
+                WHERE dataset_split = 'test'
+            ) b USING (description_key)
+        """
+    }
 
-    rfr_overlap = con.execute("""
-        SELECT COUNT(*)
-        FROM (
-            SELECT DISTINCT rfr_id
-            FROM sampled
-            WHERE dataset_split = 'train'
-        ) a
-        INNER JOIN (
-            SELECT DISTINCT rfr_id
-            FROM sampled
-            WHERE dataset_split = 'test'
-        ) b USING (rfr_id)
-    """).fetchone()[0]
+    overlaps = {
+        name: con.execute(query).fetchone()[0]
+        for name, query in overlap_queries.items()
+    }
 
     family_summary = con.execute("""
         SELECT
@@ -308,16 +293,11 @@ def main():
             fault_family,
             COUNT(*) AS examples,
             COUNT(DISTINCT rfr_id) AS rfr_labels,
+            COUNT(DISTINCT description_key) AS descriptions,
             COUNT(DISTINCT vehicle_id) AS distinct_vehicles
         FROM sampled
-        GROUP BY
-            dataset_split,
-            component_category,
-            fault_family
-        ORDER BY
-            dataset_split,
-            component_category,
-            fault_family
+        GROUP BY dataset_split, component_category, fault_family
+        ORDER BY dataset_split, component_category, fault_family
     """).df()
 
     family_summary.to_csv(
@@ -326,31 +306,30 @@ def main():
     )
 
     print("\nDATASET SUMMARY")
-    print("=" * 80)
+    print("=" * 85)
     print(summary.to_string(index=False))
 
     print("\nOVERLAP VALIDATION")
     print("=" * 65)
-    print("Shared vehicles between training and testing:", vehicle_overlap)
-    print("Shared RFR identifiers between training and testing:", rfr_overlap)
 
-    if vehicle_overlap != 0:
-        raise ValueError("Vehicle leakage detected.")
+    for name, count in overlaps.items():
+        print(f"Shared {name} between training and testing: {count}")
 
-    if rfr_overlap != 0:
-        raise ValueError("RFR leakage detected.")
+        if count != 0:
+            raise ValueError(f"{name} leakage detected.")
 
     if set(summary["dataset_split"]) != {"train", "test"}:
         raise ValueError("Training or testing dataset is empty.")
 
-    if not (summary["fault_families"] == 40).all():
-        raise ValueError("Not all 40 eligible families appear in both datasets.")
+    if not (summary["fault_families"] == 34).all():
+        raise ValueError("Not all 34 eligible families appear in both datasets.")
 
     print("\nOUTPUT FILES")
     print("=" * 65)
     print(train_path)
     print(test_path)
-    print(manifest_path)
+    print(OUTPUT_DIR / "eligible_fault_mapping.csv")
+    print(OUTPUT_DIR / "description_split_manifest.csv")
     print(OUTPUT_DIR / "fault_classification_family_distribution.csv")
 
     print("\nDataset preparation completed successfully.")
