@@ -149,8 +149,8 @@ ADDITIONAL_FAULT_FAMILIES = {
     # Steering universal joints
     32067: "Steering universal joints",
 
-    # Other steering components
-    30721: "Other steering components",
+    # Power steering operation and fluid systems
+    30721: "Steering operation and fluid condition",
 
     # =========================================================
     # VISIBILITY

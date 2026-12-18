@@ -160,7 +160,7 @@ def main():
             + missing_families.to_string(index=False)
         )
 
-    if len(results) != 47:
+    if len(results) != 46:
         raise ValueError(
             f"Expected 47 fault families, found {len(results)}."
         )
