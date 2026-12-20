@@ -24,3 +24,9 @@ data/raw/
 
 # Cache dataset.
 data/processed/monthly_cache/
+
+# Generated machine-learning datasets and experiment outputs
+data/processed/modeling/
+
+# Locally trained model files
+models/*.joblib
