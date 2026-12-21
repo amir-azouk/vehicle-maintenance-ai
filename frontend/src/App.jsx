@@ -1,121 +1,287 @@
+
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const components = [
+  'Brakes',
+  'Suspension',
+  'Tyres',
+  'Lighting',
+  'Steering',
+  'Visibility',
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [activePage, setActivePage] = useState('Dashboard')
+  const [description, setDescription] = useState('')
+  const [component, setComponent] = useState('Brakes')
+  const [submitted, setSubmitted] = useState(false)
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    setSubmitted(true)
+  }
+
+  function handleDescriptionChange(event) {
+    setDescription(event.target.value)
+    setSubmitted(false)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="app-shell">
+      <aside className="sidebar">
+        <a className="brand" href="#dashboard" onClick={() => setActivePage('Dashboard')}>
+          <span className="brand-mark">V</span>
+          <span>
+            <strong>Motorwise</strong>
+            <small>VEHICLE INTELLIGENCE</small>
+          </span>
+        </a>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="nav-section">
+          <span className="nav-label">WORKSPACE</span>
+          {[
+            ['Dashboard', '⌂'],
+            ['Fault analysis', '⌕'],
+            ['My vehicles', '▤'],
+            ['Maintenance', '◷'],
+          ].map(([label, icon]) => (
+            <button
+              className={`nav-link ${activePage === label ? 'active' : ''}`}
+              key={label}
+              onClick={() => setActivePage(label)}
+            >
+              <span className="nav-icon">{icon}</span>
+              {label}
+              {label === 'Fault analysis' && <span className="nav-indicator" />}
+            </button>
+          ))}
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <div className="sidebar-bottom">
+          <div className="help-card">
+            <span className="help-icon">?</span>
+            <strong>Need some help?</strong>
+            <p>Learn how to get the most from your vehicle insights.</p>
+            <button onClick={() => setActivePage('Help')}>View guidance <span>→</span></button>
+          </div>
+          <div className="profile">
+            <div className="avatar">AM</div>
+            <div className="profile-info">
+              <strong>My account</strong>
+              <span>Vehicle owner</span>
+            </div>
+            <span className="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main className="main-content">
+        <header className="topbar">
+          <div className="breadcrumb">
+            Workspace <span>/</span> <strong>{activePage}</strong>
+          </div>
+          <div className="topbar-right">
+            <span className="system-status"><span /> SYSTEM ONLINE</span>
+            <button className="notification-button" aria-label="Notifications">♧</button>
+            <div className="top-avatar">AM</div>
+          </div>
+        </header>
+
+        <div className="page-content">
+          <section className="welcome-section">
+            <div>
+              <span className="eyebrow">YOUR VEHICLE, UNDERSTOOD</span>
+              <h1>{activePage === 'Dashboard' ? 'Good to see you.' : activePage}</h1>
+              <p className="welcome-text">
+                Understand your vehicle's condition and make more informed maintenance decisions.
+              </p>
+            </div>
+            <div className="date-label">
+              <span className="date-icon">◷</span>
+              VEHICLE HEALTH OVERVIEW
+            </div>
+          </section>
+
+          <section className="overview-grid">
+            <article className="vehicle-card">
+              <div className="vehicle-card-top">
+                <div>
+                  <span className="card-overline">YOUR VEHICLE</span>
+                  <h2>Vehicle overview</h2>
+                </div>
+                <span className="vehicle-tag">DEMO PROFILE</span>
+              </div>
+
+              <div className="vehicle-visual">
+                <div className="car-placeholder" aria-hidden="true">
+                  <svg viewBox="0 0 420 150" role="img">
+                    <path d="M48 99 L62 69 Q68 57 88 53 L143 42 L178 17 Q188 10 208 10 L275 10 Q291 10 302 25 L335 61 L365 69 Q378 73 381 87 L385 112 L366 120 L53 120 L35 111 L38 99 Z" />
+                    <path className="car-window" d="M153 44 L184 21 Q190 17 205 17 L270 17 Q282 17 291 29 L318 61 L147 61 Z" />
+                    <path className="car-window" d="M126 49 L86 59 Q77 62 72 76 L142 76 Z" />
+                    <path className="car-detail" d="M43 94 L78 94 M338 94 L382 94 M145 77 L145 116 M323 77 L323 116" />
+                    <circle cx="105" cy="116" r="22" />
+                    <circle cx="105" cy="116" r="9" />
+                    <circle cx="327" cy="116" r="22" />
+                    <circle cx="327" cy="116" r="9" />
+                  </svg>
+                </div>
+              </div>
+
+              <div className="vehicle-details">
+                <div>
+                  <span>MAKE & MODEL</span>
+                  <strong>Not added yet</strong>
+                </div>
+                <div>
+                  <span>REGISTRATION</span>
+                  <strong>— — —</strong>
+                </div>
+                <div>
+                  <span>CURRENT MILEAGE</span>
+                  <strong>Not provided</strong>
+                </div>
+              </div>
+              <button className="text-action" onClick={() => setActivePage('My vehicles')}>
+                Add your vehicle <span>→</span>
+              </button>
+            </article>
+
+            <article className="insight-card">
+              <div className="insight-heading">
+                <div>
+                  <span className="card-overline">YOUR MAINTENANCE</span>
+                  <h2>Stay ahead of issues</h2>
+                </div>
+                <span className="insight-icon">✳</span>
+              </div>
+              <p>
+                Small problems can become expensive repairs. Understand potential defects
+                and keep track of your vehicle's maintenance.
+              </p>
+              <div className="insight-divider" />
+              <div className="insight-stat">
+                <span>AI-ASSISTED INSIGHTS</span>
+                <strong>Evidence-led guidance</strong>
+              </div>
+              <button className="insight-action" onClick={() => setActivePage('Fault analysis')}>
+                Analyse a defect <span>→</span>
+              </button>
+            </article>
+          </section>
+
+          <section className="analysis-section">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">AI-ASSISTED DIAGNOSTICS</span>
+                <h2>Fault analysis</h2>
+                <p>Describe an MOT defect to explore its likely classification.</p>
+              </div>
+              <span className="beta-tag">MODEL PREVIEW</span>
+            </div>
+
+            <div className="analysis-card">
+              <form onSubmit={handleSubmit}>
+                <div className="form-grid">
+                  <div className="form-field description-field">
+                    <label htmlFor="description">DEFECT DESCRIPTION</label>
+                    <textarea
+                      id="description"
+                      value={description}
+                      onChange={handleDescriptionChange}
+                      placeholder="e.g. Brake pads or linings excessively worn..."
+                      maxLength={1000}
+                      required
+                    />
+                    <span className="field-hint">
+                      Enter the defect description recorded on an MOT inspection.
+                      <span>{description.length}/1000</span>
+                    </span>
+                  </div>
+
+                  <div className="form-field component-field">
+                    <label htmlFor="component">VEHICLE COMPONENT</label>
+                    <select
+                      id="component"
+                      value={component}
+                      onChange={(event) => {
+                        setComponent(event.target.value)
+                        setSubmitted(false)
+                      }}
+                    >
+                      {components.map((item) => (
+                        <option key={item} value={item}>{item}</option>
+                      ))}
+                    </select>
+                    <span className="field-hint">
+                      Select the relevant MOT inspection category.
+                    </span>
+                  </div>
+                </div>
+
+                <div className="form-footer">
+                  <p><span className="info-icon">i</span> Results are classifications, not confirmed mechanical diagnoses.</p>
+                  <button className="analyse-button" type="submit">
+                    Analyse defect <span>→</span>
+                  </button>
+                </div>
+              </form>
+
+              {submitted && (
+                <div className="form-notice" role="status">
+                  <strong>Input captured successfully.</strong>
+                  <span>
+                    Your {component.toLowerCase()} defect description is ready.
+                    The live AI model connection is the next development step.
+                  </span>
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="bottom-grid">
+            <article className="bottom-card">
+              <div className="bottom-card-heading">
+                <div>
+                  <span className="card-overline">HOW IT WORKS</span>
+                  <h3>From defect to insight</h3>
+                </div>
+                <span className="small-arrow">↗</span>
+              </div>
+              <div className="steps">
+                <div className="step">
+                  <span>01</span>
+                  <div><strong>Describe</strong><p>Enter the MOT defect information.</p></div>
+                </div>
+                <div className="step">
+                  <span>02</span>
+                  <div><strong>Analyse</strong><p>Machine learning classifies the description.</p></div>
+                </div>
+                <div className="step">
+                  <span>03</span>
+                  <div><strong>Understand</strong><p>Review ranked classifications and guidance.</p></div>
+                </div>
+              </div>
+            </article>
+
+            <article className="bottom-card data-card">
+              <span className="card-overline">BUILT ON VEHICLE DATA</span>
+              <h3>Evidence over guesswork.</h3>
+              <p>
+                Designed around historical UK MOT inspection data, with transparent
+                limitations and an emphasis on responsible vehicle guidance.
+              </p>
+              <span className="data-source">UK MOT HISTORY DATA</span>
+            </article>
+          </section>
+
+          <footer className="footer">
+            <span>© 2026 Motorwise · Vehicle intelligence</span>
+            <span>For guidance only · Not a substitute for professional inspection</span>
+          </footer>
+        </div>
+      </main>
+    </div>
   )
 }
 
