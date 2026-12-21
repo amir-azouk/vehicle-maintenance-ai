@@ -64,7 +64,8 @@ def test_successful_mot_prediction(monkeypatch):
     assert result["predicted_fault_family"] == (
         "Suspension pins and bushes"
     )
-    assert result["model_score"] == 0.75
+    assert result["ranking_score"] == 0.75
+    assert "not probabilities" in result["score_explanation"]    
     assert len(result["alternative_predictions"]) == 1
     assert "not confirmed mechanical diagnoses" in result["disclaimer"]
 
