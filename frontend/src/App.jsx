@@ -15,22 +15,64 @@ function App() {
   const [activePage, setActivePage] = useState('Dashboard')
   const [description, setDescription] = useState('')
   const [component, setComponent] = useState('Brakes')
-  const [submitted, setSubmitted] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [prediction, setPrediction] = useState(null)
+  const [error, setError] = useState('')
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    setSubmitted(true)
+
+    setLoading(true)
+    setPrediction(null)
+    setError('')
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8000/api/v1/mot/predict',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            description,
+            component_category: component,
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Unable to analyse this defect.'
+        )
+      }
+
+      setPrediction(data)
+    } catch (err) {
+      setError(
+        err.message || 'Unable to connect to the prediction service.'
+      )
+    } finally {
+      setLoading(false)
+    }
   }
 
   function handleDescriptionChange(event) {
     setDescription(event.target.value)
-    setSubmitted(false)
+    setPrediction(null)
+    setError('')
   }
 
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a className="brand" href="#dashboard" onClick={() => setActivePage('Dashboard')}>
+        <a
+          className="brand"
+          href="#dashboard"
+          onClick={() => setActivePage('Dashboard')}
+        >
           <span className="brand-mark">V</span>
           <span>
             <strong>Motorwise</strong>
@@ -40,6 +82,7 @@ function App() {
 
         <div className="nav-section">
           <span className="nav-label">WORKSPACE</span>
+
           {[
             ['Dashboard', '⌂'],
             ['Fault analysis', '⌕'],
@@ -53,7 +96,9 @@ function App() {
             >
               <span className="nav-icon">{icon}</span>
               {label}
-              {label === 'Fault analysis' && <span className="nav-indicator" />}
+              {label === 'Fault analysis' && (
+                <span className="nav-indicator" />
+              )}
             </button>
           ))}
         </div>
@@ -62,9 +107,14 @@ function App() {
           <div className="help-card">
             <span className="help-icon">?</span>
             <strong>Need some help?</strong>
-            <p>Learn how to get the most from your vehicle insights.</p>
-            <button onClick={() => setActivePage('Help')}>View guidance <span>→</span></button>
+            <p>
+              Learn how to get the most from your vehicle insights.
+            </p>
+            <button onClick={() => setActivePage('Help')}>
+              View guidance <span>→</span>
+            </button>
           </div>
+
           <div className="profile">
             <div className="avatar">AM</div>
             <div className="profile-info">
@@ -81,9 +131,17 @@ function App() {
           <div className="breadcrumb">
             Workspace <span>/</span> <strong>{activePage}</strong>
           </div>
+
           <div className="topbar-right">
-            <span className="system-status"><span /> SYSTEM ONLINE</span>
-            <button className="notification-button" aria-label="Notifications">♧</button>
+            <span className="system-status">
+              <span /> SYSTEM ONLINE
+            </span>
+            <button
+              className="notification-button"
+              aria-label="Notifications"
+            >
+              ♧
+            </button>
             <div className="top-avatar">AM</div>
           </div>
         </header>
@@ -91,12 +149,20 @@ function App() {
         <div className="page-content">
           <section className="welcome-section">
             <div>
-              <span className="eyebrow">YOUR VEHICLE, UNDERSTOOD</span>
-              <h1>{activePage === 'Dashboard' ? 'Good to see you.' : activePage}</h1>
+              <span className="eyebrow">
+                YOUR VEHICLE, UNDERSTOOD
+              </span>
+              <h1>
+                {activePage === 'Dashboard'
+                  ? 'Good to see you.'
+                  : activePage}
+              </h1>
               <p className="welcome-text">
-                Understand your vehicle's condition and make more informed maintenance decisions.
+                Understand your vehicle's condition and make more
+                informed maintenance decisions.
               </p>
             </div>
+
             <div className="date-label">
               <span className="date-icon">◷</span>
               VEHICLE HEALTH OVERVIEW
@@ -114,12 +180,24 @@ function App() {
               </div>
 
               <div className="vehicle-visual">
-                <div className="car-placeholder" aria-hidden="true">
-                  <svg viewBox="0 0 420 150" role="img">
+                <div
+                  className="car-placeholder"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 420 150">
                     <path d="M48 99 L62 69 Q68 57 88 53 L143 42 L178 17 Q188 10 208 10 L275 10 Q291 10 302 25 L335 61 L365 69 Q378 73 381 87 L385 112 L366 120 L53 120 L35 111 L38 99 Z" />
-                    <path className="car-window" d="M153 44 L184 21 Q190 17 205 17 L270 17 Q282 17 291 29 L318 61 L147 61 Z" />
-                    <path className="car-window" d="M126 49 L86 59 Q77 62 72 76 L142 76 Z" />
-                    <path className="car-detail" d="M43 94 L78 94 M338 94 L382 94 M145 77 L145 116 M323 77 L323 116" />
+                    <path
+                      className="car-window"
+                      d="M153 44 L184 21 Q190 17 205 17 L270 17 Q282 17 291 29 L318 61 L147 61 Z"
+                    />
+                    <path
+                      className="car-window"
+                      d="M126 49 L86 59 Q77 62 72 76 L142 76 Z"
+                    />
+                    <path
+                      className="car-detail"
+                      d="M43 94 L78 94 M338 94 L382 94 M145 77 L145 116 M323 77 L323 116"
+                    />
                     <circle cx="105" cy="116" r="22" />
                     <circle cx="105" cy="116" r="9" />
                     <circle cx="327" cy="116" r="22" />
@@ -142,7 +220,11 @@ function App() {
                   <strong>Not provided</strong>
                 </div>
               </div>
-              <button className="text-action" onClick={() => setActivePage('My vehicles')}>
+
+              <button
+                className="text-action"
+                onClick={() => setActivePage('My vehicles')}
+              >
                 Add your vehicle <span>→</span>
               </button>
             </article>
@@ -150,21 +232,31 @@ function App() {
             <article className="insight-card">
               <div className="insight-heading">
                 <div>
-                  <span className="card-overline">YOUR MAINTENANCE</span>
+                  <span className="card-overline">
+                    YOUR MAINTENANCE
+                  </span>
                   <h2>Stay ahead of issues</h2>
                 </div>
                 <span className="insight-icon">✳</span>
               </div>
+
               <p>
-                Small problems can become expensive repairs. Understand potential defects
-                and keep track of your vehicle's maintenance.
+                Small problems can become expensive repairs.
+                Understand potential defects and keep track of your
+                vehicle's maintenance.
               </p>
+
               <div className="insight-divider" />
+
               <div className="insight-stat">
                 <span>AI-ASSISTED INSIGHTS</span>
                 <strong>Evidence-led guidance</strong>
               </div>
-              <button className="insight-action" onClick={() => setActivePage('Fault analysis')}>
+
+              <button
+                className="insight-action"
+                onClick={() => setActivePage('Fault analysis')}
+              >
                 Analyse a defect <span>→</span>
               </button>
             </article>
@@ -173,9 +265,14 @@ function App() {
           <section className="analysis-section">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">AI-ASSISTED DIAGNOSTICS</span>
+                <span className="eyebrow">
+                  AI-ASSISTED DIAGNOSTICS
+                </span>
                 <h2>Fault analysis</h2>
-                <p>Describe an MOT defect to explore its likely classification.</p>
+                <p>
+                  Describe an MOT defect to explore its likely
+                  classification.
+                </p>
               </div>
               <span className="beta-tag">MODEL PREVIEW</span>
             </div>
@@ -184,7 +281,10 @@ function App() {
               <form onSubmit={handleSubmit}>
                 <div className="form-grid">
                   <div className="form-field description-field">
-                    <label htmlFor="description">DEFECT DESCRIPTION</label>
+                    <label htmlFor="description">
+                      DEFECT DESCRIPTION
+                    </label>
+
                     <textarea
                       id="description"
                       value={description}
@@ -193,26 +293,35 @@ function App() {
                       maxLength={1000}
                       required
                     />
+
                     <span className="field-hint">
-                      Enter the defect description recorded on an MOT inspection.
+                      Enter the defect description recorded on an MOT
+                      inspection.
                       <span>{description.length}/1000</span>
                     </span>
                   </div>
 
                   <div className="form-field component-field">
-                    <label htmlFor="component">VEHICLE COMPONENT</label>
+                    <label htmlFor="component">
+                      VEHICLE COMPONENT
+                    </label>
+
                     <select
                       id="component"
                       value={component}
                       onChange={(event) => {
                         setComponent(event.target.value)
-                        setSubmitted(false)
+                        setPrediction(null)
+                        setError('')
                       }}
                     >
                       {components.map((item) => (
-                        <option key={item} value={item}>{item}</option>
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
                       ))}
                     </select>
+
                     <span className="field-hint">
                       Select the relevant MOT inspection category.
                     </span>
@@ -220,20 +329,84 @@ function App() {
                 </div>
 
                 <div className="form-footer">
-                  <p><span className="info-icon">i</span> Results are classifications, not confirmed mechanical diagnoses.</p>
-                  <button className="analyse-button" type="submit">
-                    Analyse defect <span>→</span>
+                  <p>
+                    <span className="info-icon">i</span>
+                    Results are classifications, not confirmed
+                    mechanical diagnoses.
+                  </p>
+
+                  <button
+                    className="analyse-button"
+                    type="submit"
+                    disabled={loading}
+                  >
+                    {loading ? 'Analysing...' : 'Analyse defect'}
+                    <span>{loading ? '◷' : '→'}</span>
                   </button>
                 </div>
               </form>
 
-              {submitted && (
-                <div className="form-notice" role="status">
-                  <strong>Input captured successfully.</strong>
-                  <span>
-                    Your {component.toLowerCase()} defect description is ready.
-                    The live AI model connection is the next development step.
-                  </span>
+              {error && (
+                <div className="form-error" role="alert">
+                  <strong>Analysis unsuccessful</strong>
+                  <span>{error}</span>
+                </div>
+              )}
+
+              {prediction && (
+                <div className="prediction-results">
+                  <div className="prediction-heading">
+                    <div>
+                      <span className="card-overline">
+                        MODEL ANALYSIS COMPLETE
+                      </span>
+                      <h3>Prediction results</h3>
+                    </div>
+                    <span className="result-tag">
+                      RESULT AVAILABLE
+                    </span>
+                  </div>
+
+                  <div className="top-prediction">
+                    <span className="result-label">
+                      TOP PREDICTED FAULT FAMILY
+                    </span>
+
+                    <h4>{prediction.predicted_fault_family}</h4>
+
+                    <strong>
+                      {(prediction.ranking_score * 100).toFixed(2)}%
+                    </strong>
+
+                    <span className="score-note">
+                      Uncalibrated ranking score, not a fault
+                      probability.
+                    </span>
+                  </div>
+
+                  <div className="alternatives">
+                    <h4>Alternative classifications</h4>
+
+                    {prediction.alternative_predictions.map((item) => (
+                      <div
+                        className="alternative-row"
+                        key={item.fault_family}
+                      >
+                        <span>{item.fault_family}</span>
+                        <strong>
+                          {(item.ranking_score * 100).toFixed(2)}%
+                        </strong>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="score-explanation">
+                    {prediction.score_explanation}
+                  </p>
+
+                  <p className="prediction-disclaimer">
+                    {prediction.disclaimer}
+                  </p>
                 </div>
               )}
             </div>
@@ -248,36 +421,56 @@ function App() {
                 </div>
                 <span className="small-arrow">↗</span>
               </div>
+
               <div className="steps">
                 <div className="step">
                   <span>01</span>
-                  <div><strong>Describe</strong><p>Enter the MOT defect information.</p></div>
+                  <div>
+                    <strong>Describe</strong>
+                    <p>Enter the MOT defect information.</p>
+                  </div>
                 </div>
+
                 <div className="step">
                   <span>02</span>
-                  <div><strong>Analyse</strong><p>Machine learning classifies the description.</p></div>
+                  <div>
+                    <strong>Analyse</strong>
+                    <p>Machine learning classifies the description.</p>
+                  </div>
                 </div>
+
                 <div className="step">
                   <span>03</span>
-                  <div><strong>Understand</strong><p>Review ranked classifications and guidance.</p></div>
+                  <div>
+                    <strong>Understand</strong>
+                    <p>Review ranked classifications and guidance.</p>
+                  </div>
                 </div>
               </div>
             </article>
 
             <article className="bottom-card data-card">
-              <span className="card-overline">BUILT ON VEHICLE DATA</span>
+              <span className="card-overline">
+                BUILT ON VEHICLE DATA
+              </span>
               <h3>Evidence over guesswork.</h3>
               <p>
-                Designed around historical UK MOT inspection data, with transparent
-                limitations and an emphasis on responsible vehicle guidance.
+                Designed around historical UK MOT inspection data,
+                with transparent limitations and an emphasis on
+                responsible vehicle guidance.
               </p>
-              <span className="data-source">UK MOT HISTORY DATA</span>
+              <span className="data-source">
+                UK MOT HISTORY DATA
+              </span>
             </article>
           </section>
 
           <footer className="footer">
             <span>© 2026 Motorwise · Vehicle intelligence</span>
-            <span>For guidance only · Not a substitute for professional inspection</span>
+            <span>
+              For guidance only · Not a substitute for professional
+              inspection
+            </span>
           </footer>
         </div>
       </main>

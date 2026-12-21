@@ -929,3 +929,130 @@
     font-size: 8px;
   }
 }
+/* API prediction results */
+
+.analyse-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.form-error {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid #f0d5d2;
+  border-radius: 7px;
+  background: #fff5f4;
+  color: #a33e36;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.form-error span {
+  color: #9a625d;
+}
+
+.prediction-results {
+  margin-top: 22px;
+  padding: 21px;
+  border: 1px solid #e1eae4;
+  border-radius: 9px;
+  background: #fbfdfb;
+}
+
+.prediction-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.prediction-heading h3 {
+  margin: 6px 0 0;
+  font-size: 17px;
+  color: #263a30;
+}
+
+.result-tag {
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #eaf4ed;
+  color: #397654;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.top-prediction {
+  padding: 18px;
+  border-radius: 8px;
+  background: #edf5ef;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.result-label {
+  color: #728d7b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+
+.top-prediction h4 {
+  margin: 0;
+  color: #245d40;
+  font-size: 17px;
+}
+
+.top-prediction > strong {
+  color: #26714b;
+  font-size: 23px;
+}
+
+.score-note {
+  color: #788e7f;
+  font-size: 9px;
+}
+
+.alternatives {
+  margin-top: 20px;
+}
+
+.alternatives h4 {
+  margin: 0 0 11px;
+  color: #48564d;
+  font-size: 12px;
+}
+
+.alternative-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 0;
+  border-bottom: 1px solid #edf0ed;
+  color: #66736a;
+  font-size: 11px;
+}
+
+.alternative-row strong {
+  color: #445c4b;
+  white-space: nowrap;
+}
+
+.score-explanation,
+.prediction-disclaimer {
+  color: #87928a;
+  font-size: 10px;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+
+.prediction-disclaimer {
+  padding-top: 13px;
+  border-top: 1px solid #e9eeea;
+}
