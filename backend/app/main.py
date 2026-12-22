@@ -2,10 +2,14 @@
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
+import os
+import re
 
 import joblib
 import numpy as np
 import pandas as pd
+import requests
+from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
@@ -22,6 +26,12 @@ MODEL_PATH = (
     / "models"
     / "component_aware_logistic_regression.joblib"
 )
+
+# Load API credentials from the project's .env file.
+load_dotenv(PROJECT_ROOT / ".env")
+
+DVLA_API_KEY = os.getenv("DVLA_API_KEY")
+DVLA_API_URL = os.getenv("DVLA_API_URL")
 
 
 # ============================================================
@@ -51,6 +61,7 @@ app = FastAPI(
     version="0.1.0",
 )
 
+
 # ============================================================
 # CORS CONFIGURATION
 # ============================================================
@@ -66,9 +77,31 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # ============================================================
 # REQUEST AND RESPONSE SCHEMAS
 # ============================================================
+
+class VehicleLookupRequest(BaseModel):
+    registration: str = Field(
+        ...,
+        min_length=2,
+        max_length=10,
+        description="UK vehicle registration number.",
+    )
+
+    @field_validator("registration")
+    @classmethod
+    def validate_registration(cls, value: str) -> str:
+        value = re.sub(r"\s+", "", value).upper()
+
+        if not re.fullmatch(r"[A-Z0-9]{2,8}", value):
+            raise ValueError(
+                "Please enter a valid vehicle registration."
+            )
+
+        return value
+
 
 class DefectPredictionRequest(BaseModel):
     description: str = Field(
@@ -300,3 +333,111 @@ def predict_mot_defect(request: DefectPredictionRequest):
             "professional vehicle inspection or advice."
         ),
     )
+
+
+# ============================================================
+# DVLA VEHICLE LOOKUP ENDPOINT
+# ============================================================
+
+@app.post("/api/v1/vehicles/lookup")
+def lookup_vehicle(request: VehicleLookupRequest):
+    """
+    Retrieve vehicle information using the DVLA
+    Vehicle Enquiry Service.
+    """
+
+    # --------------------------------------------------------
+    # Check API configuration
+    # --------------------------------------------------------
+
+    if not DVLA_API_KEY or not DVLA_API_URL:
+        raise HTTPException(
+            status_code=503,
+            detail="DVLA vehicle lookup is not configured.",
+        )
+
+    # --------------------------------------------------------
+    # Prepare DVLA request
+    # --------------------------------------------------------
+
+    headers = {
+        "x-api-key": DVLA_API_KEY,
+        "Content-Type": "application/json",
+    }
+
+    payload = {
+        "registrationNumber": request.registration,
+    }
+
+    # --------------------------------------------------------
+    # Send request to DVLA
+    # --------------------------------------------------------
+
+    try:
+        response = requests.post(
+            DVLA_API_URL,
+            headers=headers,
+            json=payload,
+            timeout=15,
+        )
+
+    except requests.exceptions.Timeout as error:
+        raise HTTPException(
+            status_code=504,
+            detail="The DVLA service took too long to respond.",
+        ) from error
+
+    except requests.exceptions.RequestException as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to connect to the DVLA service.",
+        ) from error
+
+    # --------------------------------------------------------
+    # Handle unsuccessful DVLA responses
+    # --------------------------------------------------------
+
+    if response.status_code in (400, 404):
+        raise HTTPException(
+            status_code=404,
+            detail="Vehicle registration was not recognised by DVLA.",
+        )
+
+    if response.status_code in (401, 403):
+        raise HTTPException(
+            status_code=503,
+            detail="DVLA authentication failed. Check the API configuration.",
+        )
+
+    if response.status_code == 429 or response.status_code >= 500:
+        raise HTTPException(
+            status_code=503,
+            detail="The DVLA service is temporarily unavailable.",
+        )
+
+    if response.status_code != 200:
+        raise HTTPException(
+            status_code=502,
+            detail="The DVLA service returned an unexpected response.",
+        )
+
+    # --------------------------------------------------------
+    # Process DVLA response
+    # --------------------------------------------------------
+
+    try:
+        vehicle_data = response.json()
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=502,
+            detail="The DVLA service returned invalid data.",
+        ) from error
+
+    if not isinstance(vehicle_data, dict):
+        raise HTTPException(
+            status_code=502,
+            detail="The DVLA service returned an unexpected data format.",
+        )
+
+    return vehicle_data
