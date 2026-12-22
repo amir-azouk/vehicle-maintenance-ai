@@ -126,3 +126,135 @@ def test_missing_model_returns_service_unavailable(monkeypatch):
 
     assert response.status_code == 503
     assert response.json()["detail"] == "Test model not found."
+
+    # ============================================================
+# DVSA MOT HISTORY TESTS
+# ============================================================
+
+class MockDVSAResponse:
+    def __init__(self, status_code, data=None):
+        self.status_code = status_code
+        self.data = data
+
+    def json(self):
+        if self.data is None:
+            raise ValueError("Invalid JSON response.")
+
+        return self.data
+
+
+def test_successful_mot_history_retrieval(monkeypatch):
+    mock_mot_history = [
+        {
+            "registration": "PX24XRB",
+            "make": "LAND ROVER",
+            "motTests": [
+                {
+                    "completedDate": "2026.01.10",
+                    "testResult": "PASSED",
+                    "odometerValue": "12000",
+                    "defects": [],
+                }
+            ],
+        }
+    ]
+
+    monkeypatch.setattr(
+        main,
+        "get_dvsa_access_token",
+        lambda: "test-access-token",
+    )
+
+    def mock_get(url, headers, timeout):
+        assert "PX24XRB" in url
+        assert headers["Authorization"] == "Bearer test-access-token"
+        assert headers["X-API-Key"] == main.DVSA_API_KEY
+        assert timeout == 30
+
+        return MockDVSAResponse(200, mock_mot_history)
+
+    monkeypatch.setattr(main.requests, "get", mock_get)
+
+    response = client.post(
+        "/api/v1/vehicles/mot-history",
+        json={"registration": "PX24 XRB"},
+    )
+
+    assert response.status_code == 200
+    assert response.json()[0]["make"] == "LAND ROVER"
+    assert response.json()[0]["motTests"][0]["testResult"] == "PASSED"
+
+
+def test_invalid_mot_history_registration():
+    response = client.post(
+        "/api/v1/vehicles/mot-history",
+        json={"registration": "INVALID REG"},
+    )
+
+    assert response.status_code == 422
+
+
+def test_mot_history_not_found(monkeypatch):
+    monkeypatch.setattr(
+        main,
+        "get_dvsa_access_token",
+        lambda: "test-access-token",
+    )
+
+    monkeypatch.setattr(
+        main.requests,
+        "get",
+        lambda *args, **kwargs: MockDVSAResponse(404),
+    )
+
+    response = client.post(
+        "/api/v1/vehicles/mot-history",
+        json={"registration": "PX24 XRB"},
+    )
+
+    assert response.status_code == 404
+
+
+def test_mot_history_api_unavailable(monkeypatch):
+    monkeypatch.setattr(
+        main,
+        "get_dvsa_access_token",
+        lambda: "test-access-token",
+    )
+
+    monkeypatch.setattr(
+        main.requests,
+        "get",
+        lambda *args, **kwargs: MockDVSAResponse(503),
+    )
+
+    response = client.post(
+        "/api/v1/vehicles/mot-history",
+        json={"registration": "PX24 XRB"},
+    )
+
+    assert response.status_code == 503
+
+
+def test_mot_history_timeout(monkeypatch):
+    monkeypatch.setattr(
+        main,
+        "get_dvsa_access_token",
+        lambda: "test-access-token",
+    )
+
+    def mock_timeout(*args, **kwargs):
+        raise main.requests.exceptions.Timeout()
+
+    monkeypatch.setattr(
+        main.requests,
+        "get",
+        mock_timeout,
+    )
+
+    response = client.post(
+        "/api/v1/vehicles/mot-history",
+        json={"registration": "PX24 XRB"},
+    )
+
+    assert response.status_code == 504
