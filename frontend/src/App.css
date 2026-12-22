@@ -1056,3 +1056,138 @@
   padding-top: 13px;
   border-top: 1px solid #e9eeea;
 }
+
+
+/* ============================================================
+   DVLA VEHICLE LOOKUP
+   ============================================================ */
+
+.vehicle-details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 16px;
+}
+
+.vehicle-details strong {
+  overflow-wrap: anywhere;
+}
+
+.vehicle-lookup-form {
+  padding-top: 17px;
+}
+
+.vehicle-lookup-form > label {
+  display: block;
+  color: #65736d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+.vehicle-lookup-input {
+  display: flex;
+  gap: 9px;
+}
+
+.vehicle-lookup-input input {
+  flex: 1;
+  min-width: 0;
+  height: 41px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #e0e7e3;
+  border-radius: 6px;
+  background: #fbfcfb;
+  color: #35423c;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.vehicle-lookup-input input:focus {
+  border-color: #6eaa91;
+  box-shadow: 0 0 0 3px rgba(45, 132, 94, 0.08);
+}
+
+.vehicle-lookup-input input::placeholder {
+  color: #adb6b1;
+}
+
+.vehicle-lookup-input button {
+  border: 0;
+  border-radius: 6px;
+  background: #176b55;
+  color: #fff;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.vehicle-lookup-input button:hover {
+  background: #125641;
+}
+
+.vehicle-lookup-input button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.vehicle-success {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid #d9e9de;
+  border-radius: 7px;
+  background: #edf6f0;
+  color: #285b43;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.vehicle-success span {
+  color: #668474;
+}
+
+.vehicle-lookup-form + .form-error {
+  margin-top: 12px;
+}
+
+/* ============================================================
+   RESPONSIVE VEHICLE LOOKUP
+   ============================================================ */
+
+@media (max-width: 760px) {
+  .vehicle-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vehicle-lookup-input {
+    flex-direction: column;
+  }
+
+  .vehicle-lookup-input input {
+    width: 100%;
+  }
+
+  .vehicle-lookup-input button {
+    min-height: 41px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .vehicle-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
