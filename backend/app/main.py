@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Literal
 import os
 import re
-
+import time
 import joblib
 import numpy as np
 import pandas as pd
@@ -33,6 +33,21 @@ load_dotenv(PROJECT_ROOT / ".env")
 DVLA_API_KEY = os.getenv("DVLA_API_KEY")
 DVLA_API_URL = os.getenv("DVLA_API_URL")
 
+# DVSA MOT History API configuration.
+DVSA_CLIENT_ID = os.getenv("DVSA_CLIENT_ID")
+DVSA_CLIENT_SECRET = os.getenv("DVSA_CLIENT_SECRET")
+DVSA_API_KEY = os.getenv("DVSA_API_KEY")
+DVSA_SCOPE = os.getenv("DVSA_SCOPE")
+DVSA_TOKEN_URL = os.getenv("DVSA_TOKEN_URL")
+
+DVSA_MOT_API_URL = (
+    "https://history.mot.api.gov.uk/"
+    "v1/trade/vehicles/registration"
+)
+
+# Cached OAuth access token.
+_dvsa_access_token = None
+_dvsa_token_expires_at = 0
 
 # ============================================================
 # SUPPORTED COMPONENT CATEGORIES
@@ -167,6 +182,91 @@ def load_model():
         )
 
     return joblib.load(MODEL_PATH)
+
+def get_dvsa_access_token():
+    """Retrieve and cache a DVSA OAuth access token."""
+
+    global _dvsa_access_token
+    global _dvsa_token_expires_at
+
+    if _dvsa_access_token and time.monotonic() < _dvsa_token_expires_at:
+        return _dvsa_access_token
+
+    credentials = [
+        DVSA_CLIENT_ID,
+        DVSA_CLIENT_SECRET,
+        DVSA_API_KEY,
+        DVSA_SCOPE,
+        DVSA_TOKEN_URL,
+    ]
+
+    if not all(credentials):
+        raise HTTPException(
+            status_code=503,
+            detail="DVSA MOT history is not configured.",
+        )
+
+    payload = {
+        "grant_type": "client_credentials",
+        "client_id": DVSA_CLIENT_ID,
+        "client_secret": DVSA_CLIENT_SECRET,
+        "scope": DVSA_SCOPE,
+    }
+
+    headers = {
+        "Content-Type": "application/x-www-form-urlencoded",
+    }
+
+    try:
+        response = requests.post(
+            DVSA_TOKEN_URL,
+            data=payload,
+            headers=headers,
+            timeout=30,
+        )
+
+    except requests.exceptions.Timeout as error:
+        raise HTTPException(
+            status_code=504,
+            detail="DVSA authentication timed out.",
+        ) from error
+
+    except requests.exceptions.RequestException as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to connect to DVSA authentication.",
+        ) from error
+
+    if response.status_code != 200:
+        raise HTTPException(
+            status_code=503,
+            detail="DVSA authentication failed.",
+        )
+
+    try:
+        token_data = response.json()
+    except ValueError as error:
+        raise HTTPException(
+            status_code=502,
+            detail="DVSA authentication returned invalid data.",
+        ) from error
+
+    access_token = token_data.get("access_token")
+
+    if not access_token:
+        raise HTTPException(
+            status_code=502,
+            detail="DVSA authentication returned no access token.",
+        )
+
+    expires_in = token_data.get("expires_in", 3600)
+
+    _dvsa_access_token = access_token
+    _dvsa_token_expires_at = (
+        time.monotonic() + max(int(expires_in) - 60, 0)
+    )
+
+    return _dvsa_access_token
 
 
 # ============================================================
@@ -441,3 +541,109 @@ def lookup_vehicle(request: VehicleLookupRequest):
         )
 
     return vehicle_data
+
+# ============================================================
+# DVSA MOT HISTORY ENDPOINT
+# ============================================================
+
+@app.post("/api/v1/vehicles/mot-history")
+def get_vehicle_mot_history(request: VehicleLookupRequest):
+    """
+    Retrieve historical MOT tests and defect information
+    using the DVSA MOT History API.
+    """
+
+    from urllib.parse import quote
+
+    # --------------------------------------------------------
+    # Obtain an OAuth access token
+    # --------------------------------------------------------
+
+    access_token = get_dvsa_access_token()
+
+    # --------------------------------------------------------
+    # Prepare DVSA request
+    # --------------------------------------------------------
+
+    endpoint = (
+        f"{DVSA_MOT_API_URL}/"
+        f"{quote(request.registration, safe='')}"
+    )
+
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "X-API-Key": DVSA_API_KEY,
+        "Accept": "application/json",
+    }
+
+    # --------------------------------------------------------
+    # Request MOT history
+    # --------------------------------------------------------
+
+    try:
+        response = requests.get(
+            endpoint,
+            headers=headers,
+            timeout=30,
+        )
+
+    except requests.exceptions.Timeout as error:
+        raise HTTPException(
+            status_code=504,
+            detail="The DVSA MOT history service timed out.",
+        ) from error
+
+    except requests.exceptions.RequestException as error:
+        raise HTTPException(
+            status_code=502,
+            detail="Unable to connect to the DVSA MOT history service.",
+        ) from error
+
+    # --------------------------------------------------------
+    # Handle unsuccessful responses
+    # --------------------------------------------------------
+
+    if response.status_code == 404:
+        raise HTTPException(
+            status_code=404,
+            detail="No MOT history was found for this registration.",
+        )
+
+    if response.status_code in (401, 403):
+        raise HTTPException(
+            status_code=503,
+            detail="DVSA authentication failed when retrieving MOT history.",
+        )
+
+    if response.status_code == 429 or response.status_code >= 500:
+        raise HTTPException(
+            status_code=503,
+            detail="The DVSA MOT history service is temporarily unavailable.",
+        )
+
+    if response.status_code != 200:
+        raise HTTPException(
+            status_code=502,
+            detail="The DVSA service returned an unexpected response.",
+        )
+
+    # --------------------------------------------------------
+    # Process MOT history response
+    # --------------------------------------------------------
+
+    try:
+        mot_data = response.json()
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=502,
+            detail="The DVSA service returned invalid data.",
+        ) from error
+
+    if not isinstance(mot_data, (dict, list)):
+        raise HTTPException(
+            status_code=502,
+            detail="The DVSA service returned an unexpected data format.",
+        )
+
+    return mot_data
