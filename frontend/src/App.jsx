@@ -13,11 +13,23 @@ const components = [
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
+
+  // MOT prediction state
   const [description, setDescription] = useState('')
   const [component, setComponent] = useState('Brakes')
   const [loading, setLoading] = useState(false)
   const [prediction, setPrediction] = useState(null)
   const [error, setError] = useState('')
+
+  // DVLA vehicle lookup state
+  const [registration, setRegistration] = useState('')
+  const [vehicleLoading, setVehicleLoading] = useState(false)
+  const [vehicle, setVehicle] = useState(null)
+  const [vehicleError, setVehicleError] = useState('')
+
+  // ==========================================================
+  // MOT DEFECT PREDICTION
+  // ==========================================================
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -64,6 +76,60 @@ function App() {
     setPrediction(null)
     setError('')
   }
+
+  // ==========================================================
+  // DVLA VEHICLE LOOKUP
+  // ==========================================================
+
+  async function handleVehicleLookup(event) {
+    event.preventDefault()
+
+    setVehicleLoading(true)
+    setVehicle(null)
+    setVehicleError('')
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8000/api/v1/vehicles/lookup',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            registration: registration.trim().toUpperCase(),
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Unable to retrieve vehicle information.'
+        )
+      }
+
+      setVehicle(data)
+      setRegistration(data.registrationNumber || registration.toUpperCase())
+    } catch (err) {
+      setVehicleError(
+        err.message || 'Unable to connect to the DVLA service.'
+      )
+    } finally {
+      setVehicleLoading(false)
+    }
+  }
+
+  function handleRegistrationChange(event) {
+    setRegistration(event.target.value.toUpperCase())
+    setVehicle(null)
+    setVehicleError('')
+  }
+
+  // ==========================================================
+  // DASHBOARD
+  // ==========================================================
 
   return (
     <div className="app-shell">
@@ -170,13 +236,18 @@ function App() {
           </section>
 
           <section className="overview-grid">
+            {/* VEHICLE OVERVIEW */}
+
             <article className="vehicle-card">
               <div className="vehicle-card-top">
                 <div>
                   <span className="card-overline">YOUR VEHICLE</span>
                   <h2>Vehicle overview</h2>
                 </div>
-                <span className="vehicle-tag">DEMO PROFILE</span>
+
+                <span className="vehicle-tag">
+                  {vehicle ? 'VEHICLE CONNECTED' : 'NO VEHICLE ADDED'}
+                </span>
               </div>
 
               <div className="vehicle-visual">
@@ -206,28 +277,140 @@ function App() {
                 </div>
               </div>
 
-              <div className="vehicle-details">
-                <div>
-                  <span>MAKE & MODEL</span>
-                  <strong>Not added yet</strong>
+              {/* VEHICLE INFORMATION */}
+
+              {vehicle ? (
+                <div className="vehicle-details">
+                  <div>
+                    <span>MAKE</span>
+                    <strong>{vehicle.make || 'Not available'}</strong>
+                  </div>
+
+                  <div>
+                    <span>REGISTRATION</span>
+                    <strong>{vehicle.registrationNumber || registration}</strong>
+                  </div>
+
+                  <div>
+                    <span>YEAR</span>
+                    <strong>
+                      {vehicle.yearOfManufacture || 'Not available'}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>FUEL TYPE</span>
+                    <strong>{vehicle.fuelType || 'Not available'}</strong>
+                  </div>
+
+                  <div>
+                    <span>COLOUR</span>
+                    <strong>{vehicle.colour || 'Not available'}</strong>
+                  </div>
+
+                  <div>
+                    <span>ENGINE CAPACITY</span>
+                    <strong>
+                      {vehicle.engineCapacity
+                        ? `${vehicle.engineCapacity.toLocaleString()} cc`
+                        : 'Not available'}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>TAX STATUS</span>
+                    <strong>{vehicle.taxStatus || 'Not available'}</strong>
+                  </div>
+
+                  <div>
+                    <span>MOT STATUS</span>
+                    <strong>{vehicle.motStatus || 'Not available'}</strong>
+                  </div>
                 </div>
-                <div>
-                  <span>REGISTRATION</span>
-                  <strong>— — —</strong>
+              ) : (
+                <div className="vehicle-details">
+                  <div>
+                    <span>MAKE & MODEL</span>
+                    <strong>Not added yet</strong>
+                  </div>
+
+                  <div>
+                    <span>REGISTRATION</span>
+                    <strong>— — —</strong>
+                  </div>
+
+                  <div>
+                    <span>CURRENT MILEAGE</span>
+                    <strong>Not provided</strong>
+                  </div>
                 </div>
-                <div>
-                  <span>CURRENT MILEAGE</span>
-                  <strong>Not provided</strong>
+              )}
+
+              {/* REGISTRATION LOOKUP FORM */}
+
+              <form
+                className="vehicle-lookup-form"
+                onSubmit={handleVehicleLookup}
+              >
+                <label htmlFor="registration">
+                  VEHICLE REGISTRATION
+                </label>
+
+                <div className="vehicle-lookup-input">
+                  <input
+                    id="registration"
+                    type="text"
+                    value={registration}
+                    onChange={handleRegistrationChange}
+                    placeholder="e.g. AB12 CDE"
+                    maxLength={10}
+                    required
+                  />
+
+                  <button
+                    type="submit"
+                    disabled={vehicleLoading}
+                  >
+                    {vehicleLoading ? 'Searching...' : 'Find vehicle'}
+                    <span>{vehicleLoading ? '◷' : '→'}</span>
+                  </button>
                 </div>
-              </div>
+
+                <span className="field-hint">
+                  Enter your UK registration to retrieve vehicle details.
+                </span>
+              </form>
+
+              {vehicleError && (
+                <div className="form-error" role="alert">
+                  <strong>Vehicle lookup unsuccessful</strong>
+                  <span>{vehicleError}</span>
+                </div>
+              )}
+
+              {vehicle && (
+                <div className="vehicle-success" role="status">
+                  <strong>Vehicle successfully retrieved</strong>
+                  <span>
+                    Vehicle information supplied by the DVLA.
+                  </span>
+                </div>
+              )}
 
               <button
                 className="text-action"
-                onClick={() => setActivePage('My vehicles')}
+                onClick={() => {
+                  setVehicle(null)
+                  setRegistration('')
+                  setVehicleError('')
+                }}
               >
-                Add your vehicle <span>→</span>
+                {vehicle ? 'Remove vehicle' : 'Clear vehicle lookup'}
+                <span>→</span>
               </button>
             </article>
+
+            {/* MAINTENANCE INSIGHT */}
 
             <article className="insight-card">
               <div className="insight-heading">
@@ -262,6 +445,8 @@ function App() {
             </article>
           </section>
 
+          {/* MOT FAULT ANALYSIS */}
+
           <section className="analysis-section">
             <div className="section-heading">
               <div>
@@ -274,6 +459,7 @@ function App() {
                   classification.
                 </p>
               </div>
+
               <span className="beta-tag">MODEL PREVIEW</span>
             </div>
 
@@ -362,6 +548,7 @@ function App() {
                       </span>
                       <h3>Prediction results</h3>
                     </div>
+
                     <span className="result-tag">
                       RESULT AVAILABLE
                     </span>
@@ -411,6 +598,8 @@ function App() {
               )}
             </div>
           </section>
+
+          {/* INFORMATION CARDS */}
 
           <section className="bottom-grid">
             <article className="bottom-card">
