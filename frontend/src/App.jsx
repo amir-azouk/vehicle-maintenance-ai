@@ -474,6 +474,119 @@ function App() {
                 {vehicle ? 'Remove vehicle' : 'Clear vehicle lookup'}
                 <span>→</span>
               </button>
+                            {/* MOT HISTORY RESULTS */}
+
+              {motHistoryError && (
+                <div className="form-error" role="alert">
+                  <strong>MOT history unavailable</strong>
+                  <span>{motHistoryError}</span>
+                </div>
+              )}
+
+              {motHistory && (
+                <div className="mot-history-section">
+                  <div className="mot-history-heading">
+                    <div>
+                      <span className="card-overline">
+                        DVSA VEHICLE RECORD
+                      </span>
+                      <h3>MOT history</h3>
+                    </div>
+
+                    <span className="result-tag">
+                      {motHistory.motTests?.length || 0} RECORDS
+                    </span>
+                  </div>
+
+                  {motHistory.motTests?.length > 0 ? (
+                    <div className="mot-history-list">
+                      {motHistory.motTests.map((test, index) => (
+                        <div
+                          className="mot-test-card"
+                          key={test.motTestNumber || `${test.completedDate}-${index}`}
+                        >
+                          <div className="mot-test-header">
+                            <strong>
+                              {test.completedDate || 'Date unavailable'}
+                            </strong>
+
+                            <span
+                              className={`mot-result ${
+                                test.testResult?.toLowerCase() === 'passed'
+                                  ? 'passed'
+                                  : 'failed'
+                              }`}
+                            >
+                              {test.testResult || 'Unknown'}
+                            </span>
+                          </div>
+
+                          <div className="mot-test-details">
+                            <div>
+                              <span>MILEAGE</span>
+                              <strong>
+                                {test.odometerValue
+                                  ? `${Number(test.odometerValue).toLocaleString()} ${test.odometerUnit || ''}`
+                                  : 'Not recorded'}
+                              </strong>
+                            </div>
+
+                            <div>
+                              <span>EXPIRY DATE</span>
+                              <strong>
+                                {test.expiryDate || 'Not available'}
+                              </strong>
+                            </div>
+                          </div>
+
+                          {test.defects?.length > 0 && (
+                            <div className="mot-defects">
+                              <strong>Recorded defects and advisories</strong>
+
+                              {test.defects.map((defect, defectIndex) => (
+                                <div
+                                  className="mot-defect"
+                                  key={`${defect.text}-${defectIndex}`}
+                                >
+                                  <div>
+                                    <span className="defect-type">
+                                      {defect.type || 'UNCLASSIFIED'}
+                                    </span>
+
+                                    {defect.dangerous && (
+                                      <span className="dangerous-tag">
+                                        DANGEROUS
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  <p>{defect.text}</p>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {(!test.defects || test.defects.length === 0) && (
+                            <p className="no-defects">
+                              No defects were recorded for this test.
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="no-defects">
+                      No historical MOT test records were returned for this vehicle.
+                    </p>
+                  )}
+
+                  <p className="mot-history-disclaimer">
+                    Historical MOT records show inspection findings at the
+                    time of testing. They do not confirm whether defects were
+                    subsequently repaired or whether they remain present.
+                  </p>
+                </div>
+              )}
             </article>
 
             {/* MAINTENANCE INSIGHT */}
