@@ -126,6 +126,51 @@ function App() {
     }
   }
 
+    // ==========================================================
+  // DVSA MOT HISTORY LOOKUP
+  // ==========================================================
+
+  async function handleMotHistoryLookup() {
+    if (!vehicle) return
+
+    setMotHistoryLoading(true)
+    setMotHistory(null)
+    setMotHistoryError('')
+
+    try {
+      const response = await fetch(
+        'http://127.0.0.1:8000/api/v1/vehicles/mot-history',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            registration: (
+              vehicle.registrationNumber || registration
+            ).trim().toUpperCase(),
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Unable to retrieve MOT history.'
+        )
+      }
+
+      setMotHistory(data)
+    } catch (err) {
+      setMotHistoryError(
+        err.message || 'Unable to connect to the DVSA MOT history service.'
+      )
+    } finally {
+      setMotHistoryLoading(false)
+    }
+  }
+
   function handleRegistrationChange(event) {
     setRegistration(event.target.value.toUpperCase())
     setVehicle(null)
