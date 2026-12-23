@@ -447,6 +447,22 @@ function App() {
                 </div>
               )}
 
+              {vehicle && (
+                <div className="mot-history-action">
+                  <button
+                    type="button"
+                    className="insight-action"
+                    onClick={handleMotHistoryLookup}
+                    disabled={motHistoryLoading}
+                  >
+                    {motHistoryLoading
+                      ? 'Retrieving MOT history...'
+                      : 'View MOT history'}
+                    <span>{motHistoryLoading ? '◷' : '→'}</span>
+                  </button>
+                </div>
+              )}
+
               <button
                 className="text-action"
                 onClick={() => {
