@@ -27,6 +27,11 @@ function App() {
   const [vehicle, setVehicle] = useState(null)
   const [vehicleError, setVehicleError] = useState('')
 
+    // DVSA MOT history state
+  const [motHistory, setMotHistory] = useState(null)
+  const [motHistoryLoading, setMotHistoryLoading] = useState(false)
+  const [motHistoryError, setMotHistoryError] = useState('')
+
   // ==========================================================
   // MOT DEFECT PREDICTION
   // ==========================================================
