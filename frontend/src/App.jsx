@@ -68,6 +68,41 @@ function App() {
       : 'Not available'
   }, [motTests])
 
+    const mileageHistory = useMemo(() => {
+    return motTests
+      .filter((test) => {
+        return (
+          test.odometerValue &&
+          Number.isFinite(Number(test.odometerValue)) &&
+          Number(test.odometerValue) > 0 &&
+          test.completedDate
+        )
+      })
+      .slice()
+      .reverse()
+  }, [motTests])
+
+  const mileageChartPoints = useMemo(() => {
+    if (mileageHistory.length < 2) return []
+
+    const values = mileageHistory.map((test) =>
+      Number(test.odometerValue)
+    )
+
+    const minMileage = Math.min(...values)
+    const maxMileage = Math.max(...values)
+    const mileageRange = maxMileage - minMileage || 1
+
+    return mileageHistory.map((test, index) => ({
+      x: 30 + (index / (mileageHistory.length - 1)) * 540,
+      y: 130 - (
+        ((Number(test.odometerValue) - minMileage) / mileageRange) * 100
+      ),
+      mileage: Number(test.odometerValue),
+      date: test.completedDate,
+    }))
+  }, [mileageHistory])
+
   function navigateTo(page, sectionId) {
     setActivePage(page)
 
@@ -662,6 +697,133 @@ function App() {
               </ul>
             </div>
           </article>
+        </section>
+
+                {/* MILEAGE HISTORY */}
+
+        <section className="panel mileage-panel" id="mileage-history">
+          <div className="panel-heading">
+            <div>
+              <span className="eyebrow">DVSA ODOMETER RECORDS</span>
+              <h2>Mileage history</h2>
+              <p>
+                Track recorded mileage across historical MOT inspections.
+              </p>
+            </div>
+          </div>
+
+          {!motHistory && (
+            <div className="empty-message">
+              Retrieve your vehicle's MOT history to view its mileage
+              progression.
+            </div>
+          )}
+
+          {motHistory && mileageHistory.length < 2 && (
+            <div className="empty-message">
+              At least two MOT mileage readings are needed to display
+              a mileage trend.
+            </div>
+          )}
+
+          {mileageChartPoints.length >= 2 && (
+            <>
+              <div className="mileage-chart">
+                <div className="mileage-chart-summary">
+                  <div>
+                    <span>EARLIEST RECORDED MILEAGE</span>
+                    <strong>
+                      {mileageChartPoints[0].mileage.toLocaleString('en-GB')}
+                    </strong>
+                  </div>
+
+                  <div>
+                    <span>LATEST RECORDED MILEAGE</span>
+                    <strong>
+                      {mileageChartPoints[
+                        mileageChartPoints.length - 1
+                      ].mileage.toLocaleString('en-GB')}
+                    </strong>
+                  </div>
+                </div>
+
+                <svg
+                  className="mileage-chart-svg"
+                  viewBox="0 0 600 165"
+                  role="img"
+                  aria-label="Mileage recorded at historical MOT tests"
+                >
+                  {[30, 80, 130].map((y) => (
+                    <line
+                      key={y}
+                      x1="30"
+                      y1={y}
+                      x2="570"
+                      y2={y}
+                      className="chart-grid-line"
+                    />
+                  ))}
+
+                  <polyline
+                    points={mileageChartPoints
+                      .map((point) => `${point.x},${point.y}`)
+                      .join(' ')}
+                    className="mileage-line"
+                  />
+
+                  {mileageChartPoints.map((point, index) => (
+                    <circle
+                      key={`${point.date}-${index}`}
+                      cx={point.x}
+                      cy={point.y}
+                      r="5"
+                      className="mileage-point"
+                    >
+                      <title>
+                        {formatDate(point.date)}: {point.mileage.toLocaleString('en-GB')}
+                      </title>
+                    </circle>
+                  ))}
+                </svg>
+
+                <div className="mileage-chart-dates">
+                  <span>
+                    {formatDate(mileageChartPoints[0].date)}
+                  </span>
+                  <span>
+                    {formatDate(
+                      mileageChartPoints[
+                        mileageChartPoints.length - 1
+                      ].date
+                    )}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mileage-records">
+                <h3>Recorded mileage</h3>
+
+                {mileageHistory.map((test, index) => (
+                  <div
+                    className="mileage-record-row"
+                    key={test.motTestNumber || `${test.completedDate}-${index}`}
+                  >
+                    <span>{formatDate(test.completedDate)}</span>
+                    <strong>
+                      {Number(test.odometerValue).toLocaleString('en-GB')}
+                      {' '}
+                      {test.odometerUnit || 'miles'}
+                    </strong>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+
+          <p className="history-disclaimer">
+            Mileage readings are taken from historical MOT inspections.
+            They are not live vehicle mileage readings.
+          </p>
         </section>
 
         {/* MOT HISTORY */}

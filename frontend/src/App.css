@@ -905,3 +905,118 @@ select:focus {
   .summary-card small { font-size: 9px; }
   .mot-record-meta { gap: 18px; }
 }
+
+/* MILEAGE HISTORY */
+
+.mileage-panel {
+  margin-top: 17px;
+}
+
+.mileage-chart {
+  margin-top: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.mileage-chart-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mileage-chart-summary div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.mileage-chart-summary span {
+  color: #89959c;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .8px;
+}
+
+.mileage-chart-summary strong {
+  color: var(--ink);
+  font: 700 17px Manrope, sans-serif;
+}
+
+.mileage-chart-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+  overflow: visible;
+}
+
+.chart-grid-line {
+  stroke: #e6ecef;
+  stroke-width: 1;
+  stroke-dasharray: 4 5;
+}
+
+.mileage-line {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mileage-point {
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+.mileage-chart-dates {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #89959c;
+  font-size: 9px;
+}
+
+.mileage-records {
+  margin-top: 22px;
+}
+
+.mileage-records h3 {
+  margin: 0 0 10px;
+  color: var(--ink);
+  font: 700 14px Manrope, sans-serif;
+}
+
+.mileage-record-row {
+  padding: 12px 2px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #edf0f2;
+  font-size: 10px;
+}
+
+.mileage-record-row span {
+  color: #78858e;
+}
+
+.mileage-record-row strong {
+  color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  .mileage-chart {
+    padding: 13px;
+  }
+
+  .mileage-chart-summary strong {
+    font-size: 13px;
+  }
+
+  .mileage-record-row {
+    font-size: 9px;
+  }
+}
