@@ -1,263 +1,515 @@
+
 import { useMemo, useState } from 'react'
 import './App.css'
 
+const API_BASE = 'http://127.0.0.1:8000'
 const EMPTY_MOT_TESTS = []
 
-const components = ['Brakes', 'Suspension', 'Tyres', 'Lighting', 'Steering', 'Visibility']
+const components = [
+  'Brakes',
+  'Suspension',
+  'Tyres',
+  'Lighting',
+  'Steering',
+  'Visibility',
+]
+
+const navigation = [
+  ['Dashboard', 'dashboard'],
+  ['Fault analysis', 'fault-analysis'],
+  ['My vehicles', 'my-vehicles'],
+  ['MOT history', 'mot-history'],
+  ['Maintenance', 'maintenance'],
+]
 
 function formatDate(value) {
   if (!value) return 'Not available'
+
   const date = new Date(value)
-  return Number.isNaN(date.getTime())
-    ? value
-    : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+
+  if (Number.isNaN(date.getTime())) return value
+
+  return date.toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
 }
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
+
+  // MOT prediction
   const [description, setDescription] = useState('')
   const [component, setComponent] = useState('Brakes')
   const [loading, setLoading] = useState(false)
   const [prediction, setPrediction] = useState(null)
   const [error, setError] = useState('')
 
+  // DVLA vehicle lookup
   const [registration, setRegistration] = useState('')
   const [vehicleLoading, setVehicleLoading] = useState(false)
   const [vehicle, setVehicle] = useState(null)
   const [vehicleError, setVehicleError] = useState('')
 
+  // DVSA MOT history
   const [motHistory, setMotHistory] = useState(null)
   const [motHistoryLoading, setMotHistoryLoading] = useState(false)
   const [motHistoryError, setMotHistoryError] = useState('')
 
   const motTests = motHistory?.motTests ?? EMPTY_MOT_TESTS
-  const latestMot = motTests[0] || null
-  const motCount = motTests.length
+  const latestMot = motTests[0] ?? null
 
   const latestMileage = useMemo(() => {
-    const withMileage = motTests.find((test) => test.odometerValue)
-    return withMileage
-      ? `${Number(withMileage.odometerValue).toLocaleString('en-GB')} ${withMileage.odometerUnit || 'miles'}`
-      : 'Not recorded'
+    const record = motTests.find((test) => test.odometerValue)
+
+    return record
+      ? `${Number(record.odometerValue).toLocaleString('en-GB')} ${record.odometerUnit || 'miles'}`
+      : 'Not available'
   }, [motTests])
+
+  function navigateTo(page, sectionId) {
+    setActivePage(page)
+
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    }, 0)
+  }
+
+  // MOT DEFECT PREDICTION
 
   async function handleSubmit(event) {
     event.preventDefault()
+
     setLoading(true)
     setPrediction(null)
     setError('')
+
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/v1/mot/predict', {
+      const response = await fetch(`${API_BASE}/api/v1/mot/predict`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ description, component_category: component }),
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          description,
+          component_category: component,
+        }),
       })
+
       const data = await response.json()
-      if (!response.ok) throw new Error(data.detail || 'Unable to analyse this defect.')
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Unable to analyse this defect.'
+        )
+      }
+
       setPrediction(data)
     } catch (err) {
-      setError(err.message || 'Unable to connect to the prediction service.')
+      setError(
+        err.message || 'Unable to connect to the prediction service.'
+      )
     } finally {
       setLoading(false)
     }
   }
 
+  function handleDescriptionChange(event) {
+    setDescription(event.target.value)
+    setPrediction(null)
+    setError('')
+  }
+
+  // DVLA VEHICLE LOOKUP
+
   async function handleVehicleLookup(event) {
     event.preventDefault()
+
     setVehicleLoading(true)
     setVehicle(null)
     setVehicleError('')
     setMotHistory(null)
     setMotHistoryError('')
+
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/v1/vehicles/lookup', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ registration: registration.trim().toUpperCase() }),
-      })
+      const response = await fetch(
+        `${API_BASE}/api/v1/vehicles/lookup`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            registration: registration.trim().toUpperCase(),
+          }),
+        }
+      )
+
       const data = await response.json()
-      if (!response.ok) throw new Error(data.detail || 'Unable to retrieve vehicle information.')
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Unable to retrieve vehicle information.'
+        )
+      }
+
       setVehicle(data)
-      setRegistration(data.registrationNumber || registration.trim().toUpperCase())
+      setRegistration(
+        data.registrationNumber || registration.toUpperCase()
+      )
     } catch (err) {
-      setVehicleError(err.message || 'Unable to connect to the DVLA service.')
+      setVehicleError(
+        err.message || 'Unable to connect to the DVLA service.'
+      )
     } finally {
       setVehicleLoading(false)
     }
   }
 
+  function handleRegistrationChange(event) {
+    setRegistration(event.target.value.toUpperCase())
+    setVehicle(null)
+    setVehicleError('')
+    setMotHistory(null)
+    setMotHistoryError('')
+  }
+
+  function clearVehicle() {
+    setVehicle(null)
+    setRegistration('')
+    setVehicleError('')
+    setMotHistory(null)
+    setMotHistoryError('')
+  }
+
+  // DVSA MOT HISTORY LOOKUP
+
   async function handleMotHistoryLookup() {
     if (!vehicle) return
+
     setMotHistoryLoading(true)
     setMotHistory(null)
     setMotHistoryError('')
+
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/v1/vehicles/mot-history', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          registration: (vehicle.registrationNumber || registration).trim().toUpperCase(),
-        }),
-      })
+      const response = await fetch(
+        `${API_BASE}/api/v1/vehicles/mot-history`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            registration: (
+              vehicle.registrationNumber || registration
+            )
+              .trim()
+              .toUpperCase(),
+          }),
+        }
+      )
+
       const data = await response.json()
-      if (!response.ok) throw new Error(data.detail || 'Unable to retrieve MOT history.')
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Unable to retrieve MOT history.'
+        )
+      }
+
       setMotHistory(data)
-      document.getElementById('mot-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     } catch (err) {
-      setMotHistoryError(err.message || 'Unable to connect to the DVSA MOT history service.')
+      setMotHistoryError(
+        err.message ||
+          'Unable to connect to the DVSA MOT history service.'
+      )
     } finally {
       setMotHistoryLoading(false)
     }
   }
 
-
-  function goToSection(page, sectionId) {
-    setActivePage(page)
-    if (sectionId) {
-      window.setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-      }, 0)
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-  }
+  const motStatus = vehicle?.motStatus || 'Not retrieved'
 
   return (
     <div className="app-shell">
+
+      {/* TOP NAVIGATION */}
+
       <header className="site-header">
-        <a className="brand" href="#dashboard" onClick={() => goToSection('Dashboard')}>
+        <a
+          className="brand"
+          href="#dashboard"
+          onClick={() => setActivePage('Dashboard')}
+        >
           <span className="brand-mark">M</span>
-          <span className="brand-name">motorwise</span>
+          <strong>motorwise</strong>
         </a>
+
         <nav className="main-nav" aria-label="Main navigation">
-          {[
-            ['Dashboard', 'dashboard'],
-            ['Fault analysis', 'fault-analysis'],
-            ['My vehicles', 'vehicle-overview'],
-            ['MOT history', 'mot-history'],
-            ['Maintenance', 'maintenance'],
-          ].map(([label, target]) => (
+          {navigation.map(([label, id]) => (
             <button
-              key={label}
-              className={`nav-link ${activePage === label ? 'active' : ''}`}
-              onClick={() => goToSection(label, target)}
+              key={id}
+              className={`nav-link ${
+                activePage === label ? 'active' : ''
+              }`}
+              onClick={() => navigateTo(label, id)}
             >
               {label}
             </button>
           ))}
         </nav>
-        <div className="header-account">
-          <span className="online-dot" />
-          <span className="online-label">Services online</span>
-          <span className="account-avatar">AM</span>
+
+        <div className="header-status">
+          <span className="status-dot" />
+          Services online
+          <span className="avatar">AM</span>
         </div>
       </header>
 
       <main className="page-content" id="dashboard">
-        <section className="page-intro">
+
+        {/* PAGE HEADING */}
+
+        <section className="page-heading">
           <div>
-            <p className="eyebrow">VEHICLE OWNERSHIP, MADE CLEARER</p>
+            <span className="eyebrow">
+              VEHICLE OWNERSHIP, MADE CLEARER
+            </span>
+
             <h1>Your vehicle dashboard</h1>
-            <p className="intro-copy">Keep track of vehicle information, MOT history and potential maintenance needs.</p>
+
+            <p>
+              Keep track of vehicle information, MOT history and
+              potential maintenance needs.
+            </p>
           </div>
-          <span className="updated-label">LIVE VEHICLE DATA WHEN AVAILABLE</span>
+
+          <span className="live-label">
+            LIVE VEHICLE DATA WHEN AVAILABLE
+          </span>
         </section>
 
-        <section className="vehicle-banner" id="vehicle-overview">
-          <div className="banner-copy">
-            <p className="banner-kicker">YOUR VEHICLE</p>
-            <h2>{vehicle ? `${vehicle.make || 'Vehicle'}${vehicle.yearOfManufacture ? ` · ${vehicle.yearOfManufacture}` : ''}` : 'Start with your vehicle'}</h2>
-            <p>{vehicle ? 'Vehicle details retrieved from the DVLA vehicle enquiry service.' : 'Enter your registration to retrieve the official vehicle details.'}</p>
-            <form className="registration-form" onSubmit={handleVehicleLookup}>
-              <label className="sr-only" htmlFor="registration">Vehicle registration</label>
+        {/* VEHICLE BANNER AND DVLA LOOKUP */}
+
+        <section className="vehicle-banner" id="my-vehicles">
+          <div className="vehicle-banner-content">
+            <span className="banner-eyebrow">YOUR VEHICLE</span>
+
+            {vehicle ? (
+              <>
+                <h2>
+                  {vehicle.make || 'Vehicle'}
+                  {vehicle.yearOfManufacture
+                    ? ` · ${vehicle.yearOfManufacture}`
+                    : ''}
+                </h2>
+
+                <p>
+                  Vehicle details retrieved from the DVLA vehicle
+                  enquiry service.
+                </p>
+              </>
+            ) : (
+              <>
+                <h2>Find your vehicle</h2>
+
+                <p>
+                  Enter your registration to retrieve official vehicle
+                  details.
+                </p>
+              </>
+            )}
+
+            <form
+              className="lookup-form"
+              onSubmit={handleVehicleLookup}
+            >
+              <label className="sr-only" htmlFor="registration">
+                Vehicle registration
+              </label>
+
               <input
                 id="registration"
                 type="text"
                 value={registration}
-                onChange={(event) => {
-                  setRegistration(event.target.value.toUpperCase())
-                  setVehicle(null)
-                  setMotHistory(null)
-                  setVehicleError('')
-                  setMotHistoryError('')
-                }}
+                onChange={handleRegistrationChange}
                 placeholder="e.g. AB12 CDE"
                 maxLength={10}
                 required
               />
+
               <button type="submit" disabled={vehicleLoading}>
-                {vehicleLoading ? 'Searching…' : 'Find vehicle'}
+                {vehicleLoading ? 'Searching...' : 'Find vehicle'}
                 <span aria-hidden="true">→</span>
               </button>
+
+              {vehicle && (
+                <button
+                  type="button"
+                  className="clear-button"
+                  onClick={clearVehicle}
+                >
+                  Remove vehicle
+                </button>
+              )}
             </form>
-            {vehicleError && <p className="banner-error" role="alert">{vehicleError}</p>}
-            {vehicle && <p className="banner-success" role="status">Vehicle successfully retrieved from the DVLA.</p>}
+
+            {vehicleError && (
+              <p className="inline-error" role="alert">
+                {vehicleError}
+              </p>
+            )}
+
+            {vehicle && (
+              <p className="inline-success" role="status">
+                Vehicle successfully retrieved from the DVLA.
+              </p>
+            )}
           </div>
-          <div className="banner-vehicle-art" aria-hidden="true">
-            <svg viewBox="0 0 500 220" role="img">
-              <path d="M52 143 76 103q8-16 31-22l82-19 48-43q13-11 34-11h89q22 0 37 18l43 53 29 10q20 7 25 27l8 39-25 15H59l-19-13z" />
-              <path className="car-glass" d="m197 66 45-40q8-7 25-7h88q15 0 25 13l34 42H194z" />
-              <path className="car-glass" d="m177 70-65 16q-14 4-20 20h83z" />
-              <path className="car-line" d="M45 130h67m274 0h70M180 75v82m225-82v82" />
-              <circle cx="139" cy="158" r="31" /><circle cx="139" cy="158" r="13" />
-              <circle cx="400" cy="158" r="31" /><circle cx="400" cy="158" r="13" />
-            </svg>
-          </div>
+
+          {vehicle && (
+            <div className="vehicle-specs">
+              <div>
+                <span>REGISTRATION</span>
+                <strong>
+                  {vehicle.registrationNumber || registration}
+                </strong>
+              </div>
+
+              <div>
+                <span>FUEL TYPE</span>
+                <strong>{vehicle.fuelType || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>COLOUR</span>
+                <strong>{vehicle.colour || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>ENGINE</span>
+                <strong>
+                  {vehicle.engineCapacity
+                    ? `${Number(vehicle.engineCapacity).toLocaleString('en-GB')} cc`
+                    : 'Not available'}
+                </strong>
+              </div>
+
+              <div>
+                <span>TAX STATUS</span>
+                <strong>{vehicle.taxStatus || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>MOT STATUS</span>
+                <strong>{vehicle.motStatus || 'Not available'}</strong>
+              </div>
+            </div>
+          )}
         </section>
+
+        {/* SUMMARY CARDS */}
 
         <section className="summary-grid" aria-label="Vehicle summary">
           <article className="summary-card">
-            <span className="summary-label">MOT STATUS</span>
-            <strong>{vehicle?.motStatus || 'Not available'}</strong>
-            <span className="summary-note">{vehicle ? 'DVLA vehicle record' : 'Add a vehicle to view status'}</span>
+            <span>MOT STATUS</span>
+            <strong>{motStatus}</strong>
+            <small>
+              {vehicle
+                ? 'DVLA vehicle record'
+                : 'Retrieve vehicle details to view'}
+            </small>
           </article>
+
           <article className="summary-card">
-            <span className="summary-label">LAST MOT</span>
-            <strong>{latestMot?.completedDate ? formatDate(latestMot.completedDate) : 'Not retrieved'}</strong>
-            <span className="summary-note">{latestMot?.testResult || 'Retrieve MOT history to view'}</span>
+            <span>LAST MOT</span>
+            <strong>
+              {latestMot?.completedDate
+                ? formatDate(latestMot.completedDate)
+                : 'Not retrieved'}
+            </strong>
+            <small>
+              {latestMot?.testResult ||
+                'Retrieve MOT history to view'}
+            </small>
           </article>
+
           <article className="summary-card">
-            <span className="summary-label">LATEST RECORDED MILEAGE</span>
-            <strong>{motHistory ? latestMileage : 'Not available'}</strong>
-            <span className="summary-note">From returned MOT records</span>
+            <span>LATEST RECORDED MILEAGE</span>
+            <strong>{latestMileage}</strong>
+            <small>From returned MOT records</small>
           </article>
+
           <article className="summary-card">
-            <span className="summary-label">SERVICE RECORDS</span>
-            <strong>Not added</strong>
-            <span className="summary-note">No service history recorded in Motorwise</span>
+            <span>SERVICE RECORDS</span>
+            <strong>Not recorded</strong>
+            <small>
+              Service history is not currently stored in Motorwise
+            </small>
           </article>
         </section>
 
+        {/* FAULT ANALYSIS AND MAINTENANCE */}
+
         <section className="workspace-grid">
-          <article className="panel fault-panel" id="fault-analysis">
+
+          {/* FAULT ANALYSIS */}
+
+          <article
+            className="panel fault-panel"
+            id="fault-analysis"
+          >
             <div className="panel-heading">
               <div>
-                <p className="eyebrow">MACHINE-LEARNING CLASSIFICATION</p>
+                <span className="eyebrow">
+                  MACHINE-LEARNING CLASSIFICATION
+                </span>
+
                 <h2>Fault analysis</h2>
-                <p className="panel-description">Enter an MOT defect description to see its most likely fault-family classifications.</p>
+
+                <p>
+                  Enter an MOT defect description to see its most
+                  likely fault-family classifications.
+                </p>
               </div>
-              <span className="panel-icon">01</span>
+
+              <span className="panel-number">01</span>
             </div>
 
             <form onSubmit={handleSubmit}>
               <div className="form-field">
-                <label htmlFor="description">MOT DEFECT DESCRIPTION</label>
+                <label htmlFor="description">
+                  MOT DEFECT DESCRIPTION
+                </label>
+
                 <textarea
                   id="description"
                   value={description}
-                  onChange={(event) => {
-                    setDescription(event.target.value)
-                    setPrediction(null)
-                    setError('')
-                  }}
-                  placeholder="e.g. Brake pads or linings excessively worn…"
+                  onChange={handleDescriptionChange}
+                  placeholder="e.g. Brake pads or linings excessively worn..."
                   maxLength={1000}
                   required
                 />
-                <span className="field-hint"><span>Use the wording from an MOT inspection where possible.</span><span>{description.length}/1000</span></span>
+
+                <div className="field-meta">
+                  <span>
+                    Use the wording from an MOT inspection where
+                    possible.
+                  </span>
+
+                  <span>{description.length}/1000</span>
+                </div>
               </div>
-              <div className="form-field component-field">
-                <label htmlFor="component">VEHICLE COMPONENT</label>
+
+              <div className="form-field component-select">
+                <label htmlFor="component">
+                  VEHICLE COMPONENT
+                </label>
+
                 <select
                   id="component"
                   value={component}
@@ -267,118 +519,390 @@ function App() {
                     setError('')
                   }}
                 >
-                  {components.map((item) => <option key={item} value={item}>{item}</option>)}
+                  {components.map((item) => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
                 </select>
+
+                <small>
+                  Select the relevant MOT inspection category.
+                </small>
               </div>
+
               <div className="form-actions">
-                <p>ⓘ This model classifies historical MOT defect descriptions; it does not provide a confirmed mechanical diagnosis.</p>
-                <button className="primary-button" type="submit" disabled={loading}>
-                  {loading ? 'Analysing…' : 'Analyse defect'} <span>→</span>
+                <p>
+                  ⓘ Results are classifications, not confirmed
+                  mechanical diagnoses.
+                </p>
+
+                <button
+                  className="primary-button"
+                  type="submit"
+                  disabled={loading}
+                >
+                  {loading ? 'Analysing...' : 'Analyse defect'}
+                  <span aria-hidden="true">→</span>
                 </button>
               </div>
             </form>
 
-            {error && <div className="message error-message" role="alert"><strong>Analysis unsuccessful</strong><span>{error}</span></div>}
+            {error && (
+              <div className="error-box" role="alert">
+                <strong>Analysis unsuccessful</strong>
+                <span>{error}</span>
+              </div>
+            )}
+
+            {/* PREDICTION RESULTS */}
+
             {prediction && (
               <div className="prediction-results">
-                <div className="prediction-topline">
-                  <div><p className="eyebrow">MODEL RESULT</p><h3>{prediction.predicted_fault_family}</h3></div>
-                  <strong>{(prediction.ranking_score * 100).toFixed(2)}%</strong>
-                </div>
-                <p className="score-note">Uncalibrated ranking score, not a fault probability.</p>
-                <h4>Alternative classifications</h4>
-                {(prediction.alternative_predictions || []).map((item) => (
-                  <div className="alternative-row" key={item.fault_family}>
-                    <span>{item.fault_family}</span><strong>{(item.ranking_score * 100).toFixed(2)}%</strong>
+                <div className="result-heading">
+                  <div>
+                    <span className="eyebrow">
+                      MODEL ANALYSIS COMPLETE
+                    </span>
+
+                    <h3>Prediction results</h3>
                   </div>
-                ))}
-                {prediction.score_explanation && <p className="result-explanation">{prediction.score_explanation}</p>}
-                {prediction.disclaimer && <p className="result-disclaimer">{prediction.disclaimer}</p>}
+
+                  <span className="result-pill">
+                    RESULT AVAILABLE
+                  </span>
+                </div>
+
+                <div className="top-prediction">
+                  <span>TOP PREDICTED FAULT FAMILY</span>
+
+                  <strong>
+                    {prediction.predicted_fault_family}
+                  </strong>
+
+                  <b>
+                    {(prediction.ranking_score * 100).toFixed(2)}%
+                  </b>
+
+                  <small>
+                    Uncalibrated ranking score, not a fault probability.
+                  </small>
+                </div>
+
+                <div className="alternatives">
+                  <h4>Alternative classifications</h4>
+
+                  {(prediction.alternative_predictions || []).map(
+                    (item) => (
+                      <div
+                        className="alternative-row"
+                        key={item.fault_family}
+                      >
+                        <span>{item.fault_family}</span>
+
+                        <strong>
+                          {(item.ranking_score * 100).toFixed(2)}%
+                        </strong>
+                      </div>
+                    )
+                  )}
+                </div>
+
+                <p className="score-explanation">
+                  {prediction.score_explanation}
+                </p>
+
+                <p className="prediction-disclaimer">
+                  {prediction.disclaimer}
+                </p>
               </div>
             )}
           </article>
 
-          <article className="panel maintenance-panel" id="maintenance">
+          {/* MAINTENANCE */}
+
+          <article
+            className="panel maintenance-panel"
+            id="maintenance"
+          >
             <div className="panel-heading">
               <div>
-                <p className="eyebrow">PREVENTATIVE CARE</p>
+                <span className="eyebrow">PREVENTATIVE CARE</span>
+
                 <h2>Maintenance planner</h2>
-                <p className="panel-description">A place to organise upcoming servicing and maintenance.</p>
+
+                <p>
+                  A place to organise upcoming servicing and
+                  maintenance.
+                </p>
               </div>
-              <span className="panel-icon">02</span>
+
+              <span className="panel-number">02</span>
             </div>
+
             <div className="maintenance-empty">
-              <span className="maintenance-symbol">＋</span>
-              <h3>No maintenance items yet</h3>
-              <p>Service dates and maintenance tasks have not been added. Once records are available, they can be used to help plan future maintenance.</p>
-              <span className="empty-status">AWAITING SERVICE HISTORY</span>
+              <span className="plus-icon">+</span>
+
+              <strong>No maintenance items yet</strong>
+
+              <p>
+                Motorwise does not currently save service dates or
+                maintenance tasks. This section is ready for that
+                feature to be added.
+              </p>
             </div>
-            <div className="maintenance-footnote">
-              <strong>Next service</strong>
-              <span>Not calculated — service interval and last service details are not recorded.</span>
+
+            <div className="maintenance-note">
+              <strong>What can be added here?</strong>
+
+              <ul>
+                <li>Upcoming service dates and mileage targets</li>
+                <li>Reminders for tyres, brakes, fluids and filters</li>
+                <li>Your own completed maintenance records</li>
+              </ul>
             </div>
           </article>
         </section>
 
+        {/* MOT HISTORY */}
+
         <section className="panel mot-panel" id="mot-history">
-          <div className="panel-heading mot-heading">
+          <div className="panel-heading mot-panel-heading">
             <div>
-              <p className="eyebrow">OFFICIAL TEST RECORDS</p>
+              <span className="eyebrow">DVSA VEHICLE RECORD</span>
+
               <h2>MOT history</h2>
-              <p className="panel-description">Review historical test results, mileage and recorded defects.</p>
+
+              <p>
+                Review historical test results, mileage and recorded
+                defects.
+              </p>
             </div>
+
             <button
               className="secondary-button"
               type="button"
               onClick={handleMotHistoryLookup}
               disabled={!vehicle || motHistoryLoading}
             >
-              {motHistoryLoading ? 'Retrieving…' : 'Refresh MOT history'} <span>↻</span>
+              {motHistoryLoading
+                ? 'Retrieving...'
+                : 'Retrieve MOT history'}
+
+              <span aria-hidden="true">→</span>
             </button>
           </div>
 
-          {motHistoryError && <div className="message error-message" role="alert">{motHistoryError}</div>}
-          {!motHistory && !motHistoryLoading && (
-            <div className="mot-empty">
-              <span className="empty-line-icon">▤</span>
-              <div><strong>MOT records not loaded</strong><p>Look up a vehicle, then retrieve its MOT history to see the test timeline here.</p></div>
+          {!vehicle && (
+            <div className="empty-message">
+              Find a vehicle using its registration above to retrieve
+              its MOT history.
             </div>
           )}
-          {motHistoryLoading && <p className="loading-note">Retrieving MOT records…</p>}
-          {motHistory && motCount === 0 && <p className="mot-empty-text">No historical MOT test records were returned for this vehicle.</p>}
-          {motCount > 0 && (
-            <div className="mot-timeline">
-              {motTests.map((test, index) => (
-                <article className="mot-entry" key={test.motTestNumber || `${test.completedDate}-${index}`}>
-                  <div className="timeline-marker"><span /></div>
-                  <div className="mot-entry-content">
-                    <div className="mot-entry-header">
-                      <div><strong>{formatDate(test.completedDate)}</strong><span className="mot-mileage">{test.odometerValue ? `${Number(test.odometerValue).toLocaleString('en-GB')} ${test.odometerUnit || ''}` : 'Mileage not recorded'}</span></div>
-                      <span className={`mot-result ${test.testResult?.toLowerCase() === 'passed' ? 'passed' : 'failed'}`}>{test.testResult || 'Unknown'}</span>
-                    </div>
-                    {test.expiryDate && <p className="expiry-line">Expiry date: {formatDate(test.expiryDate)}</p>}
-                    {test.defects?.length > 0 ? (
-                      <div className="mot-defects">
-                        <strong>Recorded defects and advisories</strong>
-                        {test.defects.map((defect, defectIndex) => (
-                          <div className="mot-defect" key={`${defect.text}-${defectIndex}`}>
-                            <div><span className="defect-type">{defect.type || 'UNCLASSIFIED'}</span>{defect.dangerous && <span className="dangerous-tag">DANGEROUS</span>}</div>
-                            <p>{defect.text}</p>
+
+          {motHistoryError && (
+            <div className="error-box" role="alert">
+              <strong>MOT history unavailable</strong>
+              <span>{motHistoryError}</span>
+            </div>
+          )}
+
+          {motHistory && (
+            <>
+              {motTests.length > 0 ? (
+                <div className="mot-timeline">
+                  {motTests.map((test, index) => (
+                    <article
+                      className="mot-record"
+                      key={
+                        test.motTestNumber ||
+                        `${test.completedDate}-${index}`
+                      }
+                    >
+                      <div className="timeline-marker" />
+
+                      <div className="mot-record-content">
+                        <div className="mot-record-top">
+                          <div>
+                            <strong>
+                              {formatDate(test.completedDate)}
+                            </strong>
+
+                            <span>
+                              {test.motTestNumber || 'MOT test record'}
+                            </span>
                           </div>
-                        ))}
+
+                          <span
+                            className={`mot-result ${
+                              test.testResult?.toLowerCase() === 'passed'
+                                ? 'passed'
+                                : 'failed'
+                            }`}
+                          >
+                            {test.testResult || 'Unknown'}
+                          </span>
+                        </div>
+
+                        <div className="mot-record-meta">
+                          <div>
+                            <span>MILEAGE</span>
+
+                            <strong>
+                              {test.odometerValue
+                                ? `${Number(test.odometerValue).toLocaleString('en-GB')} ${test.odometerUnit || ''}`
+                                : 'Not recorded'}
+                            </strong>
+                          </div>
+
+                          <div>
+                            <span>EXPIRY DATE</span>
+
+                            <strong>
+                              {formatDate(test.expiryDate)}
+                            </strong>
+                          </div>
+                        </div>
+
+                        {test.defects?.length > 0 ? (
+                          <div className="mot-defects">
+                            <strong>
+                              Recorded defects and advisories
+                            </strong>
+
+                            {test.defects.map((defect, defectIndex) => (
+                              <div
+                                className="mot-defect"
+                                key={`${defect.text}-${defectIndex}`}
+                              >
+                                <div>
+                                  <span className="defect-type">
+                                    {defect.type || 'UNCLASSIFIED'}
+                                  </span>
+
+                                  {defect.dangerous && (
+                                    <span className="dangerous-tag">
+                                      DANGEROUS
+                                    </span>
+                                  )}
+                                </div>
+
+                                <p>{defect.text}</p>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="no-defects">
+                            No defects were recorded for this test.
+                          </p>
+                        )}
                       </div>
-                    ) : <p className="no-defects">No defects were recorded for this test.</p>}
-                  </div>
-                </article>
-              ))}
-            </div>
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="empty-message">
+                  No historical MOT test records were returned for
+                  this vehicle.
+                </div>
+              )}
+
+              <p className="history-disclaimer">
+                Historical MOT records describe inspection findings at
+                the time of testing. They do not confirm whether
+                defects were subsequently repaired or whether they
+                remain present.
+              </p>
+            </>
           )}
-          {motHistory && <p className="mot-disclaimer">Historical MOT records show inspection findings at the time of testing. They do not confirm whether defects were subsequently repaired or whether they remain present.</p>}
         </section>
 
-        <footer className="page-footer">
-          <span>© 2026 Motorwise</span>
-          <span>Vehicle information and historical inspection data · For guidance only</span>
+        {/* VEHICLE DETAILS */}
+
+        <section
+          className="vehicle-detail-panel panel"
+          aria-label="Retrieved vehicle information"
+        >
+          <div className="panel-heading">
+            <div>
+              <span className="eyebrow">DVLA VEHICLE ENQUIRY</span>
+
+              <h2>Vehicle details</h2>
+
+              <p>
+                Official information returned for the registration
+                you searched.
+              </p>
+            </div>
+          </div>
+
+          {vehicle ? (
+            <div className="detail-grid">
+              <div>
+                <span>MAKE</span>
+                <strong>{vehicle.make || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>YEAR OF MANUFACTURE</span>
+                <strong>
+                  {vehicle.yearOfManufacture || 'Not available'}
+                </strong>
+              </div>
+
+              <div>
+                <span>REGISTRATION</span>
+                <strong>
+                  {vehicle.registrationNumber || registration}
+                </strong>
+              </div>
+
+              <div>
+                <span>FUEL TYPE</span>
+                <strong>{vehicle.fuelType || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>COLOUR</span>
+                <strong>{vehicle.colour || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>ENGINE CAPACITY</span>
+                <strong>
+                  {vehicle.engineCapacity
+                    ? `${Number(vehicle.engineCapacity).toLocaleString('en-GB')} cc`
+                    : 'Not available'}
+                </strong>
+              </div>
+
+              <div>
+                <span>TAX STATUS</span>
+                <strong>{vehicle.taxStatus || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>MOT STATUS</span>
+                <strong>{vehicle.motStatus || 'Not available'}</strong>
+              </div>
+            </div>
+          ) : (
+            <div className="empty-message">
+              Vehicle details will appear here after a successful
+              DVLA lookup.
+            </div>
+          )}
+        </section>
+
+        {/* FOOTER */}
+
+        <footer className="site-footer">
+          <span>© 2026 Motorwise · Vehicle intelligence</span>
+
+          <span>
+            For guidance only · Not a substitute for professional
+            inspection
+          </span>
         </footer>
       </main>
     </div>
