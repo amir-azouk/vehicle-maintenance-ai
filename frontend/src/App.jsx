@@ -161,8 +161,13 @@ function App() {
 
   // DVLA VEHICLE LOOKUP
 
+ 
   async function handleVehicleLookup(event) {
     event.preventDefault()
+
+    const lookupRegistration = registration
+      .replace(/\s+/g, '')
+      .toUpperCase()
 
     setVehicleLoading(true)
     setVehicle(null)
@@ -171,6 +176,7 @@ function App() {
     setMotHistoryError('')
 
     try {
+      // STEP 1: Retrieve vehicle details from DVLA
       const response = await fetch(
         `${API_BASE}/api/v1/vehicles/lookup`,
         {
@@ -179,7 +185,7 @@ function App() {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            registration: registration.trim().toUpperCase(),
+            registration: lookupRegistration,
           }),
         }
       )
@@ -192,10 +198,50 @@ function App() {
         )
       }
 
+      // Keep the DVLA information even if the DVSA request fails.
       setVehicle(data)
-      setRegistration(
-        data.registrationNumber || registration.toUpperCase()
-      )
+
+      const confirmedRegistration =
+        data.registrationNumber || lookupRegistration
+
+      setRegistration(confirmedRegistration)
+
+      // STEP 2: Automatically retrieve MOT history from DVSA
+      setMotHistoryLoading(true)
+
+      try {
+        const motResponse = await fetch(
+          `${API_BASE}/api/v1/vehicles/mot-history`,
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              registration: confirmedRegistration
+                .replace(/\s+/g, '')
+                .toUpperCase(),
+            }),
+          }
+        )
+
+        const motData = await motResponse.json()
+
+        if (!motResponse.ok) {
+          throw new Error(
+            motData.detail || 'Unable to retrieve MOT history.'
+          )
+        }
+
+        setMotHistory(motData)
+      } catch (motError) {
+        setMotHistoryError(
+          motError.message ||
+            'Unable to connect to the DVSA MOT history service.'
+        )
+      } finally {
+        setMotHistoryLoading(false)
+      }
     } catch (err) {
       setVehicleError(
         err.message || 'Unable to connect to the DVLA service.'
@@ -204,6 +250,7 @@ function App() {
       setVehicleLoading(false)
     }
   }
+
 
   function handleRegistrationChange(event) {
     setRegistration(event.target.value.toUpperCase())
