@@ -1036,7 +1036,7 @@ function App() {
         >
           <div className="panel-heading">
             <div>
-              <span className="eyebrow">DVLA VEHICLE ENQUIRY</span>
+              <span className="eyebrow">DVLA & DVSA VEHICLE ENQUIRY</span>
 
               <h2>Vehicle details</h2>
 
@@ -1052,6 +1052,11 @@ function App() {
               <div>
                 <span>MAKE</span>
                 <strong>{vehicle.make || 'Not available'}</strong>
+              </div>
+
+              <div>
+                <span>MODEL</span>
+                <strong>{motHistory?.model || 'Not available'}</strong>
               </div>
 
               <div>
