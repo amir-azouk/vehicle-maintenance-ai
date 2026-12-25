@@ -113,8 +113,7 @@ function App() {
   }, [motTests])
 
     const mileageHistory = useMemo(() => {
-    return motTests
-      .filter((test) => {
+      const validRecords = motTests.filter((test) => {
         return (
           test.odometerValue &&
           Number.isFinite(Number(test.odometerValue)) &&
@@ -122,9 +121,17 @@ function App() {
           test.completedDate
         )
       })
-      .slice()
-      .reverse()
-  }, [motTests])
+
+      // Use the unit from the newest valid MOT mileage record.
+      const latestUnit = validRecords[0]?.odometerUnit
+
+      // Only compare records using the same explicitly returned unit.
+      const consistentRecords = validRecords.filter(
+        (test) => test.odometerUnit === latestUnit
+      )
+
+      return consistentRecords.slice().reverse()
+    }, [motTests])
 
   const mileageChartPoints = useMemo(() => {
     if (mileageHistory.length < 2) return []
@@ -831,6 +838,8 @@ function App() {
                     <span>EARLIEST RECORDED MILEAGE</span>
                     <strong>
                       {mileageChartPoints[0].mileage.toLocaleString('en-GB')}
+                      {' '}
+                      {mileageHistory[0]?.odometerUnit || 'Unit unavailable'}
                     </strong>
                   </div>
 
@@ -840,6 +849,8 @@ function App() {
                       {mileageChartPoints[
                         mileageChartPoints.length - 1
                       ].mileage.toLocaleString('en-GB')}
+                      {' '}
+                      {mileageHistory[mileageHistory.length - 1]?.odometerUnit || 'Unit unavailable'}
                     </strong>
                   </div>
                 </div>
