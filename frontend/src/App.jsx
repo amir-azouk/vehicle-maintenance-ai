@@ -499,7 +499,13 @@ function App() {
               </p>
             )}
 
-            {vehicle && (
+            {vehicleLoading && (
+              <p className="inline-success" role="status">
+                Retrieving vehicle information from the DVLA...
+              </p>
+            )}
+
+            {vehicle && !vehicleLoading && (
               <p className="inline-success" role="status">
                 Vehicle successfully retrieved from the DVLA.
               </p>
