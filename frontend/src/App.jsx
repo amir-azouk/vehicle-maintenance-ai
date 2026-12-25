@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 
 const API_BASE = 'http://127.0.0.1:8000'
@@ -47,15 +47,59 @@ function App() {
   const [error, setError] = useState('')
 
   // DVLA vehicle lookup
-  const [registration, setRegistration] = useState('')
+  const [registration, setRegistration] = useState(
+    () => localStorage.getItem('motorwise-registration') || ''
+  )
   const [vehicleLoading, setVehicleLoading] = useState(false)
-  const [vehicle, setVehicle] = useState(null)
+  const [vehicle, setVehicle] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('motorwise-vehicle')) || null
+    } catch {
+      return null
+    }
+  })
   const [vehicleError, setVehicleError] = useState('')
 
   // DVSA MOT history
-  const [motHistory, setMotHistory] = useState(null)
+  const [motHistory, setMotHistory] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('motorwise-mot-history')) || null
+    } catch {
+      return null
+    }
+  })  
+  
   const [motHistoryLoading, setMotHistoryLoading] = useState(false)
   const [motHistoryError, setMotHistoryError] = useState('')
+
+  // SAVE VEHICLE INFORMATION IN THE BROWSER
+
+  useEffect(() => {
+    if (registration) {
+      localStorage.setItem('motorwise-registration', registration)
+    } else {
+      localStorage.removeItem('motorwise-registration')
+    }
+  }, [registration])
+
+  useEffect(() => {
+    if (vehicle) {
+      localStorage.setItem('motorwise-vehicle', JSON.stringify(vehicle))
+    } else {
+      localStorage.removeItem('motorwise-vehicle')
+    }
+  }, [vehicle])
+
+  useEffect(() => {
+    if (motHistory) {
+      localStorage.setItem(
+        'motorwise-mot-history',
+        JSON.stringify(motHistory)
+      )
+    } else {
+      localStorage.removeItem('motorwise-mot-history')
+    }
+  }, [motHistory])
 
   const motTests = motHistory?.motTests ?? EMPTY_MOT_TESTS
   const latestMot = motTests[0] ?? null
