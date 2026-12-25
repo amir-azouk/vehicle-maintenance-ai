@@ -555,14 +555,18 @@ function App() {
 
           <article className="summary-card">
             <span>LAST MOT</span>
-            <strong>
+              <strong>
               {latestMot?.completedDate
                 ? formatDate(latestMot.completedDate)
                 : 'Not retrieved'}
             </strong>
             <small>
-              {latestMot?.testResult ||
-                'Retrieve MOT history to view'}
+              Result: {latestMot?.testResult || 'Not available'}
+            </small>
+            <small>
+              Expiry: {latestMot?.expiryDate
+                ? formatDate(latestMot.expiryDate)
+                : 'Not available'}
             </small>
           </article>
 
