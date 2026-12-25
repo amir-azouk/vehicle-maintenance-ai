@@ -223,7 +223,6 @@ function App() {
     setVehicleLoading(true)
     setVehicle(null)
     setVehicleError('')
-    setMotHistory(null)
     setMotHistoryError('')
 
     try {
