@@ -505,9 +505,16 @@ function App() {
               </p>
             )}
 
-            {vehicle && !vehicleLoading && (
+            {vehicle && !vehicleLoading && !motHistoryError && (
               <p className="inline-success" role="status">
                 Vehicle successfully retrieved from the DVLA.
+              </p>
+            )}
+
+            {vehicle && !vehicleLoading && motHistoryError && (
+              <p className="inline-success" role="status">
+                Vehicle successfully retrieved from the DVLA. However, MOT history
+                could not be retrieved from the DVSA.
               </p>
             )}
           </div>
