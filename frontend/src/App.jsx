@@ -384,7 +384,9 @@ function App() {
             {vehicle ? (
               <>
                 <h2>
-                  {vehicle.make || 'Vehicle'}
+                  {[vehicle.make, motHistory?.model]
+                    .filter(Boolean)
+                    .join(' ') || 'Vehicle'}
                   {vehicle.yearOfManufacture
                     ? ` · ${vehicle.yearOfManufacture}`
                     : ''}
