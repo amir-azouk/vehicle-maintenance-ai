@@ -242,6 +242,8 @@ function App() {
     setVehicleLoading(true)
     setVehicle(null)
     setVehicleError('')
+    setMotHistory(null)
+    setMotHistoryRegistration('')
     setMotHistoryError('')
 
     try {
@@ -303,6 +305,9 @@ function App() {
         }
 
         setMotHistory(motData)
+        setMotHistoryRegistration(
+          confirmedRegistration.replace(/\s+/g, '').toUpperCase()
+        )
       } catch (motError) {
         setMotHistoryError(
           motError.message ||
@@ -326,6 +331,7 @@ function App() {
     setVehicle(null)
     setVehicleError('')
     setMotHistory(null)
+    setMotHistoryRegistration('')
     setMotHistoryError('')
   }
 
@@ -334,6 +340,7 @@ function App() {
     setRegistration('')
     setVehicleError('')
     setMotHistory(null)
+    setMotHistoryRegistration('')
     setMotHistoryError('')
   }
 
@@ -373,6 +380,11 @@ function App() {
       }
 
       setMotHistory(data)
+      setMotHistoryRegistration(
+        (vehicle.registrationNumber || registration)
+          .replace(/\s+/g, '')
+          .toUpperCase()
+      )
     } catch (err) {
       setMotHistoryError(
         err.message ||
