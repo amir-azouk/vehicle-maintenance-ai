@@ -552,6 +552,8 @@ def get_vehicle_mot_history(request: VehicleLookupRequest):
     Retrieve historical MOT tests and defect information
     using the DVSA MOT History API.
     """
+    global _dvsa_access_token
+    global _dvsa_token_expires_at
 
     from urllib.parse import quote
 
@@ -580,12 +582,30 @@ def get_vehicle_mot_history(request: VehicleLookupRequest):
     # Request MOT history
     # --------------------------------------------------------
 
+        # --------------------------------------------------------
+    # Request MOT history
+    # --------------------------------------------------------
+
     try:
         response = requests.get(
             endpoint,
             headers=headers,
             timeout=30,
         )
+
+        # If the access token has expired, refresh it and retry once.
+        if response.status_code == 401:
+            _dvsa_access_token = None
+            _dvsa_token_expires_at = 0
+
+            access_token = get_dvsa_access_token()
+            headers["Authorization"] = f"Bearer {access_token}"
+
+            response = requests.get(
+                endpoint,
+                headers=headers,
+                timeout=30,
+            )
 
     except requests.exceptions.Timeout as error:
         raise HTTPException(
