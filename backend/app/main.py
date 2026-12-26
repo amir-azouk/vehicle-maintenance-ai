@@ -582,10 +582,6 @@ def get_vehicle_mot_history(request: VehicleLookupRequest):
     # Request MOT history
     # --------------------------------------------------------
 
-        # --------------------------------------------------------
-    # Request MOT history
-    # --------------------------------------------------------
-
     try:
         response = requests.get(
             endpoint,
