@@ -707,6 +707,11 @@ select:focus {
   color: #b44f43;
 }
 
+.mot-result.unknown {
+  background: #f1f3f5;
+  color: #596273;
+}
+
 .mot-record-meta {
   margin-top: 14px;
   display: flex;

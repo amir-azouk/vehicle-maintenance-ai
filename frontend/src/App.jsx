@@ -36,6 +36,15 @@ function formatDate(value) {
   })
 }
 
+function getMotResultClass(result) {
+  const normalisedResult = result?.trim().toLowerCase()
+
+  if (normalisedResult === 'passed') return 'passed'
+  if (normalisedResult === 'failed') return 'failed'
+
+  return 'unknown'
+}
+
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')
 
@@ -1047,11 +1056,7 @@ function App() {
                           </div>
 
                           <span
-                            className={`mot-result ${
-                              test.testResult?.toLowerCase() === 'passed'
-                                ? 'passed'
-                                : 'failed'
-                            }`}
+                            className={`mot-result ${getMotResultClass(test.testResult)}`}
                           >
                             {test.testResult || 'Unknown'}
                           </span>
