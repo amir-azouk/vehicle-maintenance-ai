@@ -61,14 +61,18 @@ function App() {
   const [vehicleError, setVehicleError] = useState('')
 
   // DVSA MOT history
-  const [motHistory, setMotHistory] = useState(() => {
+    const [motHistory, setMotHistory] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('motorwise-mot-history')) || null
     } catch {
       return null
     }
-  })  
-  
+  })
+
+  const [motHistoryRegistration, setMotHistoryRegistration] = useState(
+    () => localStorage.getItem('motorwise-mot-history-registration') || ''
+  )
+
   const [motHistoryLoading, setMotHistoryLoading] = useState(false)
   const [motHistoryError, setMotHistoryError] = useState('')
 
@@ -90,18 +94,33 @@ function App() {
     }
   }, [vehicle])
 
-  useEffect(() => {
-    if (motHistory) {
+    useEffect(() => {
+    if (motHistory && motHistoryRegistration) {
       localStorage.setItem(
         'motorwise-mot-history',
         JSON.stringify(motHistory)
       )
+      localStorage.setItem(
+        'motorwise-mot-history-registration',
+        motHistoryRegistration
+      )
     } else {
       localStorage.removeItem('motorwise-mot-history')
+      localStorage.removeItem('motorwise-mot-history-registration')
     }
-  }, [motHistory])
+  }, [motHistory, motHistoryRegistration])
 
-  const motTests = motHistory?.motTests ?? EMPTY_MOT_TESTS
+    const normaliseRegistration = (value) =>
+    (value || '').replace(/\s+/g, '').toUpperCase()
+
+  const motHistoryMatchesVehicle =
+    normaliseRegistration(motHistoryRegistration) ===
+    normaliseRegistration(vehicle?.registrationNumber || registration)
+
+  const motTests = motHistoryMatchesVehicle
+    ? motHistory?.motTests ?? EMPTY_MOT_TESTS
+    : EMPTY_MOT_TESTS
+    
   const latestMot = motTests[0] ?? null
 
   const latestMileage = useMemo(() => {
