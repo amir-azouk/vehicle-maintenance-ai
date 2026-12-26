@@ -184,6 +184,79 @@ def test_successful_mot_history_retrieval(monkeypatch):
     assert response.json()[0]["make"] == "LAND ROVER"
     assert response.json()[0]["motTests"][0]["testResult"] == "PASSED"
 
+def test_mot_history_retries_after_unauthorised_response(monkeypatch):
+    mock_mot_history = [
+        {
+            "registration": "PX24XRB",
+            "make": "LAND ROVER",
+            "motTests": [
+                {
+                    "completedDate": "2026-01-10",
+                    "testResult": "PASSED",
+                    "odometerValue": "12000",
+                    "defects": [],
+                }
+            ],
+        }
+    ]
+
+    tokens = iter([
+        "expired-access-token",
+        "fresh-access-token",
+    ])
+
+    token_requests = []
+
+    def mock_get_token():
+        token_requests.append(True)
+        return next(tokens)
+
+    monkeypatch.setattr(
+        main,
+        "get_dvsa_access_token",
+        mock_get_token,
+    )
+
+    responses = [
+        MockDVSAResponse(401),
+        MockDVSAResponse(200, mock_mot_history),
+    ]
+
+    request_headers = []
+
+    def mock_get(url, headers, timeout):
+        request_headers.append(headers.copy())
+
+        assert "PX24XRB" in url
+        assert timeout == 30
+
+        return responses.pop(0)
+
+    monkeypatch.setattr(
+        main.requests,
+        "get",
+        mock_get,
+    )
+
+    response = client.post(
+        "/api/v1/vehicles/mot-history",
+        json={"registration": "PX24 XRB"},
+    )
+
+    assert response.status_code == 200
+
+    assert len(token_requests) == 2
+    assert len(request_headers) == 2
+
+    assert request_headers[0]["Authorization"] == (
+        "Bearer expired-access-token"
+    )
+
+    assert request_headers[1]["Authorization"] == (
+        "Bearer fresh-access-token"
+    )
+
+    assert response.json()[0]["make"] == "LAND ROVER"
 
 def test_invalid_mot_history_registration():
     response = client.post(
