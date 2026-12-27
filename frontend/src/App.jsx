@@ -414,7 +414,28 @@ setSavedVehicles((previousVehicles) => {
       ? savedVehicle.registration
       : ''
   )
+}
 
+  function handleRemoveSavedVehicle(registrationToRemove) {
+    const normalisedRegistration =
+      normaliseRegistration(registrationToRemove)
+
+    const activeRegistration = normaliseRegistration(
+      vehicle?.registrationNumber || registration
+    )
+
+    setSavedVehicles((previousVehicles) =>
+      previousVehicles.filter(
+        (savedVehicle) =>
+          savedVehicle.registration !== normalisedRegistration
+      )
+    )
+
+    // Clear the dashboard if the removed vehicle was active.
+    if (activeRegistration === normalisedRegistration) {
+      clearVehicle()
+    }
+    
   setVehicleError('')
   setMotHistoryError('')
   setPrediction(null)
@@ -602,29 +623,44 @@ setSavedVehicles((previousVehicles) => {
             </form>
 
             {savedVehicles.length > 0 && (
-             <div className="saved-vehicles">
-                  <h3>Saved vehicles</h3>
+              <div className="saved-vehicles">
+               <h3>Saved vehicles</h3>
 
-               <div className="saved-vehicles-list">
-                  {savedVehicles.map((savedVehicle) => (
-                    <button
-                      key={savedVehicle.registration}
-                     type="button"
-                     className={`saved-vehicle-button ${
-                       normaliseRegistration(registration) ===
-                        savedVehicle.registration
-                          ? 'active'
-                          : ''
-                      }`}
-                      onClick={() => handleSelectSavedVehicle(savedVehicle)}
+                <div className="saved-vehicles-list">
+                    {savedVehicles.map((savedVehicle) => (
+                  <div
+                      className="saved-vehicle-card"
+                     key={savedVehicle.registration}
+                  >
+                      <button
+                        type="button"
+                       className={`saved-vehicle-button ${
+                         normaliseRegistration(registration) ===
+                         savedVehicle.registration
+                           ? 'active'
+                           : ''
+                       }`}
+                       onClick={() => handleSelectSavedVehicle(savedVehicle)}
                      >
-                      <strong>
-                        {savedVehicle.vehicle.make || 'Vehicle'}
-                     </strong>
+                       <strong>
+                          {savedVehicle.vehicle.make || 'Vehicle'}
+                       </strong>
 
-                     <span>{savedVehicle.registration}</span>
-                   </button>
-                  ))}
+                        <span>{savedVehicle.registration}</span>
+                     </button>
+
+                     <button
+                       type="button"
+                       className="remove-saved-vehicle"
+                       onClick={() =>
+                          handleRemoveSavedVehicle(savedVehicle.registration)
+                        }
+                       aria-label={`Remove ${savedVehicle.registration}`}
+                      >
+                       Remove
+                      </button>
+                    </div>
+                 ))}
                </div>
              </div>
             )}
