@@ -474,7 +474,7 @@ function App() {
             {vehicle ? (
               <>
                 <h2>
-                  {[vehicle.make, motHistory?.model]
+                  {[vehicle.make, (motHistoryMatchesVehicle ? motHistory?.model : null)]
                     .filter(Boolean)
                     .join(' ') || 'Vehicle'}
                   {vehicle.yearOfManufacture
@@ -1163,7 +1163,7 @@ function App() {
 
               <div>
                 <span>MODEL</span>
-                <strong>{motHistory?.model || 'Not available'}</strong>
+                <strong>{(motHistoryMatchesVehicle ? motHistory?.model : null) || 'Not available'}</strong>
               </div>
 
               <div>
