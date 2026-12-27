@@ -404,6 +404,23 @@ setSavedVehicles((previousVehicles) => {
     setMotHistoryRegistration('')
     setMotHistoryError('')
   }
+  function handleSelectSavedVehicle(savedVehicle) {
+  setRegistration(savedVehicle.registration)
+  setVehicle(savedVehicle.vehicle)
+  setMotHistory(savedVehicle.motHistory || null)
+
+  setMotHistoryRegistration(
+    savedVehicle.motHistory
+      ? savedVehicle.registration
+      : ''
+  )
+
+  setVehicleError('')
+  setMotHistoryError('')
+  setPrediction(null)
+  setError('')
+  setActivePage('Dashboard')
+}
 
   // DVSA MOT HISTORY LOOKUP
 
@@ -583,6 +600,34 @@ setSavedVehicles((previousVehicles) => {
                 </button>
               )}
             </form>
+
+            {savedVehicles.length > 0 && (
+             <div className="saved-vehicles">
+                  <h3>Saved vehicles</h3>
+
+               <div className="saved-vehicles-list">
+                  {savedVehicles.map((savedVehicle) => (
+                    <button
+                      key={savedVehicle.registration}
+                     type="button"
+                     className={`saved-vehicle-button ${
+                       normaliseRegistration(registration) ===
+                        savedVehicle.registration
+                          ? 'active'
+                          : ''
+                      }`}
+                      onClick={() => handleSelectSavedVehicle(savedVehicle)}
+                     >
+                      <strong>
+                        {savedVehicle.vehicle.make || 'Vehicle'}
+                     </strong>
+
+                     <span>{savedVehicle.registration}</span>
+                   </button>
+                  ))}
+               </div>
+             </div>
+            )}
 
             {vehicleError && (
               <p className="inline-error" role="alert">
