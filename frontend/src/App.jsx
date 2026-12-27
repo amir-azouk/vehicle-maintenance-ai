@@ -67,6 +67,15 @@ function App() {
       return null
     }
   })
+  const [savedVehicles, setSavedVehicles] = useState(() => {
+  try {
+    return JSON.parse(
+      localStorage.getItem('motorwise-saved-vehicles')
+    ) || []
+  } catch {
+    return []
+  }
+})
   const [vehicleError, setVehicleError] = useState('')
 
   // DVSA MOT history
@@ -86,6 +95,13 @@ function App() {
   const [motHistoryError, setMotHistoryError] = useState('')
 
   // SAVE VEHICLE INFORMATION IN THE BROWSER
+
+  useEffect(() => {
+  localStorage.setItem(
+    'motorwise-saved-vehicles',
+    JSON.stringify(savedVehicles)
+  )
+}, [savedVehicles])
 
   useEffect(() => {
     if (registration) {
@@ -286,6 +302,32 @@ function App() {
 
       setRegistration(confirmedRegistration)
 
+      const normalisedRegistration = confirmedRegistration
+  .replace(/\s+/g, '')
+  .toUpperCase()
+
+setSavedVehicles((previousVehicles) => {
+  const existingVehicle = previousVehicles.find(
+    (savedVehicle) =>
+      savedVehicle.registration === normalisedRegistration
+  )
+
+  const updatedVehicle = {
+    registration: normalisedRegistration,
+    vehicle: data,
+    motHistory: existingVehicle?.motHistory || null,
+    savedAt: existingVehicle?.savedAt || new Date().toISOString(),
+  }
+
+  return [
+    ...previousVehicles.filter(
+      (savedVehicle) =>
+        savedVehicle.registration !== normalisedRegistration
+    ),
+    updatedVehicle,
+  ]
+})
+
       // STEP 2: Automatically retrieve MOT history from DVSA
       setMotHistoryLoading(true)
 
@@ -316,6 +358,16 @@ function App() {
         setMotHistory(motData)
         setMotHistoryRegistration(
           confirmedRegistration.replace(/\s+/g, '').toUpperCase()
+        )
+        setSavedVehicles((previousVehicles) =>
+          previousVehicles.map((savedVehicle) =>
+            savedVehicle.registration === normalisedRegistration
+              ? {
+                  ...savedVehicle,
+                 motHistory: motData,
+                }
+              : savedVehicle
+          )
         )
       } catch (motError) {
         setMotHistoryError(
