@@ -1063,3 +1063,24 @@ select:focus {
   border-color: #2563eb;
   background: #eff6ff;
 }
+
+.saved-vehicle-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.remove-saved-vehicle {
+  align-self: flex-start;
+  padding: 5px 0;
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.remove-saved-vehicle:hover {
+  text-decoration: underline;
+}
