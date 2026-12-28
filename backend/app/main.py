@@ -599,6 +599,57 @@ def predict_mot_defect(request: DefectPredictionRequest):
         ),
     )
 
+# ============================================================
+# DRIVER SYMPTOM ANALYSIS ENDPOINT
+# ============================================================
+
+@app.post("/api/v1/symptoms/analyse")
+def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
+    """
+    Analyse driver-reported symptoms using baseline
+    keyword matching rules.
+    """
+
+    matches = match_vehicle_symptoms(
+        description=request.description,
+        timing=request.timing,
+        severity=request.severity,
+    )
+
+    if not matches:
+        return {
+            "description": request.description,
+            "timing": request.timing,
+            "severity": request.severity,
+            "vehicle": request.vehicle,
+            "matches": [],
+            "message": (
+                "No matching fault categories were identified. "
+                "Try providing more detail about the symptoms."
+            ),
+            "disclaimer": (
+                "These results are preliminary rule-based matches, "
+                "not confirmed mechanical diagnoses. They should "
+                "not replace professional vehicle inspection."
+            ),
+        }
+
+    return {
+        "description": request.description,
+        "timing": request.timing,
+        "severity": request.severity,
+        "vehicle": request.vehicle,
+        "matches": matches,
+        "message": (
+            "Potential fault categories were identified "
+            "based on matching symptom keywords."
+        ),
+        "disclaimer": (
+            "These results are preliminary rule-based matches, "
+            "not confirmed mechanical diagnoses. They should "
+            "not replace professional vehicle inspection."
+        ),
+    }
 
 # ============================================================
 # DVLA VEHICLE LOOKUP ENDPOINT
