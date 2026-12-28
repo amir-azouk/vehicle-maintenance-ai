@@ -17,6 +17,7 @@ const components = [
 const navigation = [
   ['Dashboard', 'dashboard'],
   ['Fault analysis', 'fault-analysis'],
+  ['Symptom analysis', 'symptom-analysis'],
   ['My vehicles', 'my-vehicles'],
   ['MOT history', 'mot-history'],
   ['Maintenance', 'maintenance'],
@@ -54,6 +55,14 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [prediction, setPrediction] = useState(null)
   const [error, setError] = useState('')
+
+    // DRIVER-REPORTED SYMPTOM ANALYSIS
+  const [symptomDescription, setSymptomDescription] = useState('')
+  const [symptomTiming, setSymptomTiming] = useState('')
+  const [symptomSeverity, setSymptomSeverity] = useState('Moderate')
+  const [symptomLoading, setSymptomLoading] = useState(false)
+  const [symptomPrediction, setSymptomPrediction] = useState(null)
+  const [symptomError, setSymptomError] = useState('')
 
   // DVLA vehicle lookup
   const [registration, setRegistration] = useState(
@@ -253,6 +262,58 @@ function App() {
     setPrediction(null)
     setError('')
   }
+
+    async function handleSymptomSubmit(event) {
+    event.preventDefault()
+
+    setSymptomLoading(true)
+    setSymptomPrediction(null)
+    setSymptomError('')
+
+    try {
+      const response = await fetch(
+        `${API_BASE}/api/v1/symptoms/analyse`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            description: symptomDescription,
+            timing: symptomTiming,
+            severity: symptomSeverity,
+            vehicle: vehicle
+              ? {
+                  make: vehicle.make,
+                  registration: vehicle.registrationNumber || registration,
+                  year: vehicle.yearOfManufacture,
+                  fuel_type: vehicle.fuelType,
+                  engine_capacity: vehicle.engineCapacity,
+                }
+              : null,
+          }),
+        }
+      )
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.detail || 'Unable to analyse these symptoms.'
+        )
+      }
+
+      setSymptomPrediction(data)
+    } catch (err) {
+      setSymptomError(
+        err.message || 'Unable to connect to the symptom analysis service.'
+      )
+    } finally {
+      setSymptomLoading(false)
+    }
+  }
+
+  
 
   // DVLA VEHICLE LOOKUP
 
@@ -956,6 +1017,152 @@ setSavedVehicles((previousVehicles) => {
                 <p className="prediction-disclaimer">
                   {prediction.disclaimer}
                 </p>
+              </div>
+            )}
+          </article>
+
+                    {/* DRIVER SYMPTOM ANALYSIS */}
+
+          <article
+            className="panel symptom-panel"
+            id="symptom-analysis"
+          >
+            <div className="panel-heading">
+              <div>
+                <span className="eyebrow">
+                  DRIVER-REPORTED SYMPTOMS
+                </span>
+
+                <h2>Symptom analysis</h2>
+
+                <p>
+                  Describe an issue with your vehicle to explore
+                  possible fault categories.
+                </p>
+              </div>
+
+              <span className="panel-number">02</span>
+            </div>
+
+            <form onSubmit={handleSymptomSubmit}>
+              <div className="form-field">
+                <label htmlFor="symptom-description">
+                  DESCRIBE THE SYMPTOM
+                </label>
+
+                <textarea
+                  id="symptom-description"
+                  value={symptomDescription}
+                  onChange={(event) => {
+                    setSymptomDescription(event.target.value)
+                    setSymptomPrediction(null)
+                    setSymptomError('')
+                  }}
+                  placeholder="e.g. I hear a grinding noise when braking..."
+                  maxLength={1000}
+                  required
+                />
+
+                <div className="field-meta">
+                  <span>
+                    Include any noises, vibrations or changes in performance.
+                  </span>
+
+                  <span>{symptomDescription.length}/1000</span>
+                </div>
+              </div>
+
+              <div className="form-field component-select">
+                <label htmlFor="symptom-timing">
+                  WHEN DOES IT HAPPEN?
+                </label>
+
+                <select
+                  id="symptom-timing"
+                  value={symptomTiming}
+                  onChange={(event) => {
+                    setSymptomTiming(event.target.value)
+                    setSymptomPrediction(null)
+                    setSymptomError('')
+                  }}
+                  required
+                >
+                  <option value="">Select when it happens</option>
+                  <option value="Starting the vehicle">Starting the vehicle</option>
+                  <option value="Idling">While idling</option>
+                  <option value="Accelerating">When accelerating</option>
+                  <option value="Braking">When braking</option>
+                  <option value="Turning">When turning</option>
+                  <option value="Driving at speed">When driving at speed</option>
+                  <option value="All the time">All the time</option>
+                  <option value="Other or intermittent">Other or intermittent</option>
+                </select>
+              </div>
+
+              <div className="form-field component-select">
+                <label htmlFor="symptom-severity">
+                  HOW SEVERE IS THE ISSUE?
+                </label>
+
+                <select
+                  id="symptom-severity"
+                  value={symptomSeverity}
+                  onChange={(event) => {
+                    setSymptomSeverity(event.target.value)
+                    setSymptomPrediction(null)
+                    setSymptomError('')
+                  }}
+                >
+                  <option value="Mild">Mild</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Severe">Severe</option>
+                </select>
+              </div>
+
+              {vehicle && (
+                <p className="field-meta">
+                  Vehicle context: {vehicle.make || 'Unknown make'} ·{' '}
+                  {vehicle.registrationNumber || registration}
+                </p>
+              )}
+
+              {!vehicle && (
+                <p className="field-meta">
+                  Add your vehicle registration above to include vehicle context.
+                </p>
+              )}
+
+              <div className="form-actions">
+                <p>
+                  ⓘ Results will be potential fault categories, not confirmed diagnoses.
+                </p>
+
+                <button
+                  className="primary-button"
+                  type="submit"
+                  disabled={symptomLoading}
+                >
+                  {symptomLoading ? 'Analysing...' : 'Analyse symptoms'}
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+
+            {symptomError && (
+              <div className="error-box" role="alert">
+                <strong>Analysis unsuccessful</strong>
+                <span>{symptomError}</span>
+              </div>
+            )}
+
+            {symptomPrediction && (
+              <div className="prediction-results">
+                <div className="result-heading">
+                  <h3>Symptom analysis results</h3>
+                  <span className="result-pill">RESULT AVAILABLE</span>
+                </div>
+
+                <pre>{JSON.stringify(symptomPrediction, null, 2)}</pre>
               </div>
             )}
           </article>
