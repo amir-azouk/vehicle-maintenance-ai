@@ -143,6 +143,39 @@ class DefectPredictionRequest(BaseModel):
 
         return value
 
+class SymptomAnalysisRequest(BaseModel):
+    description: str = Field(
+        ...,
+        min_length=1,
+        max_length=1000,
+        description="Driver-reported vehicle symptoms.",
+    )
+
+    timing: str = Field(
+        ...,
+        min_length=1,
+        description="When the symptom occurs.",
+    )
+
+    severity: Literal["Mild", "Moderate", "Severe"] = Field(
+        ...,
+        description="Driver-reported symptom severity.",
+    )
+
+    vehicle: dict | None = Field(
+        default=None,
+        description="Optional vehicle information from DVLA lookup.",
+    )
+
+    @field_validator("description", "timing")
+    @classmethod
+    def validate_text_fields(cls, value: str) -> str:
+        value = value.strip()
+
+        if not value:
+            raise ValueError("This field cannot be empty.")
+
+        return value
 
 class FaultPrediction(BaseModel):
     fault_family: str
