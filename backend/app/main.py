@@ -292,7 +292,41 @@ SYMPTOM_FAULT_RULES = {
     ],
 }
 
+def match_vehicle_symptoms(
+    description: str,
+    timing: str,
+    severity: str,
+) -> list[dict]:
+    """
+    Match driver-reported symptoms against baseline
+    keyword rules and return ranked candidate fault categories.
+    """
 
+    text = f"{description} {timing}".lower()
+
+    matches = []
+
+    for fault_category, keywords in SYMPTOM_FAULT_RULES.items():
+        matched_keywords = [
+            keyword
+            for keyword in keywords
+            if keyword in text
+        ]
+
+        if matched_keywords:
+            matches.append({
+                "fault_category": fault_category,
+                "matched_keywords": matched_keywords,
+                "match_count": len(matched_keywords),
+            })
+
+    # Rank categories by the number of matched keywords.
+    matches.sort(
+        key=lambda item: item["match_count"],
+        reverse=True,
+    )
+
+    return matches
 
 # ============================================================
 # MODEL LOADING
