@@ -435,7 +435,7 @@ setSavedVehicles((previousVehicles) => {
     if (activeRegistration === normalisedRegistration) {
       clearVehicle()
     }
-    
+
   setVehicleError('')
   setMotHistoryError('')
   setPrediction(null)
@@ -449,7 +449,6 @@ setSavedVehicles((previousVehicles) => {
     if (!vehicle) return
 
     setMotHistoryLoading(true)
-    setMotHistory(null)
     setMotHistoryError('')
 
     try {
@@ -484,6 +483,17 @@ setSavedVehicles((previousVehicles) => {
           .replace(/\s+/g, '')
           .toUpperCase()
       )
+
+      setSavedVehicles((previousVehicles) =>
+        previousVehicles.map((savedVehicle) =>
+         savedVehicle.registration === normalisedRegistration
+           ? {
+               ...savedVehicle,
+                motHistory: data,
+             }
+            : savedVehicle
+        )
+      )
     } catch (err) {
       setMotHistoryError(
         err.message ||
@@ -493,6 +503,11 @@ setSavedVehicles((previousVehicles) => {
       setMotHistoryLoading(false)
     }
   }
+
+  const normalisedRegistration = normaliseRegistration(
+  vehicle.registrationNumber || registration
+)
+
 
   const motStatus = vehicle?.motStatus || 'Not retrieved'
 
