@@ -195,6 +195,104 @@ class DefectPredictionResponse(BaseModel):
 
     disclaimer: str
 
+# ============================================================
+# BASELINE DRIVER SYMPTOM MATCHING RULES
+# ============================================================
+
+SYMPTOM_FAULT_RULES = {
+    "Braking system": [
+        "grinding when braking",
+        "squeaking when braking",
+        "brake noise",
+        "brake pedal",
+        "brakes feel soft",
+        "brakes feel spongy",
+        "braking vibration",
+        "car takes longer to stop",
+        "brake fluid",
+        "brake warning light",
+    ],
+
+    "Engine": [
+        "engine knocking",
+        "engine misfire",
+        "engine shaking",
+        "loss of power",
+        "rough idling",
+        "engine warning light",
+        "engine overheating",
+        "difficulty starting",
+        "engine stalling",
+    ],
+
+    "Electrical system": [
+        "battery warning light",
+        "electrical fault",
+        "lights flickering",
+        "dashboard lights",
+        "alternator",
+        "battery keeps dying",
+        "electrical components",
+    ],
+
+    "Suspension": [
+        "bumpy ride",
+        "knocking over bumps",
+        "suspension noise",
+        "car bouncing",
+        "uneven ride",
+        "vehicle leaning",
+        "clunking noise",
+    ],
+
+    "Steering": [
+        "steering wheel vibration",
+        "steering feels heavy",
+        "steering pulling",
+        "difficulty steering",
+        "loose steering",
+        "steering wheel shaking",
+    ],
+
+    "Tyres and wheels": [
+        "tyre pressure",
+        "tire pressure",
+        "uneven tyre wear",
+        "uneven tire wear",
+        "flat tyre",
+        "flat tire",
+        "wheel vibration",
+        "wheel balancing",
+    ],
+
+    "Cooling system": [
+        "coolant leak",
+        "coolant warning",
+        "temperature warning",
+        "engine temperature",
+        "radiator leak",
+        "overheating",
+    ],
+
+    "Exhaust system": [
+        "exhaust noise",
+        "smoke from exhaust",
+        "exhaust fumes",
+        "exhaust leak",
+        "burning smell",
+    ],
+
+    "Transmission": [
+        "difficulty changing gears",
+        "gear slipping",
+        "gearbox noise",
+        "transmission noise",
+        "clutch slipping",
+        "clutch pedal",
+    ],
+}
+
+
 
 # ============================================================
 # MODEL LOADING
