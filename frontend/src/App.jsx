@@ -414,6 +414,12 @@ setSavedVehicles((previousVehicles) => {
       ? savedVehicle.registration
       : ''
   )
+  setVehicleError('')
+  setMotHistoryError('')
+  setPrediction(null)
+  setError('')
+  setActivePage('Dashboard')
+
 }
 
   function handleRemoveSavedVehicle(registrationToRemove) {
@@ -436,11 +442,7 @@ setSavedVehicles((previousVehicles) => {
       clearVehicle()
     }
 
-  setVehicleError('')
-  setMotHistoryError('')
-  setPrediction(null)
-  setError('')
-  setActivePage('Dashboard')
+
 }
 
   // DVSA MOT HISTORY LOOKUP
