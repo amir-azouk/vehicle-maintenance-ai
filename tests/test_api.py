@@ -215,6 +215,27 @@ def test_symptom_analysis_rejects_empty_description():
 
     assert response.status_code == 422
 
+def test_symptom_analysis_recognises_alternative_phrasing():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "My car struggles to start in the morning",
+            "timing": "When the engine is cold",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    categories = [
+        match["fault_category"]
+        for match in data["matches"]
+    ]
+
+    assert "Engine" in categories
+
 
 def test_symptom_analysis_rejects_empty_timing():
     response = client.post(
