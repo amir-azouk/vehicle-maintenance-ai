@@ -127,7 +127,9 @@ def test_missing_model_returns_service_unavailable(monkeypatch):
     assert response.status_code == 503
     assert response.json()["detail"] == "Test model not found."
 
-    # ============================================================
+
+
+# ============================================================
 # DVSA MOT HISTORY TESTS
 # ============================================================
 
