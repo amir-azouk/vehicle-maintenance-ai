@@ -320,6 +320,105 @@ def test_symptom_analysis_rejects_invalid_severity():
 
     assert response.status_code == 422
 
+def test_symptom_analysis_recognises_electrical_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "My battery keeps losing charge overnight",
+            "timing": "After the car has been parked",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Electrical system" in categories
+
+
+def test_symptom_analysis_recognises_tyre_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The tyres are wearing unevenly",
+            "timing": "During normal driving",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Tyres and wheels" in categories
+
+
+def test_symptom_analysis_recognises_cooling_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The temperature gauge keeps climbing",
+            "timing": "After driving for a while",
+            "severity": "Severe",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Cooling system" in categories
+
+
+def test_symptom_analysis_recognises_exhaust_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "There is a strong smell of fumes inside the car",
+            "timing": "While driving",
+            "severity": "Severe",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Exhaust system" in categories
+
+
+def test_symptom_analysis_recognises_transmission_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The gearbox slips out of gear",
+            "timing": "When accelerating",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Transmission" in categories
+
 # ============================================================
 # DVSA MOT HISTORY TESTS
 # ============================================================
