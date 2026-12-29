@@ -168,6 +168,22 @@ def test_successful_symptom_analysis():
 
     assert data["disclaimer"]
 
+def test_symptom_analysis_ignores_negated_symptoms():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "There is no engine knocking",
+            "timing": "While driving",
+            "severity": "Mild",
+        },
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["matches"] == []
+
 
 def test_symptom_analysis_with_no_matches():
     response = client.post(

@@ -306,12 +306,43 @@ def match_vehicle_symptoms(
 
     matches = []
 
+    negation_terms = [
+        "no",
+        "not",
+        "never",
+        "without",
+        "doesn't",
+        "does not",
+        "isn't",
+        "is not",
+        "haven't",
+        "have not",
+    ]
+
     for fault_category, keywords in SYMPTOM_FAULT_RULES.items():
-        matched_keywords = [
-            keyword
-            for keyword in keywords
-            if keyword in text
-        ]
+        matched_keywords = []
+
+        for keyword in keywords:
+            keyword_position = text.find(keyword)
+
+            if keyword_position == -1:
+                continue
+
+            # Extract the text immediately before the keyword.
+            preceding_text = text[:keyword_position]
+
+            # Limit negation checking to the current symptom phrase.
+            preceding_text = preceding_text.rsplit(" and ", 1)[-1]
+
+            preceding_words = preceding_text.split()[-3:]
+
+            if any(
+                negation in preceding_words
+                for negation in negation_terms
+            ):
+                continue
+
+            matched_keywords.append(keyword)
 
         if matched_keywords:
             matches.append({
