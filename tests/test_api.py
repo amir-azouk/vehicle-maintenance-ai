@@ -127,7 +127,103 @@ def test_missing_model_returns_service_unavailable(monkeypatch):
     assert response.status_code == 503
     assert response.json()["detail"] == "Test model not found."
 
+# ============================================================
+# DRIVER SYMPTOM ANALYSIS TESTS
+# ============================================================
 
+def test_successful_symptom_analysis():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "Engine knocking and brake warning light",
+            "timing": "While driving",
+            "severity": "Moderate",
+            "vehicle": {
+                "make": "Ford",
+                "registration": "AB12CDE",
+                "year": 2018,
+            },
+        },
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["description"] == "Engine knocking and brake warning light"
+    assert data["timing"] == "While driving"
+    assert data["severity"] == "Moderate"
+
+    assert data["vehicle"]["make"] == "Ford"
+
+    assert len(data["matches"]) == 2
+
+    categories = [
+        match["fault_category"]
+        for match in data["matches"]
+    ]
+
+    assert "Engine" in categories
+    assert "Braking system" in categories
+
+    assert data["disclaimer"]
+
+
+def test_symptom_analysis_with_no_matches():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The car feels unusual",
+            "timing": "All the time",
+            "severity": "Mild",
+        },
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["matches"] == []
+    assert "No matching fault categories" in data["message"]
+
+
+def test_symptom_analysis_rejects_empty_description():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "",
+            "timing": "While driving",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 422
+
+
+def test_symptom_analysis_rejects_empty_timing():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "Engine knocking",
+            "timing": "   ",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 422
+
+
+def test_symptom_analysis_rejects_invalid_severity():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "Engine knocking",
+            "timing": "While driving",
+            "severity": "Very severe",
+        },
+    )
+
+    assert response.status_code == 422
 
 # ============================================================
 # DVSA MOT HISTORY TESTS
