@@ -236,6 +236,64 @@ def test_symptom_analysis_recognises_alternative_phrasing():
 
     assert "Engine" in categories
 
+def test_symptom_analysis_recognises_braking_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The car takes longer to stop than usual",
+            "timing": "When pressing the brake pedal",
+            "severity": "Severe",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Braking system" in categories
+
+
+def test_symptom_analysis_recognises_steering_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The steering wheel feels stiff and hard to turn",
+            "timing": "At low speeds",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Steering" in categories
+
+
+def test_symptom_analysis_recognises_suspension_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "There is a loud clunking sound when going over bumps",
+            "timing": "On uneven roads",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 200
+
+    categories = [
+        match["fault_category"]
+        for match in response.json()["matches"]
+    ]
+
+    assert "Suspension" in categories
 
 def test_symptom_analysis_rejects_empty_timing():
     response = client.post(
