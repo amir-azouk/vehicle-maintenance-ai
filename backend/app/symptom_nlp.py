@@ -160,21 +160,69 @@ def load_fault_category_embeddings():
 # SYMPTOM ASSERTION AND NEGATION HANDLING
 # ============================================================
 
-NEGATION_PATTERN = re.compile(
+
+NEGATED_SYMPTOM_PATTERN = re.compile(
     r"\b(?:"
-    r"no|not|never|without|"
-    r"doesn't|doesnt|does not|"
-    r"isn't|isnt|is not|"
-    r"aren't|arent|are not|"
-    r"wasn't|wasnt|was not|"
-    r"weren't|werent|were not|"
-    r"haven't|havent|have not|"
-    r"hasn't|hasnt|has not|"
-    r"don't|dont|do not|"
-    r"didn't|didnt|did not"
+    r"no|"
+    r"not|"
+    r"never|"
+    r"without|"
+    r"doesn't|"
+    r"doesnt|"
+    r"isn't|"
+    r"isnt|"
+    r"aren't|"
+    r"arent|"
+    r"wasn't|"
+    r"wasnt|"
+    r"weren't|"
+    r"werent|"
+    r"haven't|"
+    r"havent|"
+    r"hasn't|"
+    r"hasnt|"
+    r"don't|"
+    r"dont|"
+    r"didn't|"
+    r"didnt"
     r")\b",
     re.IGNORECASE,
 )
+
+
+NEGATIVE_ACTION_FAULT_PATTERN = re.compile(
+    r"\b(?:"
+    r"doesn't start|"
+    r"doesnt start|"
+    r"does not start|"
+    r"won't start|"
+    r"will not start|"
+    r"cannot start|"
+    r"can't start|"
+    r"cant start|"
+    r"fails to start|"
+    r"refuses to start|"
+    r"doesn't accelerate|"
+    r"doesnt accelerate|"
+    r"does not accelerate|"
+    r"won't accelerate|"
+    r"will not accelerate|"
+    r"cannot accelerate|"
+    r"can't accelerate|"
+    r"cant accelerate|"
+    r"fails to accelerate|"
+    r"doesn't respond|"
+    r"doesnt respond|"
+    r"does not respond|"
+    r"won't respond|"
+    r"will not respond|"
+    r"cannot respond|"
+    r"can't respond|"
+    r"cant respond"
+    r")\b",
+    re.IGNORECASE,
+)
+
 
 NORMAL_CONDITION_PATTERN = re.compile(
     r"\b(?:"
@@ -197,6 +245,7 @@ NORMAL_CONDITION_PATTERN = re.compile(
 )
 
 
+
 def extract_asserted_symptom_clauses(
     description: str,
 ) -> list[str]:
@@ -205,10 +254,10 @@ def extract_asserted_symptom_clauses(
     clauses that explicitly negate a symptom or describe
     a normal vehicle condition.
 
-    This is a conservative first-pass text-processing layer.
+    Negative actions that indicate operational faults are
+    retained for semantic analysis.
     """
 
-    # Separate clauses around contrast words and punctuation.
     clauses = re.split(
         r"\b(?:but|however|although|whereas)\b|[,;.!?]",
         description,
@@ -224,13 +273,16 @@ def extract_asserted_symptom_clauses(
         if not clause:
             continue
 
-        # Ignore explicit statements that the vehicle or
-        # a component is operating normally.
         if NORMAL_CONDITION_PATTERN.search(clause):
             continue
 
-        # Ignore clauses containing explicit negation.
-        if NEGATION_PATTERN.search(clause):
+        # Retain negative actions that describe faults.
+        if NEGATIVE_ACTION_FAULT_PATTERN.search(clause):
+            asserted_clauses.append(clause)
+            continue
+
+        # Exclude clauses that explicitly negate symptoms.
+        if NEGATED_SYMPTOM_PATTERN.search(clause):
             continue
 
         asserted_clauses.append(clause)
