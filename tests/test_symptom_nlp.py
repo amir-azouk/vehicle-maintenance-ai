@@ -140,3 +140,51 @@ def test_semantic_matching_returns_expected_category(
     assert matches[0]["matching_method"] == "semantic_similarity"
     assert matches[0]["matched_reference"]
     assert matches[0]["matched_symptom"]
+
+@pytest.mark.parametrize(
+    "description",
+    [
+        "There is no engine knocking",
+        "The engine is not making unusual noises",
+        "The brakes do not feel soft",
+        "The steering is not stiff",
+        "Everything seems normal today",
+    ],
+)
+def test_semantic_matching_ignores_negated_symptoms(description):
+    matches = match_vehicle_symptoms_semantically(
+        description=description,
+        timing="While driving",
+    )
+
+    assert matches == []
+
+def test_semantic_matching_uses_only_asserted_symptoms():
+    matches = match_vehicle_symptoms_semantically(
+        description=(
+            "The brakes are fine but "
+            "the engine is making a rattling noise"
+        ),
+        timing="While driving",
+    )
+
+    assert matches
+    assert matches[0]["fault_category"] == "Engine"
+    assert matches[0]["matched_symptom"] == "the engine is making a rattling noise"
+
+def test_semantic_matching_identifies_multiple_symptoms():
+    matches = match_vehicle_symptoms_semantically(
+        description=(
+            "The engine is making a rattling noise "
+            "and the tyres keep losing pressure"
+        ),
+        timing="While driving",
+    )
+
+    categories = [
+        match["fault_category"]
+        for match in matches
+    ]
+
+    assert "Engine" in categories
+    assert "Tyres and wheels" in categories
