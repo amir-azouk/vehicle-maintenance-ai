@@ -568,7 +568,7 @@ setSavedVehicles((previousVehicles) => {
   }
 
   const normalisedRegistration = normaliseRegistration(
-  vehicle.registrationNumber || registration
+  vehicle?.registrationNumber || registration
 )
 
 
@@ -1162,7 +1162,69 @@ setSavedVehicles((previousVehicles) => {
                   <span className="result-pill">RESULT AVAILABLE</span>
                 </div>
 
-                <pre>{JSON.stringify(symptomPrediction, null, 2)}</pre>
+                {/* URGENCY GUIDANCE */}
+                <div className="symptom-urgency">
+                  <h4>Recommended next steps</h4>
+                  <p>{symptomPrediction.urgency_guidance}</p>
+                </div>
+
+                {/* POTENTIAL FAULT CATEGORIES */}
+                <div className="symptom-matches">
+                  <h4>Potential fault categories</h4>
+
+                  {symptomPrediction.matches?.length > 0 ? (
+                    symptomPrediction.matches.map((match, index) => (
+                      <div
+                        className="symptom-match-card"
+                        key={match.fault_category}
+                      >
+                        <div className="symptom-match-heading">
+                          <strong>
+                            {index + 1}. {match.fault_category}
+                          </strong>
+
+                          <span>
+                            {match.match_count} matched phrase
+                            {match.match_count !== 1 ? 's' : ''}
+                          </span>
+                        </div>
+
+                        <div className="symptom-keywords">
+                          <span>Matched phrases:</span>
+
+                          <ul>
+                            {match.matched_keywords.map((keyword) => (
+                              <li key={keyword}>{keyword}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <p>
+                      No matching fault categories were identified.
+                      Consider providing a more detailed description.
+                    </p>
+                  )}
+                </div>
+
+                {/* VEHICLE CONTEXT */}
+                {symptomPrediction.vehicle && (
+                  <div className="symptom-vehicle-context">
+                    <h4>Vehicle context used</h4>
+
+                    <p>
+                      {symptomPrediction.vehicle.make || 'Unknown make'}
+                      {' · '}
+                      {symptomPrediction.vehicle.registration || 'Registration unavailable'}
+                    </p>
+                  </div>
+                )}
+
+                {/* DISCLAIMER */}
+                <p className="prediction-disclaimer">
+                  {symptomPrediction.disclaimer}
+                </p>
               </div>
             )}
           </article>
