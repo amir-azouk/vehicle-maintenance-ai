@@ -730,11 +730,35 @@ def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
         severity=request.severity,
     )
 
+    # --------------------------------------------------------
+    # Generate severity-based urgency guidance
+    # --------------------------------------------------------
+
+    if request.severity == "Severe":
+        urgency_guidance = (
+            "Urgent: Stop driving when it is safe to do so "
+            "and arrange an urgent professional vehicle inspection. "
+            "If the vehicle may be unsafe, do not continue driving."
+        )
+
+    elif request.severity == "Moderate":
+        urgency_guidance = (
+            "Arrange a professional vehicle inspection soon. "
+            "Avoid unnecessary journeys if the symptoms worsen."
+        )
+
+    else:
+        urgency_guidance = (
+            "Monitor the symptoms and arrange a routine "
+            "vehicle inspection if they persist or worsen."
+        )
+
     if not matches:
         return {
             "description": request.description,
             "timing": request.timing,
             "severity": request.severity,
+            "urgency_guidance": urgency_guidance,
             "vehicle": request.vehicle,
             "matches": [],
             "message": (
@@ -752,6 +776,7 @@ def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
         "description": request.description,
         "timing": request.timing,
         "severity": request.severity,
+        "urgency_guidance": urgency_guidance,
         "vehicle": request.vehicle,
         "matches": matches,
         "message": (

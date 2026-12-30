@@ -419,6 +419,24 @@ def test_symptom_analysis_recognises_transmission_phrases():
 
     assert "Transmission" in categories
 
+def test_severe_symptoms_return_urgent_guidance():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The brakes feel very soft",
+            "timing": "While driving",
+            "severity": "Severe",
+        },
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["severity"] == "Severe"
+    assert data["urgency_guidance"]
+    assert "urgent" in data["urgency_guidance"].lower()
+
 # ============================================================
 # DVSA MOT HISTORY TESTS
 # ============================================================
