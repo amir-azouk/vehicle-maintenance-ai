@@ -206,6 +206,7 @@ SYMPTOM_FAULT_RULES = {
         "brake noise",
         "brake pedal",
         "brakes feel soft",
+        "brakes feel very soft",
         "brakes feel spongy",
         "braking vibration",
         "car takes longer to stop",

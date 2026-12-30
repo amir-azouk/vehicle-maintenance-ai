@@ -255,6 +255,29 @@ def test_symptom_analysis_recognises_braking_phrases():
 
     assert "Braking system" in categories
 
+def test_symptom_analysis_recognises_intensified_braking_phrases():
+    response = client.post(
+        "/api/v1/symptoms/analyse",
+        json={
+            "description": "The brakes feel very soft",
+            "timing": "When braking",
+            "severity": "Moderate",
+        },
+    )
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert len(data["matches"]) > 0
+
+    categories = [
+        match["fault_category"]
+        for match in data["matches"]
+    ]
+
+    assert "Braking system" in categories
+
 
 def test_symptom_analysis_recognises_steering_phrases():
     response = client.post(
