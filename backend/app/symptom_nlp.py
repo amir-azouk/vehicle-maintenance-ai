@@ -1,6 +1,7 @@
 
 from functools import lru_cache
 
+import re
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
@@ -156,27 +157,113 @@ def load_fault_category_embeddings():
 
 
 # ============================================================
+# SYMPTOM ASSERTION AND NEGATION HANDLING
+# ============================================================
+
+NEGATION_PATTERN = re.compile(
+    r"\b(?:"
+    r"no|not|never|without|"
+    r"doesn't|doesnt|does not|"
+    r"isn't|isnt|is not|"
+    r"aren't|arent|are not|"
+    r"wasn't|wasnt|was not|"
+    r"weren't|werent|were not|"
+    r"haven't|havent|have not|"
+    r"hasn't|hasnt|has not|"
+    r"don't|dont|do not|"
+    r"didn't|didnt|did not"
+    r")\b",
+    re.IGNORECASE,
+)
+
+NORMAL_CONDITION_PATTERN = re.compile(
+    r"\b(?:"
+    r"everything seems normal|"
+    r"everything is normal|"
+    r"everything feels normal|"
+    r"nothing seems wrong|"
+    r"nothing is wrong|"
+    r"no problems|"
+    r"no issues|"
+    r"working normally|"
+    r"works normally|"
+    r"operating normally|"
+    r"the brakes are fine|"
+    r"the engine is fine|"
+    r"the steering is fine|"
+    r"the tyres are fine"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def extract_asserted_symptom_clauses(
+    description: str,
+) -> list[str]:
+    """
+    Split a description into individual clauses and exclude
+    clauses that explicitly negate a symptom or describe
+    a normal vehicle condition.
+
+    This is a conservative first-pass text-processing layer.
+    """
+
+    # Separate clauses around contrast words and punctuation.
+    clauses = re.split(
+        r"\b(?:but|however|although|whereas)\b|[,;.!?]",
+        description,
+        flags=re.IGNORECASE,
+    )
+
+    asserted_clauses = []
+
+    for clause in clauses:
+
+        clause = clause.strip()
+
+        if not clause:
+            continue
+
+        # Ignore explicit statements that the vehicle or
+        # a component is operating normally.
+        if NORMAL_CONDITION_PATTERN.search(clause):
+            continue
+
+        # Ignore clauses containing explicit negation.
+        if NEGATION_PATTERN.search(clause):
+            continue
+
+        asserted_clauses.append(clause)
+
+    return asserted_clauses
+
+
+# ============================================================
 # SEMANTIC SYMPTOM MATCHING
 # ============================================================
+
 
 def match_vehicle_symptoms_semantically(
     description: str,
     timing: str,
 ) -> list[dict]:
     """
-    Compare a driver's symptom description against individual
-    symptom references using sentence embeddings.
+    Compare affirmed driver symptom clauses against individual
+    fault symptom references using sentence embeddings.
 
-    The strongest reference match is retained for each
-    fault category.
+    Explicitly negated and normal-condition clauses are
+    excluded before semantic matching.
 
     Similarity scores are not diagnostic probabilities.
     """
 
-    combined_description = (
-        f"{description.strip()}. "
-        f"When it occurs: {timing.strip()}."
+    symptom_clauses = extract_asserted_symptom_clauses(
+        description
     )
+
+    # No affirmed symptom descriptions remain.
+    if not symptom_clauses:
+        return []
 
     model = load_sentence_model()
 
@@ -186,38 +273,69 @@ def match_vehicle_symptoms_semantically(
         reference_embeddings,
     ) = load_fault_category_embeddings()
 
-    symptom_embedding = model.encode(
-        [combined_description],
+    # Include timing as context for each individual symptom.
+    symptom_descriptions = [
+        f"{clause}. This occurs: {timing.strip()}."
+        for clause in symptom_clauses
+    ]
+
+    symptom_embeddings = model.encode(
+        symptom_descriptions,
         convert_to_numpy=True,
         normalize_embeddings=True,
         show_progress_bar=False,
-    )[0]
-
-    # Calculate cosine similarity against every reference.
-    similarity_scores = np.dot(
-        reference_embeddings,
-        symptom_embedding,
     )
 
-    # Keep the strongest reference match for each category.
+    # Compare every symptom clause against every reference.
+    similarity_matrix = np.dot(
+        symptom_embeddings,
+        reference_embeddings.T,
+    )
+
+    # Keep the strongest match for each fault category.
     category_matches = {}
 
-    for index, category in enumerate(categories):
+    for category_index, category in enumerate(categories):
 
-        score = float(similarity_scores[index])
+        best_score = -1.0
+        best_reference = None
+        best_symptom = None
 
-        if (
-            category not in category_matches
-            or score > category_matches[category]["similarity_score"]
+        for symptom_index, symptom_clause in enumerate(
+            symptom_clauses
         ):
+
+            for reference_index, reference_category in enumerate(
+                categories
+            ):
+
+                if reference_category != category:
+                    continue
+
+                score = float(
+                    similarity_matrix[
+                        symptom_index,
+                        reference_index,
+                    ]
+                )
+
+                if score > best_score:
+
+                    best_score = score
+                    best_reference = reference_descriptions[
+                        reference_index
+                    ]
+                    best_symptom = symptom_clause
+
+        if best_reference is not None:
 
             category_matches[category] = {
                 "fault_category": category,
-                "similarity_score": score,
-                "matched_reference": reference_descriptions[index],
+                "similarity_score": best_score,
+                "matched_reference": best_reference,
+                "matched_symptom": best_symptom,
             }
 
-    # Rank categories by their strongest reference match.
     ranked_matches = sorted(
         category_matches.values(),
         key=lambda item: item["similarity_score"],
@@ -238,7 +356,9 @@ def match_vehicle_symptoms_semantically(
                 4,
             ),
             "matched_reference": result["matched_reference"],
+            "matched_symptom": result["matched_symptom"],
             "matching_method": "semantic_similarity",
         })
 
     return matches
+
