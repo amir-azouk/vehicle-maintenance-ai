@@ -1,0 +1,163 @@
+
+{
+  "schema_version": "1.0",
+  "components": [
+    {
+      "component_id": "CMP-BRK-001",
+      "name": "Brake pads",
+      "system": "Braking system",
+      "function": "Provide friction against the brake discs to slow and stop the vehicle.",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "common_failure_modes": [
+        "Friction material worn below the manufacturer's specified limit",
+        "Uneven pad wear",
+        "Contamination or glazing",
+        "Pad damage"
+      ],
+      "inspection_criteria": [
+        "Inspect remaining friction material against manufacturer limits",
+        "Check for uneven wear between pads",
+        "Check for contamination, glazing or physical damage"
+      ],
+      "repair_options": [
+        "Investigate and correct the cause of uneven wear",
+        "Clean or service associated hardware where appropriate"
+      ],
+      "replacement_criteria": [
+        "Replace when friction material is below the manufacturer's specified limit",
+        "Replace damaged or contaminated pads where required by the manufacturer's guidance"
+      ],
+      "related_fault_ids": ["BRK-001"],
+      "evidence_sources": [],
+      "limitations": [
+        "Wear limits and replacement procedures vary by vehicle.",
+        "Brake pads should be assessed alongside the condition of the brake discs and associated hardware."
+      ]
+    },
+    {
+      "component_id": "CMP-BRK-002",
+      "name": "Brake discs",
+      "system": "Braking system",
+      "function": "Provide the rotating friction surface against which the brake pads act.",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "common_failure_modes": [
+        "Excessive wear",
+        "Scoring or surface damage",
+        "Corrosion",
+        "Distortion or excessive run-out"
+      ],
+      "inspection_criteria": [
+        "Measure disc thickness against the manufacturer's minimum specification",
+        "Inspect both friction surfaces for scoring and damage",
+        "Assess corrosion and disc condition",
+        "Check run-out where symptoms or inspection findings justify it"
+      ],
+      "repair_options": [
+        "Further diagnostic inspection where vibration or noise is reported"
+      ],
+      "replacement_criteria": [
+        "Replace when thickness is below the manufacturer's minimum specification",
+        "Replace when damage or condition makes the disc unsuitable for continued service"
+      ],
+      "related_fault_ids": ["BRK-002"],
+      "evidence_sources": [],
+      "limitations": [
+        "Disc specifications and replacement procedures are vehicle-specific.",
+        "Disc and pad compatibility and condition should be assessed together."
+      ]
+    },
+    {
+      "component_id": "CMP-BRK-003",
+      "name": "Brake calliper",
+      "system": "Braking system",
+      "function": "Applies clamping force to the brake pads against the brake disc.",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "common_failure_modes": [
+        "Piston sticking or seizing",
+        "Slider pin corrosion or seizure",
+        "Fluid leakage",
+        "Uneven application or release"
+      ],
+      "inspection_criteria": [
+        "Check for fluid leakage",
+        "Inspect calliper movement and slider condition",
+        "Compare pad wear across the axle",
+        "Check whether the brake releases correctly"
+      ],
+      "repair_options": [
+        "Service or lubricate appropriate components using approved procedures",
+        "Repair or overhaul where supported by manufacturer guidance"
+      ],
+      "replacement_criteria": [
+        "Replace when damaged or seized beyond an approved repair",
+        "Replace when leakage or mechanical failure cannot be safely rectified"
+      ],
+      "related_fault_ids": ["BRK-003", "BRK-004"],
+      "evidence_sources": [],
+      "limitations": [
+        "Some vehicles use integrated electronic parking brake systems.",
+        "Brake calliper servicing must follow the correct vehicle-specific procedure."
+      ]
+    },
+    {
+      "component_id": "CMP-BRK-004",
+      "name": "Brake hoses and hydraulic pipes",
+      "system": "Braking system",
+      "function": "Carry brake fluid through the hydraulic braking circuit.",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "common_failure_modes": [
+        "Fluid leakage",
+        "Corrosion or physical damage",
+        "Hose deterioration",
+        "Internal hose restriction"
+      ],
+      "inspection_criteria": [
+        "Inspect visible pipes and hoses for leakage and damage",
+        "Check for corrosion and deterioration",
+        "Investigate abnormal hydraulic pressure or brake release"
+      ],
+      "repair_options": [
+        "Replace affected pipes or hoses using approved components and procedures"
+      ],
+      "replacement_criteria": [
+        "Replace leaking, damaged or deteriorated sections",
+        "Replace restricted hoses where confirmed by appropriate testing"
+      ],
+      "related_fault_ids": ["BRK-004", "BRK-005"],
+      "evidence_sources": [],
+      "limitations": [
+        "Some pipework may not be visible without specialist inspection.",
+        "Hydraulic work requires the correct bleeding and testing procedure."
+      ]
+    },
+    {
+      "component_id": "CMP-BRK-005",
+      "name": "Brake master cylinder",
+      "system": "Braking system",
+      "function": "Converts force from the brake pedal into hydraulic pressure for the braking system.",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "common_failure_modes": [
+        "Internal seal failure",
+        "External brake fluid leakage",
+        "Internal pressure bypass"
+      ],
+      "inspection_criteria": [
+        "Inspect for external fluid leakage",
+        "Investigate abnormal pedal travel or inability to maintain hydraulic pressure",
+        "Perform appropriate hydraulic diagnostic tests"
+      ],
+      "repair_options": [
+        "Assess whether an approved repair is available for the specific vehicle"
+      ],
+      "replacement_criteria": [
+        "Replace when internal or external failure is confirmed and repair is not approved"
+      ],
+      "related_fault_ids": ["BRK-006"],
+      "evidence_sources": [],
+      "limitations": [
+        "Pedal symptoms alone cannot confirm master cylinder failure.",
+        "Other hydraulic faults must be investigated before attributing the problem to this component."
+      ]
+    }
+  ]
+}

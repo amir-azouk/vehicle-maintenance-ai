@@ -1,0 +1,231 @@
+
+{
+  "schema_version": "1.0",
+  "faults": [
+    {
+      "fault_id": "BRK-001",
+      "name": "Worn or damaged brake pads",
+      "system": "Braking system",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "description": "Brake pad friction material may become excessively worn, damaged or contaminated, reducing braking performance or causing noise.",
+      "symptoms": [
+        "Squealing or squeaking when braking",
+        "Grinding noise during braking",
+        "Reduced braking performance",
+        "Brake wear warning where fitted"
+      ],
+      "possible_causes": [
+        "Normal friction material wear",
+        "Uneven pad wear",
+        "Contamination",
+        "Incorrect installation or unsuitable components"
+      ],
+      "component_ids": ["CMP-BRK-001"],
+      "diagnostic_checks": [
+        "Inspect brake pad thickness against manufacturer limits",
+        "Check for uneven wear and contamination",
+        "Inspect the brake discs and calliper operation"
+      ],
+      "repair_actions": [
+        "Investigate the cause of abnormal or uneven wear",
+        "Replace pads when wear or damage meets manufacturer replacement criteria",
+        "Assess the associated discs and hardware before returning the vehicle to service"
+      ],
+      "urgency": "high",
+      "evidence_sources": [],
+      "limitations": [
+        "Squealing does not independently confirm worn pads.",
+        "Some vehicles use different brake materials and electronic wear monitoring systems."
+      ]
+    },
+    {
+      "fault_id": "BRK-002",
+      "name": "Worn or damaged brake discs",
+      "system": "Braking system",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "description": "Brake discs may become excessively worn, corroded, scored or distorted, affecting braking performance.",
+      "symptoms": [
+        "Vibration during braking",
+        "Pulsation through the brake pedal",
+        "Grinding or scraping noises",
+        "Visible disc damage"
+      ],
+      "possible_causes": [
+        "Normal wear",
+        "Corrosion",
+        "Excessive heat",
+        "Uneven friction or mechanical damage"
+      ],
+      "component_ids": ["CMP-BRK-002", "CMP-BRK-001"],
+      "diagnostic_checks": [
+        "Measure disc thickness against manufacturer specifications",
+        "Inspect disc surfaces for scoring and corrosion",
+        "Measure run-out where appropriate",
+        "Inspect brake pads and calliper operation"
+      ],
+      "repair_actions": [
+        "Replace discs when below minimum thickness or otherwise unserviceable",
+        "Assess whether associated brake pads also require replacement"
+      ],
+      "urgency": "high",
+      "evidence_sources": [],
+      "limitations": [
+        "Brake vibration can also originate from other mechanical problems.",
+        "Disc measurements and replacement criteria are vehicle-specific."
+      ]
+    },
+    {
+      "fault_id": "BRK-003",
+      "name": "Sticking or seized brake calliper",
+      "system": "Braking system",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "description": "A brake calliper may fail to apply or release braking force correctly due to mechanical or hydraulic problems.",
+      "symptoms": [
+        "Vehicle pulling to one side during braking",
+        "Excessive heat from one wheel",
+        "Uneven brake pad wear",
+        "Burning smell around a wheel",
+        "Reduced vehicle performance due to brake drag"
+      ],
+      "possible_causes": [
+        "Corroded or seized calliper piston",
+        "Sticking slider pins",
+        "Damaged seals",
+        "Restricted hydraulic hose"
+      ],
+      "component_ids": ["CMP-BRK-003"],
+      "diagnostic_checks": [
+        "Inspect calliper movement and condition",
+        "Compare brake pad wear across the axle",
+        "Check whether the affected brake releases correctly",
+        "Investigate hydraulic restrictions where indicated"
+      ],
+      "repair_actions": [
+        "Service the calliper where an approved procedure permits",
+        "Repair or replace the calliper if failure is confirmed",
+        "Investigate the cause of the seizure before completing repairs"
+      ],
+      "urgency": "high",
+      "evidence_sources": [],
+      "limitations": [
+        "Pulling to one side can have causes outside the braking system.",
+        "Do not diagnose a seized calliper from wheel temperature or smell alone."
+      ]
+    },
+    {
+      "fault_id": "BRK-004",
+      "name": "Brake fluid leak",
+      "system": "Braking system",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "description": "Loss of brake fluid through a damaged or leaking hydraulic component can reduce hydraulic pressure and braking effectiveness.",
+      "symptoms": [
+        "Brake fluid level decreasing",
+        "Fluid visible around brake components",
+        "Soft or sinking brake pedal",
+        "Brake warning light",
+        "Reduced braking performance"
+      ],
+      "possible_causes": [
+        "Damaged brake hose",
+        "Corroded or damaged hydraulic pipe",
+        "Leaking calliper seal",
+        "Master cylinder leakage"
+      ],
+      "component_ids": [
+        "CMP-BRK-003",
+        "CMP-BRK-004",
+        "CMP-BRK-005"
+      ],
+      "diagnostic_checks": [
+        "Inspect the hydraulic system for leakage",
+        "Check the brake fluid reservoir level",
+        "Inspect hoses, pipes, callipers and master cylinder",
+        "Perform an appropriate hydraulic system inspection"
+      ],
+      "repair_actions": [
+        "Do not continue driving if a brake fluid leak or impaired braking is suspected",
+        "Identify and repair the source of leakage",
+        "Complete the manufacturer-specified bleeding and testing procedure"
+      ],
+      "urgency": "critical",
+      "evidence_sources": [],
+      "limitations": [
+        "Brake fluid level can also decrease as brake pads wear.",
+        "A low fluid level or warning light requires investigation rather than an assumption about the leaking component."
+      ]
+    },
+    {
+      "fault_id": "BRK-005",
+      "name": "Restricted or damaged brake hose",
+      "system": "Braking system",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "description": "A flexible brake hose may deteriorate, become damaged or develop an internal restriction that interferes with hydraulic operation.",
+      "symptoms": [
+        "Brake drag",
+        "Uneven braking",
+        "Vehicle pulling to one side",
+        "One wheel becoming unusually hot"
+      ],
+      "possible_causes": [
+        "Internal hose deterioration",
+        "External damage",
+        "Incorrect routing or installation",
+        "Corrosion or deterioration of associated connections"
+      ],
+      "component_ids": ["CMP-BRK-004", "CMP-BRK-003"],
+      "diagnostic_checks": [
+        "Inspect hose condition and routing",
+        "Check for leakage and physical damage",
+        "Investigate abnormal hydraulic pressure or brake release"
+      ],
+      "repair_actions": [
+        "Replace a confirmed defective hose",
+        "Inspect associated hydraulic components",
+        "Bleed and test the braking system using the approved procedure"
+      ],
+      "urgency": "high",
+      "evidence_sources": [],
+      "limitations": [
+        "Internal restrictions may not be visible externally.",
+        "Brake drag can have several other mechanical causes."
+      ]
+    },
+    {
+      "fault_id": "BRK-006",
+      "name": "Brake master cylinder failure",
+      "system": "Braking system",
+      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "description": "Internal seal failure or leakage within the brake master cylinder can prevent it from maintaining the hydraulic pressure required for braking.",
+      "symptoms": [
+        "Brake pedal gradually sinking under steady pressure",
+        "Unusual brake pedal travel",
+        "Reduced braking effectiveness",
+        "Brake fluid leakage around the master cylinder"
+      ],
+      "possible_causes": [
+        "Internal seal deterioration",
+        "Internal hydraulic pressure bypass",
+        "External fluid leakage",
+        "Component wear or damage"
+      ],
+      "component_ids": ["CMP-BRK-005"],
+      "diagnostic_checks": [
+        "Inspect the master cylinder for external leakage",
+        "Check whether hydraulic pressure is maintained",
+        "Investigate other hydraulic faults",
+        "Perform manufacturer-approved diagnostic tests"
+      ],
+      "repair_actions": [
+        "Repair or replace the master cylinder when failure is confirmed",
+        "Follow the correct bleeding and testing procedure",
+        "Verify braking performance before returning the vehicle to service"
+      ],
+      "urgency": "critical",
+      "evidence_sources": [],
+      "limitations": [
+        "A sinking brake pedal does not independently confirm master cylinder failure.",
+        "Other hydraulic faults must be investigated."
+      ]
+    }
+  ]
+}
