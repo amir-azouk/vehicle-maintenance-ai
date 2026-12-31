@@ -196,3 +196,33 @@ def test_semantic_matching_identifies_multiple_symptoms():
 
     assert "tyres" in tyre_match["matched_symptom"].lower()
     assert "engine" not in tyre_match["matched_symptom"].lower()
+
+def test_single_symptom_returns_only_one_primary_category():
+    matches = match_vehicle_symptoms_semantically(
+        "The brake pedal feels soft",
+        "While driving",
+    )
+
+    assert len(matches) == 1
+    assert matches[0]["fault_category"] == "Braking system"
+    assert matches[0]["matched_symptom"] == (
+        "The brake pedal feels soft"
+    )
+
+def test_multiple_symptoms_in_same_category_return_one_match():
+    matches = match_vehicle_symptoms_semantically(
+        "The brake pedal feels soft and the car takes longer to stop",
+        "While driving",
+    )
+
+    braking_matches = [
+        match
+        for match in matches
+        if match["fault_category"] == "Braking system"
+    ]
+
+    assert len(braking_matches) == 1
+    assert braking_matches[0]["matched_symptom"] in [
+        "The brake pedal feels soft",
+        "the car takes longer to stop",
+    ]

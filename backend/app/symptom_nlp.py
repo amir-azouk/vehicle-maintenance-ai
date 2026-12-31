@@ -297,16 +297,18 @@ def extract_asserted_symptom_clauses(
 # ============================================================
 
 
+
 def match_vehicle_symptoms_semantically(
     description: str,
     timing: str,
 ) -> list[dict]:
     """
-    Compare affirmed driver symptom clauses against individual
-    fault symptom references using sentence embeddings.
+    Match each asserted symptom clause to its strongest
+    semantic fault category.
 
-    Explicitly negated and normal-condition clauses are
-    excluded before semantic matching.
+    Multiple clauses may produce different categories.
+    Duplicate categories are consolidated using their
+    strongest individual clause match.
 
     Similarity scores are not diagnostic probabilities.
     """
@@ -315,7 +317,6 @@ def match_vehicle_symptoms_semantically(
         description
     )
 
-    # No affirmed symptom descriptions remain.
     if not symptom_clauses:
         return []
 
@@ -327,7 +328,6 @@ def match_vehicle_symptoms_semantically(
         reference_embeddings,
     ) = load_fault_category_embeddings()
 
-    # Include timing as context for each individual symptom.
     symptom_descriptions = [
         f"{clause}. This occurs: {timing.strip()}."
         for clause in symptom_clauses
@@ -340,54 +340,78 @@ def match_vehicle_symptoms_semantically(
         show_progress_bar=False,
     )
 
-    # Compare every symptom clause against every reference.
     similarity_matrix = np.dot(
         symptom_embeddings,
         reference_embeddings.T,
     )
 
-    # Keep the strongest match for each fault category.
+    # Store the strongest reference for each category.
     category_matches = {}
 
-    for category_index, category in enumerate(categories):
+    # Match each symptom clause independently.
+    for symptom_index, symptom_clause in enumerate(
+        symptom_clauses
+    ):
 
-        best_score = -1.0
-        best_reference = None
-        best_symptom = None
+        clause_category_scores = {}
 
-        for symptom_index, symptom_clause in enumerate(
-            symptom_clauses
-        ):
+        for reference_index, category in enumerate(categories):
 
-            for reference_index, reference_category in enumerate(
-                categories
+            score = float(
+                similarity_matrix[
+                    symptom_index,
+                    reference_index,
+                ]
+            )
+
+            current_match = clause_category_scores.get(category)
+
+            if (
+                current_match is None
+                or score > current_match["similarity_score"]
             ):
-
-                if reference_category != category:
-                    continue
-
-                score = float(
-                    similarity_matrix[
-                        symptom_index,
-                        reference_index,
-                    ]
-                )
-
-                if score > best_score:
-
-                    best_score = score
-                    best_reference = reference_descriptions[
+                clause_category_scores[category] = {
+                    "similarity_score": score,
+                    "matched_reference": reference_descriptions[
                         reference_index
-                    ]
-                    best_symptom = symptom_clause
+                    ],
+                }
 
-        if best_reference is not None:
+        if not clause_category_scores:
+            continue
 
-            category_matches[category] = {
-                "fault_category": category,
-                "similarity_score": best_score,
-                "matched_reference": best_reference,
-                "matched_symptom": best_symptom,
+        # Select the strongest category for this clause.
+        best_category = max(
+            clause_category_scores,
+            key=lambda category: (
+                clause_category_scores[category][
+                    "similarity_score"
+                ]
+            ),
+        )
+
+        best_match = clause_category_scores[best_category]
+
+        if best_match["similarity_score"] < SIMILARITY_THRESHOLD:
+            continue
+
+        # Consolidate repeated categories across clauses.
+        existing_match = category_matches.get(best_category)
+
+        if (
+            existing_match is None
+            or best_match["similarity_score"]
+            > existing_match["similarity_score"]
+        ):
+            category_matches[best_category] = {
+                "fault_category": best_category,
+                "similarity_score": best_match[
+                    "similarity_score"
+                ],
+                "matched_reference": best_match[
+                    "matched_reference"
+                ],
+                "matched_symptom": symptom_clause,
             }
 
     ranked_matches = sorted(
@@ -396,14 +420,8 @@ def match_vehicle_symptoms_semantically(
         reverse=True,
     )
 
-    matches = []
-
-    for result in ranked_matches[:MAX_RESULTS]:
-
-        if result["similarity_score"] < SIMILARITY_THRESHOLD:
-            continue
-
-        matches.append({
+    return [
+        {
             "fault_category": result["fault_category"],
             "similarity_score": round(
                 result["similarity_score"],
@@ -412,7 +430,6 @@ def match_vehicle_symptoms_semantically(
             "matched_reference": result["matched_reference"],
             "matched_symptom": result["matched_symptom"],
             "matching_method": "semantic_similarity",
-        })
-
-    return matches
-
+        }
+        for result in ranked_matches[:MAX_RESULTS]
+    ]
