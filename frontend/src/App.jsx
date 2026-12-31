@@ -1183,26 +1183,30 @@ setSavedVehicles((previousVehicles) => {
                             {index + 1}. {match.fault_category}
                           </strong>
 
-                          <span>
-                            {match.match_count} matched phrase
-                            {match.match_count !== 1 ? 's' : ''}
-                          </span>
+                          <span>Semantic match</span>
                         </div>
 
                         <div className="symptom-keywords">
-                          <span>Matched phrases:</span>
-
-                          <ul>
-                            {match.matched_keywords.map((keyword) => (
-                              <li key={keyword}>{keyword}</li>
-                            ))}
-                          </ul>
+                          <span>Reported symptom:</span>
+                          <p>{match.matched_symptom}</p>
                         </div>
+
+                        <div className="symptom-keywords">
+                          <span>Closest reference description:</span>
+                          <p>{match.matched_reference}</p>
+                        </div>
+
+                        <small className="score-explanation">
+                          Similarity score: {match.similarity_score}
+                          <br />
+                          This score indicates textual similarity, not the probability
+                          that a fault is present.
+                        </small>
                       </div>
                     ))
                   ) : (
                     <p>
-                      No matching fault categories were identified.
+                      No sufficiently similar fault categories were identified.
                       Consider providing a more detailed description.
                     </p>
                   )}

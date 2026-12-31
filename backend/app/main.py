@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
+from app.symptom_nlp import match_vehicle_symptoms_semantically
 
 
 # ============================================================
@@ -721,14 +722,13 @@ def predict_mot_defect(request: DefectPredictionRequest):
 @app.post("/api/v1/symptoms/analyse")
 def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
     """
-    Analyse driver-reported symptoms using baseline
-    keyword matching rules.
+    Analyse driver-reported symptoms using semantic similarity
+    to identify potential fault categories.
     """
 
-    matches = match_vehicle_symptoms(
+    matches = match_vehicle_symptoms_semantically(
         description=request.description,
         timing=request.timing,
-        severity=request.severity,
     )
 
     # --------------------------------------------------------
@@ -763,12 +763,13 @@ def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
             "vehicle": request.vehicle,
             "matches": [],
             "message": (
-                "No matching fault categories were identified. "
+                "No sufficiently similar fault categories were identified. "
                 "Try providing more detail about the symptoms."
             ),
             "disclaimer": (
-                "These results are preliminary rule-based matches, "
-                "not confirmed mechanical diagnoses. They should "
+                "These results are preliminary semantic similarity matches, "
+                "not confirmed mechanical diagnoses. Similarity scores do "
+                "not represent the probability of a fault. Results should "
                 "not replace professional vehicle inspection."
             ),
         }
@@ -782,11 +783,13 @@ def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
         "matches": matches,
         "message": (
             "Potential fault categories were identified "
-            "based on matching symptom keywords."
+            "using semantic similarity between reported symptoms "
+            "and reference descriptions."
         ),
         "disclaimer": (
-            "These results are preliminary rule-based matches, "
-            "not confirmed mechanical diagnoses. They should "
+            "These results are preliminary semantic similarity matches, "
+            "not confirmed mechanical diagnoses. Similarity scores do "
+            "not represent the probability of a fault. Results should "
             "not replace professional vehicle inspection."
         ),
     }
