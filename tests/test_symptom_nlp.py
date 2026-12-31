@@ -181,10 +181,18 @@ def test_semantic_matching_identifies_multiple_symptoms():
         timing="While driving",
     )
 
-    categories = [
-        match["fault_category"]
-        for match in matches
-    ]
+    engine_match = next(
+        match for match in matches
+        if match["fault_category"] == "Engine"
+    )
 
-    assert "Engine" in categories
-    assert "Tyres and wheels" in categories
+    tyre_match = next(
+        match for match in matches
+        if match["fault_category"] == "Tyres and wheels"
+    )
+
+    assert "engine" in engine_match["matched_symptom"].lower()
+    assert "tyres" not in engine_match["matched_symptom"].lower()
+
+    assert "tyres" in tyre_match["matched_symptom"].lower()
+    assert "engine" not in tyre_match["matched_symptom"].lower()

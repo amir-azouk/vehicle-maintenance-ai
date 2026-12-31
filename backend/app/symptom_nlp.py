@@ -259,7 +259,9 @@ def extract_asserted_symptom_clauses(
     """
 
     clauses = re.split(
-        r"\b(?:but|however|although|whereas)\b|[,;.!?]",
+        r"\b(?:but|however|although|whereas)\b"
+        r"|\band(?=\s+(?:the|a|an|my|your|one|both)\b)"
+        r"|[,;.!?]",
         description,
         flags=re.IGNORECASE,
     )
