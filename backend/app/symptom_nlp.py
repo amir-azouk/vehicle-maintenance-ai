@@ -271,7 +271,7 @@ def extract_asserted_symptom_clauses(
         r"\b(?:but|however|although|whereas)\b"
         r"|\band(?=\s+(?:the|a|an|my|your|one|both|brake|brakes|engine|"
         r"tyre|tyres|wheel|wheels|steering|suspension|gearbox|clutch|"
-        r"battery|lights|exhaust|coolant|radiator|temperature)\b)"
+        r"battery|lights|exhaust|coolant|radiator|temperature|there)\b)"
         r"|[,;.!?]",
         description,
         flags=re.IGNORECASE,
