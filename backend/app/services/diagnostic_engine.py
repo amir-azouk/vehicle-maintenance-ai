@@ -100,10 +100,10 @@ def rank_faults_by_symptoms(
     candidate_faults: list[dict],
 ) -> list[dict]:
     """
-    Rank candidate faults using evidence from multiple
-    independently reported symptom clauses.
+    Rank candidate faults using semantic evidence from reported symptoms.
 
-    Scores represent semantic similarity, not fault probability.
+    All symptom evidence is retained for transparency.
+    Similarity scores represent semantic similarity, not fault probability.
     """
 
     symptom_clauses = extract_asserted_symptom_clauses(description)
@@ -153,7 +153,6 @@ def rank_faults_by_symptoms(
     ranked_faults = []
 
     for fault in candidate_faults:
-
         fault_reference_indices = [
             index
             for index, (reference_fault, _) in enumerate(reference_pairs)
@@ -163,11 +162,9 @@ def rank_faults_by_symptoms(
         if not fault_reference_indices:
             continue
 
-        # Find the strongest reference match for each reported symptom.
         symptom_evidence = []
 
         for symptom_index, reported_symptom in enumerate(symptom_clauses):
-
             best_reference_index = max(
                 fault_reference_indices,
                 key=lambda index: similarity_matrix[
@@ -187,9 +184,9 @@ def rank_faults_by_symptoms(
                     best_reference_index
                 ],
                 "similarity_score": round(score, 4),
+                "meets_exploratory_threshold": score >= 0.55,
             })
 
-        # Rank using the mean of the strongest two distinct symptom matches.
         symptom_evidence.sort(
             key=lambda item: item["similarity_score"],
             reverse=True,
@@ -206,11 +203,21 @@ def rank_faults_by_symptoms(
             "fault_id": fault["fault_id"],
             "fault_name": fault["name"],
             "similarity_score": round(ranking_score, 4),
-            "matched_symptoms": strongest_evidence,
+
+            # Retain every reported symptom and its strongest reference match.
+            "matched_symptoms": symptom_evidence,
+
+            # Preserve the two strongest matches used for ranking.
+            "strongest_matched_symptoms": strongest_evidence,
+
             "supporting_symptom_count": sum(
-                item["similarity_score"] >= 0.55
+                item["meets_exploratory_threshold"]
                 for item in symptom_evidence
             ),
+
+            "diagnostic_checks": fault.get("diagnostic_checks", []),
+            "possible_causes": fault.get("possible_causes", []),
+
             "matching_method": "multi_symptom_semantic_similarity",
         })
 
