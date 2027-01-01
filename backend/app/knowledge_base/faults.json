@@ -1,4 +1,3 @@
-
 {
   "schema_version": "1.0",
   "faults": [
@@ -6,7 +5,12 @@
       "fault_id": "BRK-001",
       "name": "Worn or damaged brake pads",
       "system": "Braking system",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "description": "Brake pad friction material may become excessively worn, damaged or contaminated, reducing braking performance or causing noise.",
       "symptoms": [
         "Squealing or squeaking when braking",
@@ -20,7 +24,9 @@
         "Contamination",
         "Incorrect installation or unsuitable components"
       ],
-      "component_ids": ["CMP-BRK-001"],
+      "component_ids": [
+        "CMP-BRK-001"
+      ],
       "diagnostic_checks": [
         "Inspect brake pad thickness against manufacturer limits",
         "Check for uneven wear and contamination",
@@ -36,13 +42,76 @@
       "limitations": [
         "Squealing does not independently confirm worn pads.",
         "Some vehicles use different brake materials and electronic wear monitoring systems."
+      ],
+      "symptom_evidence": [
+        {
+          "evidence_id": "BRK-001-E01",
+          "symptom": "Brake pad thickness is below the applicable replacement limit",
+          "relationship": "direct",
+          "explanation": "A measured pad thickness below the vehicle manufacturer's specified minimum supports excessive brake pad wear. The applicable specification must be checked for the vehicle.",
+          "source_ids": [
+            "SRC-001"
+          ],
+          "limitations": [
+            "Thickness must be measured correctly.",
+            "Use the applicable manufacturer specification.",
+            "The DVSA MOT dangerous-defect threshold of less than 1.5 mm is an inspection criterion, not a universal replacement specification."
+          ]
+        },
+        {
+          "evidence_id": "BRK-001-E02",
+          "symptom": "Squealing or squeaking when braking",
+          "relationship": "associated",
+          "explanation": "Brake pad wear indicators can produce a squealing noise when the friction material reaches the indicator. Other brake conditions can also cause squealing.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-004",
+            "SRC-005"
+          ],
+          "limitations": [
+            "Noise alone does not confirm excessive pad wear.",
+            "Other friction and brake-component causes must be considered."
+          ]
+        },
+        {
+          "evidence_id": "BRK-001-E03",
+          "symptom": "Grinding noise during braking",
+          "relationship": "associated",
+          "explanation": "Grinding can occur when brake friction components are severely worn or damaged, but the noise must be investigated rather than attributed automatically to the pads.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-004"
+          ],
+          "limitations": [
+            "Grinding can involve disc damage or other brake-component problems.",
+            "Prompt inspection is required."
+          ]
+        },
+        {
+          "evidence_id": "BRK-001-E04",
+          "symptom": "Reduced braking performance",
+          "relationship": "nonspecific",
+          "explanation": "Reduced braking performance can occur with worn or damaged pads, but it can also result from other braking-system faults.",
+          "source_ids": [
+            "SRC-001"
+          ],
+          "limitations": [
+            "This symptom cannot independently identify the brake pads as the cause.",
+            "The braking system requires a wider assessment."
+          ]
+        }
       ]
     },
     {
       "fault_id": "BRK-002",
       "name": "Worn or damaged brake discs",
       "system": "Braking system",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "description": "Brake discs may become excessively worn, corroded, scored or distorted, affecting braking performance.",
       "symptoms": [
         "Vibration during braking",
@@ -56,7 +125,10 @@
         "Excessive heat",
         "Uneven friction or mechanical damage"
       ],
-      "component_ids": ["CMP-BRK-002", "CMP-BRK-001"],
+      "component_ids": [
+        "CMP-BRK-002",
+        "CMP-BRK-001"
+      ],
       "diagnostic_checks": [
         "Measure disc thickness against manufacturer specifications",
         "Inspect disc surfaces for scoring and corrosion",
@@ -72,13 +144,91 @@
       "limitations": [
         "Brake vibration can also originate from other mechanical problems.",
         "Disc measurements and replacement criteria are vehicle-specific."
+      ],
+      "symptom_evidence": [
+        {
+          "evidence_id": "BRK-002-E01",
+          "symptom": "Brake disc thickness is below the applicable minimum specification",
+          "relationship": "direct",
+          "explanation": "A correctly measured disc thickness below the applicable manufacturer's minimum supports the finding that the disc is excessively worn and requires replacement.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-006"
+          ],
+          "limitations": [
+            "The minimum thickness is vehicle and disc specific.",
+            "Measurements must be taken using an appropriate method.",
+            "Do not apply one universal replacement thickness to all vehicles."
+          ]
+        },
+        {
+          "evidence_id": "BRK-002-E02",
+          "symptom": "Visible significant scoring, cracking or other disc damage",
+          "relationship": "direct",
+          "explanation": "Physical damage to the braking surface can indicate that the disc is defective or unserviceable and requires further inspection.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-006"
+          ],
+          "limitations": [
+            "The severity and acceptability of damage must be assessed against applicable inspection and manufacturer criteria.",
+            "Surface appearance alone does not establish the cause of the damage."
+          ]
+        },
+        {
+          "evidence_id": "BRK-002-E03",
+          "symptom": "Vibration or judder during braking",
+          "relationship": "associated",
+          "explanation": "Brake judder can be associated with disc thickness variation, run-out or other disc-related conditions.",
+          "source_ids": [
+            "SRC-006",
+            "SRC-007"
+          ],
+          "limitations": [
+            "Vibration can originate from tyres, wheels, suspension or other braking components.",
+            "Disc measurements and wider inspection are needed before attributing the symptom to the discs."
+          ]
+        },
+        {
+          "evidence_id": "BRK-002-E04",
+          "symptom": "Pulsation through the brake pedal",
+          "relationship": "associated",
+          "explanation": "Pedal pulsation during braking can be associated with variations in disc thickness or braking-surface condition.",
+          "source_ids": [
+            "SRC-006",
+            "SRC-007"
+          ],
+          "limitations": [
+            "Pedal pulsation is not exclusive to disc faults.",
+            "The braking system should be inspected before recommending disc replacement."
+          ]
+        },
+        {
+          "evidence_id": "BRK-002-E05",
+          "symptom": "Grinding or scraping noise during braking",
+          "relationship": "associated",
+          "explanation": "Grinding or scraping may occur when the disc or friction components are worn or damaged.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-006"
+          ],
+          "limitations": [
+            "Worn pads and other brake-component problems can also produce these noises.",
+            "Prompt inspection is appropriate, particularly where braking performance is affected."
+          ]
+        }
       ]
     },
     {
       "fault_id": "BRK-003",
       "name": "Sticking or seized brake calliper",
       "system": "Braking system",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "description": "A brake calliper may fail to apply or release braking force correctly due to mechanical or hydraulic problems.",
       "symptoms": [
         "Vehicle pulling to one side during braking",
@@ -93,7 +243,9 @@
         "Damaged seals",
         "Restricted hydraulic hose"
       ],
-      "component_ids": ["CMP-BRK-003"],
+      "component_ids": [
+        "CMP-BRK-003"
+      ],
       "diagnostic_checks": [
         "Inspect calliper movement and condition",
         "Compare brake pad wear across the axle",
@@ -110,13 +262,90 @@
       "limitations": [
         "Pulling to one side can have causes outside the braking system.",
         "Do not diagnose a seized calliper from wheel temperature or smell alone."
+      ],
+      "symptom_evidence": [
+        {
+          "evidence_id": "BRK-003-E01",
+          "symptom": "Brake calliper piston fails to retract correctly during inspection",
+          "relationship": "direct",
+          "explanation": "A calliper piston that does not release correctly can leave the brake pads in contact with the disc, causing brake drag and excessive friction.",
+          "source_ids": [
+            "SRC-010"
+          ],
+          "limitations": [
+            "Assessment must follow the appropriate workshop procedure.",
+            "A restricted hydraulic hose can produce similar behaviour and must be considered."
+          ]
+        },
+        {
+          "evidence_id": "BRK-003-E02",
+          "symptom": "Calliper guide pins are seized or do not move freely during inspection",
+          "relationship": "direct",
+          "explanation": "Restricted movement of guide pins on a floating calliper can prevent the calliper from moving correctly and contribute to uneven pad contact and brake drag.",
+          "source_ids": [
+            "SRC-008",
+            "SRC-010"
+          ],
+          "limitations": [
+            "This applies to calliper designs that use sliding or guide pins.",
+            "Not all braking systems use the same calliper construction.",
+            "Follow vehicle-specific inspection and lubrication procedures."
+          ]
+        },
+        {
+          "evidence_id": "BRK-003-E03",
+          "symptom": "Uneven brake-pad wear across the same calliper",
+          "relationship": "associated",
+          "explanation": "Uneven inner and outer pad wear can indicate restricted guide-pin movement, a sticking piston or pads binding in their mounting bracket.",
+          "source_ids": [
+            "SRC-010"
+          ],
+          "limitations": [
+            "Uneven pad wear does not independently identify which component is responsible.",
+            "A restricted brake hose and other mechanical problems must also be considered."
+          ]
+        },
+        {
+          "evidence_id": "BRK-003-E04",
+          "symptom": "One wheel becomes unusually hot or develops a burning smell",
+          "relationship": "associated",
+          "explanation": "A brake that fails to release can generate excessive heat and a burning smell due to continued friction between the pads and disc.",
+          "source_ids": [
+            "SRC-008",
+            "SRC-010"
+          ],
+          "limitations": [
+            "Heat and burning smell do not uniquely identify a calliper fault.",
+            "A restricted brake hose and other causes of brake drag can produce similar symptoms.",
+            "Smoke or severe overheating requires stopping safely and arranging professional assistance."
+          ]
+        },
+        {
+          "evidence_id": "BRK-003-E05",
+          "symptom": "Vehicle pulls to one side during braking",
+          "relationship": "associated",
+          "explanation": "Unequal braking force between the wheels can cause the vehicle to pull to one side. A sticking calliper is one possible cause.",
+          "source_ids": [
+            "SRC-008",
+            "SRC-010"
+          ],
+          "limitations": [
+            "Pulling can also result from tyre, suspension, alignment or other braking-system problems.",
+            "The affected component must be established through inspection."
+          ]
+        }
       ]
     },
     {
       "fault_id": "BRK-004",
       "name": "Brake fluid leak",
       "system": "Braking system",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "description": "Loss of brake fluid through a damaged or leaking hydraulic component can reduce hydraulic pressure and braking effectiveness.",
       "symptoms": [
         "Brake fluid level decreasing",
@@ -152,13 +381,96 @@
       "limitations": [
         "Brake fluid level can also decrease as brake pads wear.",
         "A low fluid level or warning light requires investigation rather than an assumption about the leaking component."
+      ],
+      "symptom_evidence": [
+        {
+          "evidence_id": "BRK-004-E01",
+          "symptom": "Visible brake fluid leaking from a hydraulic component",
+          "relationship": "direct",
+          "explanation": "Confirmed brake fluid leakage from a hydraulic component directly supports a brake hydraulic fluid leak fault.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-011"
+          ],
+          "limitations": [
+            "The leaking component must be identified before recommending a specific replacement.",
+            "Do not confuse brake fluid with other vehicle fluids.",
+            "A suspected hydraulic leak requires prompt professional inspection."
+          ]
+        },
+        {
+          "evidence_id": "BRK-004-E02",
+          "symptom": "Brake fluid level repeatedly decreases",
+          "relationship": "associated",
+          "explanation": "A repeatedly falling brake fluid level can indicate fluid leakage from the hydraulic system and requires investigation.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-014",
+            "SRC-015"
+          ],
+          "limitations": [
+            "Fluid level can also decrease as brake pads wear and calliper pistons move outward.",
+            "The cause must be established through inspection.",
+            "Do not simply top up the reservoir without investigating an abnormal decrease."
+          ]
+        },
+        {
+          "evidence_id": "BRK-004-E03",
+          "symptom": "Brake fluid level is below the specified minimum",
+          "relationship": "associated",
+          "explanation": "A low brake fluid level can occur with a hydraulic leak, but it can also be associated with brake pad wear.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-014"
+          ],
+          "limitations": [
+            "Low fluid alone does not confirm a leak.",
+            "Check pad wear and inspect the hydraulic system.",
+            "A brake warning light or low fluid level must not be ignored."
+          ]
+        },
+        {
+          "evidence_id": "BRK-004-E04",
+          "symptom": "Brake pedal feels soft or spongy",
+          "relationship": "associated",
+          "explanation": "A soft or spongy brake pedal can occur when hydraulic pressure is compromised, including through fluid leakage or air entering the braking system.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-016"
+          ],
+          "limitations": [
+            "Air in the hydraulic system and other hydraulic faults can produce similar symptoms.",
+            "The symptom does not independently establish an external leak.",
+            "Do not continue driving if braking performance is impaired."
+          ]
+        },
+        {
+          "evidence_id": "BRK-004-E05",
+          "symptom": "Brake pedal gradually sinks under steady pressure",
+          "relationship": "associated",
+          "explanation": "A sinking pedal can indicate an inability to maintain hydraulic pressure. External leakage is one possible cause, but internal master-cylinder or other hydraulic faults must also be considered.",
+          "source_ids": [
+            "SRC-013",
+            "SRC-016"
+          ],
+          "limitations": [
+            "A sinking pedal does not independently confirm an external fluid leak.",
+            "Internal hydraulic pressure loss must be investigated.",
+            "This requires professional diagnosis."
+          ]
+        }
       ]
     },
     {
       "fault_id": "BRK-005",
       "name": "Restricted or damaged brake hose",
       "system": "Braking system",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "description": "A flexible brake hose may deteriorate, become damaged or develop an internal restriction that interferes with hydraulic operation.",
       "symptoms": [
         "Brake drag",
@@ -172,7 +484,10 @@
         "Incorrect routing or installation",
         "Corrosion or deterioration of associated connections"
       ],
-      "component_ids": ["CMP-BRK-004", "CMP-BRK-003"],
+      "component_ids": [
+        "CMP-BRK-004",
+        "CMP-BRK-003"
+      ],
       "diagnostic_checks": [
         "Inspect hose condition and routing",
         "Check for leakage and physical damage",
@@ -188,13 +503,101 @@
       "limitations": [
         "Internal restrictions may not be visible externally.",
         "Brake drag can have several other mechanical causes."
+      ],
+      "symptom_evidence": [
+        {
+          "evidence_id": "BRK-005-E01",
+          "symptom": "Visible brake-fluid leakage from a flexible brake hose",
+          "relationship": "direct",
+          "explanation": "Confirmed fluid leakage from a flexible brake hose directly supports a damaged or leaking hose fault.",
+          "source_ids": [
+            "SRC-001"
+          ],
+          "limitations": [
+            "The leaking component must be identified correctly.",
+            "Do not confuse brake fluid with other vehicle fluids.",
+            "A leaking brake hose requires prompt professional attention."
+          ]
+        },
+        {
+          "evidence_id": "BRK-005-E02",
+          "symptom": "Flexible brake hose has visible cracking, bulging or significant deterioration",
+          "relationship": "direct",
+          "explanation": "Visible deterioration, cracking or bulging can indicate that the flexible hose is defective and may compromise the hydraulic braking system.",
+          "source_ids": [
+            "SRC-001"
+          ],
+          "limitations": [
+            "The significance of deterioration must be assessed against the applicable inspection criteria.",
+            "External appearance alone cannot establish whether an internal restriction is present."
+          ]
+        },
+        {
+          "evidence_id": "BRK-005-E03",
+          "symptom": "Internal restriction within a flexible brake hose confirmed during workshop diagnosis",
+          "relationship": "direct",
+          "explanation": "An internally restricted hose can interfere with hydraulic pressure release and leave a brake partially applied.",
+          "source_ids": [
+            "SRC-009"
+          ],
+          "limitations": [
+            "An internal restriction may not be visible externally.",
+            "Confirmation requires appropriate hydraulic diagnostic procedures.",
+            "A restricted calliper or other hydraulic fault must also be considered."
+          ]
+        },
+        {
+          "evidence_id": "BRK-005-E04",
+          "symptom": "Brake drag or a wheel remains partially braked after braking",
+          "relationship": "associated",
+          "explanation": "A restricted brake hose can prevent normal hydraulic pressure release and contribute to continued brake application.",
+          "source_ids": [
+            "SRC-009"
+          ],
+          "limitations": [
+            "A sticking calliper piston or guide pins can produce similar brake-drag symptoms.",
+            "The symptom does not independently identify the hose as the cause."
+          ]
+        },
+        {
+          "evidence_id": "BRK-005-E05",
+          "symptom": "One wheel becomes unusually hot after driving",
+          "relationship": "associated",
+          "explanation": "Continued brake application caused by a possible hydraulic restriction can generate excessive heat at the affected wheel.",
+          "source_ids": [
+            "SRC-009"
+          ],
+          "limitations": [
+            "Heat can also result from a sticking calliper or other brake faults.",
+            "Do not touch a suspected overheated brake component.",
+            "Severe overheating or smoke requires stopping safely and arranging professional assistance."
+          ]
+        },
+        {
+          "evidence_id": "BRK-005-E06",
+          "symptom": "Vehicle pulls to one side during braking",
+          "relationship": "associated",
+          "explanation": "Unequal braking force can cause the vehicle to pull to one side. A restricted hose is one possible cause.",
+          "source_ids": [
+            "SRC-009"
+          ],
+          "limitations": [
+            "Calliper faults, tyre problems, suspension faults and other conditions can also cause pulling.",
+            "The affected component must be established through inspection."
+          ]
+        }
       ]
     },
     {
       "fault_id": "BRK-006",
       "name": "Brake master cylinder failure",
       "system": "Braking system",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "description": "Internal seal failure or leakage within the brake master cylinder can prevent it from maintaining the hydraulic pressure required for braking.",
       "symptoms": [
         "Brake pedal gradually sinking under steady pressure",
@@ -208,7 +611,9 @@
         "External fluid leakage",
         "Component wear or damage"
       ],
-      "component_ids": ["CMP-BRK-005"],
+      "component_ids": [
+        "CMP-BRK-005"
+      ],
       "diagnostic_checks": [
         "Inspect the master cylinder for external leakage",
         "Check whether hydraulic pressure is maintained",
@@ -225,6 +630,81 @@
       "limitations": [
         "A sinking brake pedal does not independently confirm master cylinder failure.",
         "Other hydraulic faults must be investigated."
+      ],
+      "symptom_evidence": [
+        {
+          "evidence_id": "BRK-006-E01",
+          "symptom": "Confirmed brake fluid leakage from the master cylinder",
+          "relationship": "direct",
+          "explanation": "Visible brake fluid leakage originating from the master cylinder supports an external master-cylinder leak.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-013"
+          ],
+          "limitations": [
+            "The source of the fluid must be correctly identified.",
+            "Fluid leaking from an adjacent pipe, connection or component must not be attributed automatically to the master cylinder.",
+            "A leaking master cylinder is a serious braking-system defect."
+          ]
+        },
+        {
+          "evidence_id": "BRK-006-E02",
+          "symptom": "Internal hydraulic pressure bypass through the master cylinder confirmed during workshop diagnosis",
+          "relationship": "direct",
+          "explanation": "Confirmed internal bypass indicates that hydraulic fluid is passing the master-cylinder piston seals instead of maintaining the required hydraulic pressure.",
+          "source_ids": [
+            "SRC-013",
+            "SRC-016"
+          ],
+          "limitations": [
+            "Confirmation requires an appropriate professional diagnostic procedure.",
+            "Other hydraulic components and the ABS hydraulic unit may also contribute to pressure-loss symptoms.",
+            "Follow the vehicle manufacturer's diagnostic procedure."
+          ]
+        },
+        {
+          "evidence_id": "BRK-006-E03",
+          "symptom": "Brake pedal gradually sinks under steady pressure",
+          "relationship": "associated",
+          "explanation": "A sinking pedal can be associated with internal master-cylinder seal bypass, where hydraulic pressure cannot be maintained.",
+          "source_ids": [
+            "SRC-013",
+            "SRC-016"
+          ],
+          "limitations": [
+            "A sinking pedal does not independently confirm master-cylinder failure.",
+            "External leaks, trapped air and other hydraulic faults must be investigated.",
+            "Do not continue driving if the braking system cannot maintain normal pedal operation."
+          ]
+        },
+        {
+          "evidence_id": "BRK-006-E04",
+          "symptom": "Brake pedal has excessive travel or becomes temporarily firmer when pumped",
+          "relationship": "associated",
+          "explanation": "Excessive pedal travel can occur with hydraulic pressure problems, including master-cylinder faults.",
+          "source_ids": [
+            "SRC-013",
+            "SRC-016"
+          ],
+          "limitations": [
+            "Air in the hydraulic system and other faults can produce similar pedal behaviour.",
+            "Excessive travel must be investigated before attributing the problem to the master cylinder."
+          ]
+        },
+        {
+          "evidence_id": "BRK-006-E05",
+          "symptom": "Reduced braking effectiveness",
+          "relationship": "nonspecific",
+          "explanation": "A master-cylinder fault can compromise hydraulic braking pressure, but reduced braking effectiveness can result from many braking-system problems.",
+          "source_ids": [
+            "SRC-001",
+            "SRC-013"
+          ],
+          "limitations": [
+            "This symptom cannot independently identify the master cylinder as the cause.",
+            "The complete braking system requires assessment."
+          ]
+        }
       ]
     }
   ]

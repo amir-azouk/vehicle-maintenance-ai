@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "title": "MOT inspection manual: cars and passenger vehicles - Brakes",
+      "publisher": "Driver and Vehicle Standards Agency (DVSA)",
+      "source_type": "official_uk_guidance",
+      "url": "https://www.gov.uk/guidance/mot-inspection-manual-for-private-passenger-and-light-commercial-vehicles/1-brakes",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": "Open Government Licence",
+      "verification_status": "reviewed",
+      "limitations": [
+        "Provides UK MOT inspection criteria, not a complete vehicle-specific repair manual.",
+        "Inspection criteria should not be treated as a complete diagnostic procedure.",
+        "Manufacturer specifications and vehicle design must be considered."
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "title": "Automotive Faults Dataset for Diagnostic and Maintenance Systems",
+      "creator": "Peter Obike",
+      "publisher": "Zenodo",
+      "source_type": "research_dataset",
+      "url": "https://doi.org/10.5281/zenodo.15626055",
+      "publication_date": "2025-06-09",
+      "accessed_date": "2027-01-01",
+      "licence": "CC BY 4.0",
+      "verification_status": "supplementary_not_independently_validated",
+      "limitations": [
+        "Contains candidate symptoms and diagnostic steps, not independently confirmed ground truth.",
+        "Some component categories and terminology are inconsistent.",
+        "Technical claims must be checked against additional sources before being used as diagnostic evidence."
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "title": "When to Replace Your Brake Hose",
+      "creator": "Raybestos Brakes",
+      "publisher": "Raybestos",
+      "source_type": "manufacturer_technical_guidance",
+      "url": "https://www.youtube.com/watch?v=fGu6NEvCGrM",
+      "publication_date": "2018-12-14",
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "Technical guidance from a parts manufacturer, not a vehicle-specific service procedure.",
+        "Diagnostic procedures involving hydraulic brake components should be performed by a suitably qualified technician."
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "title": "Brake Noise - Technical Tips",
+      "publisher": "Ferodo",
+      "source_type": "manufacturer_technical_guidance",
+      "url": "https://www.ferodo.com/support/light-vehicles/technical-tips/Brake-Noise.html",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "General technical guidance, not a vehicle-specific diagnostic procedure.",
+        "Noise causes must be assessed alongside physical inspection findings."
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "title": "Squeaky brakes: causes and solutions",
+      "publisher": "RAC",
+      "source_type": "automotive_technical_guidance",
+      "url": "https://www.rac.co.uk/drive/advice/car-maintenance/squeaky-brakes-causes-and-solutions/",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "General consumer guidance, not a substitute for a professional brake inspection.",
+        "Possible causes are not confirmed diagnoses."
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "title": "Brake discs - Product range",
+      "publisher": "HELLA",
+      "source_type": "manufacturer_product_information",
+      "url": "https://www.hella.com/techworld/uk/car-parts/brake-system/brake-discs/",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "Describes HELLA brake disc products and their application.",
+        "Does not establish universal disc wear or replacement measurements.",
+        "Use manufacturer-specific technical specifications for inspection."
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "title": "Brake judder - Technical Tips",
+      "publisher": "Ferodo",
+      "source_type": "manufacturer_technical_guidance",
+      "url": "https://www.ferodo.com/support/light-vehicles/technical-tips/Brake-Judder.html",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "Explains possible causes of brake judder, not a definitive diagnosis for an individual vehicle.",
+        "Measurements and repair decisions must follow vehicle-specific specifications."
+      ]
+    },
+    {
+      "source_id": "SRC-008",
+      "title": "How to unseize a brake caliper",
+      "publisher": "Haynes Manuals UK",
+      "source_type": "automotive_technical_guidance",
+      "url": "https://uk.haynes.com/blogs/tips-tutorials/how-to-unseize-a-brake-caliper",
+      "publication_date": "2017-04",
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "General technical guidance, not a vehicle-specific repair procedure.",
+        "Symptoms such as pulling, heat and burning smell are not unique to calliper faults.",
+        "Brake repairs and hydraulic testing should follow manufacturer procedures."
+      ]
+    },
+    {
+      "source_id": "SRC-009",
+      "title": "Brake Service Bulletin BPI 07-12: Brake Hose Restriction",
+      "publisher": "Raybestos",
+      "source_type": "manufacturer_technical_bulletin",
+      "url": "https://www.raybestos.com/media/wysiwyg/resources/technical-bulletins/Brake_Hose_Restriction_.pdf",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "Workshop-oriented diagnostic guidance.",
+        "Hydraulic tests must be performed by suitably qualified technicians.",
+        "A restricted hose is one possible cause of brake drag, not the only cause."
+      ]
+    },
+    {
+      "source_id": "SRC-010",
+      "title": "Brake System Inspection Checklist",
+      "publisher": "Wagner",
+      "source_type": "manufacturer_technical_guidance",
+      "url": "https://www.wagnerbrake.com/content/dam/marketing/North-America/wagner/tech-tips/brake-system-inspection-checklist/pdf/brake-system-inspection-checklist.pdf",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "General workshop inspection guidance, not a vehicle-specific service procedure.",
+        "Diagnostic distinctions require appropriate tools and technician experience."
+      ]
+    },
+    {
+      "source_id": "SRC-011",
+      "title": "Brake System External Leak Inspection - Vauxhall Astra J",
+      "publisher": "General Motors / Vauxhall service information",
+      "source_type": "vehicle_specific_service_procedure",
+      "url": "https://workshop-manuals.com/vauxhall/astra-j/brakes/hydraulic_brakes/diagnostic_information_and_procedures/miscellaneous/brake_system_external_leak_inspection/",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed_third_party_hosted",
+      "limitations": [
+        "Procedure relates to a specific vehicle model and must not be generalised as a universal procedure.",
+        "Hosted by a third-party website rather than the manufacturer's official portal.",
+        "Hydraulic brake inspection and repair should be performed by a suitably qualified technician."
+      ]
+    },
+    {
+      "source_id": "SRC-012",
+      "title": "Master Cylinder Fluid Levels",
+      "publisher": "Raybestos",
+      "source_type": "manufacturer_technical_guidance",
+      "url": "https://www.brakepartsinc.com/dam/jcr%3Ad007a6b6-504e-4d78-ab0c-bcae48880523/Master%2520Cylinder%2520Fluid%2520Levels.pdf",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "pending_verification",
+      "limitations": [
+        "General technical guidance, not a vehicle-specific diagnostic procedure.",
+        "Low fluid must be assessed alongside pad wear and the condition of the hydraulic system.",
+        "The registered document URL could not be independently verified."
+      ]
+    },
+    {
+      "source_id": "SRC-013",
+      "title": "Brake System Service - Technical Training Manual",
+      "publisher": "BMW Group Technical Training",
+      "source_type": "manufacturer_technical_training",
+      "url": "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST1110%20Brake%20System%20Service.pdf",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "BMW training material, not a universal diagnostic procedure for all vehicles.",
+        "Some diagnostic checks require specialist equipment and professional training."
+      ]
+    },
+    {
+      "source_id": "SRC-014",
+      "title": "How to Check Brake Fluid",
+      "publisher": "Wagner",
+      "source_type": "manufacturer_technical_guidance",
+      "url": "https://www.wagnerbrake.com/technical/technical-tips/brake-system-inspection-part1-how-to-check-brake-fluid.html",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "General technical guidance, not a vehicle-specific diagnostic procedure.",
+        "A falling fluid level requires investigation rather than automatic attribution to one fault."
+      ]
+    },
+    {
+      "source_id": "SRC-015",
+      "title": "Changing the brake fluid: testing and maintenance",
+      "publisher": "HELLA",
+      "source_type": "manufacturer_technical_guidance",
+      "url": "https://www.hella.com/techworld/en/technical/brakes/changing-the-brake-fluid/",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "General technical guidance, not a vehicle-specific service procedure.",
+        "Use the brake-fluid specification and service intervals required by the vehicle manufacturer."
+      ]
+    },
+    {
+      "source_id": "SRC-016",
+      "title": "Bulletin BPI 00-06: Low Brake Pedal Isolation Procedure",
+      "publisher": "Raybestos",
+      "source_type": "manufacturer_technical_bulletin",
+      "url": "https://www.brakepartsinc.com/dam/image-catalog%3A99ea2221-e4fe-4a66-8756-3eb2b023a404/BPI%2000-06%20All%20Master%20Cylinders.pdf",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "reviewed",
+      "limitations": [
+        "Workshop-oriented diagnostic guidance.",
+        "Hydraulic isolation tests require appropriate tools and technician competence.",
+        "The bulletin identifies several possible causes of low pedal and does not establish a diagnosis from symptoms alone."
+      ]
+    },
+    {
+      "source_id": "SRC-018",
+      "title": "Brake Hose Inspection Checklist - Technical Bulletin 18-18",
+      "publisher": "Raybestos",
+      "source_type": "manufacturer_technical_bulletin",
+      "url": "https://www.brakepartsinc.com/dam/jcr%3A581ab3a3-8b4f-4479-9ca4-40134d790930/Raybestos%20Technical%20Bulletin%2018-18.pdf",
+      "publication_date": null,
+      "accessed_date": "2027-01-01",
+      "licence": null,
+      "verification_status": "pending_verification",
+      "limitations": [
+        "Workshop-oriented technical guidance from a parts manufacturer.",
+        "Hydraulic restriction tests require appropriate equipment and technician competence.",
+        "A restricted hose is one possible cause of brake drag, not the only cause.",
+        "The registered document URL could not be independently verified."
+      ]
+    }
+  ]
+}
