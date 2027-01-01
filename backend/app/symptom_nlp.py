@@ -224,6 +224,15 @@ NEGATIVE_ACTION_FAULT_PATTERN = re.compile(
 )
 
 
+VAGUE_DESCRIPTION_PATTERN = re.compile(
+    r"^(?:the\s+)?(?:car|vehicle)\s+"
+    r"(?:feels|seems|is)\s+"
+    r"(?:unusual|strange|different|weird|off)"
+    r"(?:\s+to\s+drive)?$",
+    re.IGNORECASE,
+)
+
+
 NORMAL_CONDITION_PATTERN = re.compile(
     r"\b(?:"
     r"everything seems normal|"
@@ -260,7 +269,9 @@ def extract_asserted_symptom_clauses(
 
     clauses = re.split(
         r"\b(?:but|however|although|whereas)\b"
-        r"|\band(?=\s+(?:the|a|an|my|your|one|both)\b)"
+        r"|\band(?=\s+(?:the|a|an|my|your|one|both|brake|brakes|engine|"
+        r"tyre|tyres|wheel|wheels|steering|suspension|gearbox|clutch|"
+        r"battery|lights|exhaust|coolant|radiator|temperature)\b)"
         r"|[,;.!?]",
         description,
         flags=re.IGNORECASE,
@@ -273,6 +284,9 @@ def extract_asserted_symptom_clauses(
         clause = clause.strip()
 
         if not clause:
+            continue
+
+        if VAGUE_DESCRIPTION_PATTERN.fullmatch(clause):
             continue
 
         if NORMAL_CONDITION_PATTERN.search(clause):

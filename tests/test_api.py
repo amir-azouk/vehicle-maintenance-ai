@@ -200,7 +200,7 @@ def test_symptom_analysis_with_no_matches():
     data = response.json()
 
     assert data["matches"] == []
-    assert "No matching fault categories" in data["message"]
+    assert "No sufficiently similar fault categories" in data["message"]
 
 
 def test_symptom_analysis_rejects_empty_description():
