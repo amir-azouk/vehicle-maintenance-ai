@@ -1,4 +1,3 @@
-
 {
   "schema_version": "1.0",
   "components": [
@@ -7,7 +6,12 @@
       "name": "Brake pads",
       "system": "Braking system",
       "function": "Provide friction against the brake discs to slow and stop the vehicle.",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "common_failure_modes": [
         "Friction material worn below the manufacturer's specified limit",
         "Uneven pad wear",
@@ -27,7 +31,10 @@
         "Replace when friction material is below the manufacturer's specified limit",
         "Replace damaged or contaminated pads where required by the manufacturer's guidance"
       ],
-      "related_fault_ids": ["BRK-001"],
+      "related_fault_ids": [
+        "BRK-001",
+        "BRK-002"
+      ],
       "evidence_sources": [],
       "limitations": [
         "Wear limits and replacement procedures vary by vehicle.",
@@ -39,7 +46,12 @@
       "name": "Brake discs",
       "system": "Braking system",
       "function": "Provide the rotating friction surface against which the brake pads act.",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "common_failure_modes": [
         "Excessive wear",
         "Scoring or surface damage",
@@ -59,7 +71,9 @@
         "Replace when thickness is below the manufacturer's minimum specification",
         "Replace when damage or condition makes the disc unsuitable for continued service"
       ],
-      "related_fault_ids": ["BRK-002"],
+      "related_fault_ids": [
+        "BRK-002"
+      ],
       "evidence_sources": [],
       "limitations": [
         "Disc specifications and replacement procedures are vehicle-specific.",
@@ -71,7 +85,12 @@
       "name": "Brake calliper",
       "system": "Braking system",
       "function": "Applies clamping force to the brake pads against the brake disc.",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "common_failure_modes": [
         "Piston sticking or seizing",
         "Slider pin corrosion or seizure",
@@ -92,7 +111,11 @@
         "Replace when damaged or seized beyond an approved repair",
         "Replace when leakage or mechanical failure cannot be safely rectified"
       ],
-      "related_fault_ids": ["BRK-003", "BRK-004"],
+      "related_fault_ids": [
+        "BRK-003",
+        "BRK-004",
+        "BRK-005"
+      ],
       "evidence_sources": [],
       "limitations": [
         "Some vehicles use integrated electronic parking brake systems.",
@@ -104,7 +127,12 @@
       "name": "Brake hoses and hydraulic pipes",
       "system": "Braking system",
       "function": "Carry brake fluid through the hydraulic braking circuit.",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "common_failure_modes": [
         "Fluid leakage",
         "Corrosion or physical damage",
@@ -123,7 +151,10 @@
         "Replace leaking, damaged or deteriorated sections",
         "Replace restricted hoses where confirmed by appropriate testing"
       ],
-      "related_fault_ids": ["BRK-004", "BRK-005"],
+      "related_fault_ids": [
+        "BRK-004",
+        "BRK-005"
+      ],
       "evidence_sources": [],
       "limitations": [
         "Some pipework may not be visible without specialist inspection.",
@@ -135,7 +166,12 @@
       "name": "Brake master cylinder",
       "system": "Braking system",
       "function": "Converts force from the brake pedal into hydraulic pressure for the braking system.",
-      "powertrain_types": ["petrol", "diesel", "hybrid", "electric"],
+      "powertrain_types": [
+        "petrol",
+        "diesel",
+        "hybrid",
+        "electric"
+      ],
       "common_failure_modes": [
         "Internal seal failure",
         "External brake fluid leakage",
@@ -152,7 +188,10 @@
       "replacement_criteria": [
         "Replace when internal or external failure is confirmed and repair is not approved"
       ],
-      "related_fault_ids": ["BRK-006"],
+      "related_fault_ids": [
+        "BRK-004",
+        "BRK-006"
+      ],
       "evidence_sources": [],
       "limitations": [
         "Pedal symptoms alone cannot confirm master cylinder failure.",
