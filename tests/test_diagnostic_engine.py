@@ -149,3 +149,56 @@ def test_rank_faults_returns_empty_without_asserted_symptoms():
     )
 
     assert results == []
+
+
+def test_rank_faults_returns_structured_evidence():
+    faults, _ = load_knowledge_base()
+
+    candidate_faults = [
+        faults["BRK-001"],
+    ]
+
+    class EvidenceMockModel:
+        def encode(
+            self,
+            sentences,
+            convert_to_numpy=True,
+            normalize_embeddings=True,
+            show_progress_bar=False,
+        ):
+            embeddings = []
+
+            for sentence in sentences:
+                if "brakes squeal" in sentence.casefold():
+                    embeddings.append([1.0, 0.0])
+                elif "squealing or squeaking" in sentence.casefold():
+                    embeddings.append([1.0, 0.0])
+                else:
+                    embeddings.append([0.0, 1.0])
+
+            return np.array(embeddings)
+
+    with patch(
+        "app.services.diagnostic_engine.load_sentence_model",
+        return_value=EvidenceMockModel(),
+    ):
+        results = rank_faults_by_symptoms(
+            description="The brakes squeal when slowing down.",
+            timing="While braking",
+            candidate_faults=candidate_faults,
+        )
+
+    assert results
+
+    result = results[0]
+
+    assert result["fault_id"] == "BRK-001"
+    assert "matched_evidence" in result
+    assert result["matched_evidence"]
+
+    matched = result["matched_evidence"][0]
+
+    assert matched["relationship"] == "associated"
+    assert matched["evidence_id"] == "BRK-001-E02"
+    assert matched["explanation"]
+    assert matched["source_ids"]

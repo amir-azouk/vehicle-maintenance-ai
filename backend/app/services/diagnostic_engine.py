@@ -94,16 +94,17 @@ def get_components_for_faults(
     return matching_components
 
 
+
 def rank_faults_by_symptoms(
     description: str,
     timing: str,
     candidate_faults: list[dict],
 ) -> list[dict]:
     """
-    Rank candidate faults using semantic evidence from reported symptoms.
+    Rank candidate faults using structured symptom evidence where available.
 
-    All symptom evidence is retained for transparency.
-    Similarity scores represent semantic similarity, not fault probability.
+    Relationship weights are experimental ranking heuristics.
+    Similarity scores are not diagnostic probabilities.
     """
 
     symptom_clauses = extract_asserted_symptom_clauses(description)
@@ -118,17 +119,35 @@ def rank_faults_by_symptoms(
         for clause in symptom_clauses
     ]
 
-    reference_pairs = [
-        (fault, symptom)
-        for fault in candidate_faults
-        for symptom in fault.get("symptoms", [])
-    ]
+    reference_pairs = []
+
+    for fault in candidate_faults:
+        structured_evidence = fault.get("symptom_evidence", [])
+
+        if structured_evidence:
+            for evidence in structured_evidence:
+                reference_pairs.append({
+                    "fault_id": fault["fault_id"],
+                    "symptom": evidence["symptom"],
+                    "evidence": evidence,
+                    "relationship": evidence["relationship"],
+                })
+        else:
+            # Preserve compatibility with fault records that do not
+            # yet contain structured symptom evidence.
+            for symptom in fault.get("symptoms", []):
+                reference_pairs.append({
+                    "fault_id": fault["fault_id"],
+                    "symptom": symptom,
+                    "evidence": None,
+                    "relationship": "unclassified",
+                })
 
     if not reference_pairs:
         return []
 
     reference_descriptions = [
-        symptom for _, symptom in reference_pairs
+        pair["symptom"] for pair in reference_pairs
     ]
 
     reported_embeddings = model.encode(
@@ -150,19 +169,29 @@ def rank_faults_by_symptoms(
         reference_embeddings.T,
     )
 
+    relationship_weights = {
+        "direct": 1.0,
+        "associated": 0.65,
+        "nonspecific": 0.25,
+        "unclassified": 0.65,
+    }
+
     ranked_faults = []
 
     for fault in candidate_faults:
+        fault_id = fault["fault_id"]
+
         fault_reference_indices = [
             index
-            for index, (reference_fault, _) in enumerate(reference_pairs)
-            if reference_fault["fault_id"] == fault["fault_id"]
+            for index, pair in enumerate(reference_pairs)
+            if pair["fault_id"] == fault_id
         ]
 
         if not fault_reference_indices:
             continue
 
-        symptom_evidence = []
+        # Find the strongest evidence match for each reported symptom.
+        clause_matches = []
 
         for symptom_index, reported_symptom in enumerate(symptom_clauses):
             best_reference_index = max(
@@ -172,53 +201,134 @@ def rank_faults_by_symptoms(
                 ],
             )
 
-            score = float(
+            reference = reference_pairs[best_reference_index]
+
+            similarity_score = float(
                 similarity_matrix[
                     symptom_index, best_reference_index
                 ]
             )
 
-            symptom_evidence.append({
+            relationship = reference["relationship"]
+            relationship_weight = relationship_weights[relationship]
+
+            clause_matches.append({
                 "reported_symptom": reported_symptom,
-                "matching_reference": reference_descriptions[
-                    best_reference_index
-                ],
-                "similarity_score": round(score, 4),
-                "meets_exploratory_threshold": score >= 0.55,
+                "matching_reference": reference["symptom"],
+                "similarity_score": round(similarity_score, 4),
+                "relationship": relationship,
+                "relationship_weight": relationship_weight,
+                "weighted_score": round(
+                    similarity_score * relationship_weight,
+                    4,
+                ),
+                "evidence": reference["evidence"],
             })
 
-        symptom_evidence.sort(
-            key=lambda item: item["similarity_score"],
+        # Prevent the same evidence record from being counted more
+        # than once across multiple reported symptom clauses.
+        unique_matches = {}
+
+        for match in clause_matches:
+            evidence = match["evidence"]
+
+            if evidence is None:
+                key = (
+                    match["reported_symptom"],
+                    match["matching_reference"],
+                )
+            else:
+                key = evidence["evidence_id"]
+
+            existing = unique_matches.get(key)
+
+            if (
+                existing is None
+                or match["weighted_score"] > existing["weighted_score"]
+            ):
+                unique_matches[key] = match
+
+        unique_matches = list(unique_matches.values())
+
+        unique_matches.sort(
+            key=lambda item: item["weighted_score"],
             reverse=True,
         )
 
-        strongest_evidence = symptom_evidence[:2]
+        strongest_matches = unique_matches[:2]
+
+        if not strongest_matches:
+            continue
 
         ranking_score = sum(
-            item["similarity_score"]
-            for item in strongest_evidence
-        ) / len(strongest_evidence)
+            item["weighted_score"]
+            for item in strongest_matches
+        ) / len(strongest_matches)
+
+        matched_evidence = []
+
+        for match in unique_matches:
+            evidence = match["evidence"]
+
+            if evidence is None:
+                continue
+
+            matched_evidence.append({
+                "evidence_id": evidence["evidence_id"],
+                "reported_symptom": match["reported_symptom"],
+                "matching_reference": match["matching_reference"],
+                "relationship": match["relationship"],
+                "similarity_score": match["similarity_score"],
+                "relationship_weight": match["relationship_weight"],
+                "weighted_score": match["weighted_score"],
+                "explanation": evidence["explanation"],
+                "source_ids": evidence["source_ids"],
+                "limitations": evidence.get("limitations", []),
+            })
 
         ranked_faults.append({
-            "fault_id": fault["fault_id"],
+            "fault_id": fault_id,
             "fault_name": fault["name"],
+
+            # Weighted ranking score, not a fault probability.
             "similarity_score": round(ranking_score, 4),
 
-            # Retain every reported symptom and its strongest reference match.
-            "matched_symptoms": symptom_evidence,
+            "matched_symptoms": [
+                {
+                    "reported_symptom": match["reported_symptom"],
+                    "matching_reference": match["matching_reference"],
+                    "similarity_score": match["similarity_score"],
+                    "meets_exploratory_threshold": (
+                        match["similarity_score"] >= 0.55
+                    ),
+                }
+                for match in unique_matches
+            ],
 
-            # Preserve the two strongest matches used for ranking.
-            "strongest_matched_symptoms": strongest_evidence,
+            "strongest_matched_symptoms": [
+                {
+                    "reported_symptom": match["reported_symptom"],
+                    "matching_reference": match["matching_reference"],
+                    "similarity_score": match["similarity_score"],
+                }
+                for match in strongest_matches
+            ],
+
+            "matched_evidence": matched_evidence,
 
             "supporting_symptom_count": sum(
-                item["meets_exploratory_threshold"]
-                for item in symptom_evidence
+                match["similarity_score"] >= 0.55
+                for match in unique_matches
             ),
 
             "diagnostic_checks": fault.get("diagnostic_checks", []),
             "possible_causes": fault.get("possible_causes", []),
 
-            "matching_method": "multi_symptom_semantic_similarity",
+            "matching_method": (
+                "structured_evidence_semantic_similarity"
+                if matched_evidence
+                else "legacy_semantic_similarity"
+            ),
         })
 
     ranked_faults.sort(
