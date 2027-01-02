@@ -14,6 +14,11 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from app.symptom_nlp import match_vehicle_symptoms_semantically
+from app.services.diagnostic_engine import (
+    get_faults_for_categories,
+    get_components_for_faults,
+    rank_faults_by_symptoms,
+)
 
 
 # ============================================================
@@ -732,6 +737,49 @@ def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
     )
 
     # --------------------------------------------------------
+    # Retrieve and rank individual diagnostic fault candidates
+    # --------------------------------------------------------
+
+    diagnostic_results = []
+
+    if matches:
+        candidate_faults = get_faults_for_categories(matches)
+
+        ranked_faults = rank_faults_by_symptoms(
+            description=request.description,
+            timing=request.timing,
+            candidate_faults=candidate_faults,
+        )
+
+        available_components = get_components_for_faults(
+            candidate_faults
+        )
+
+        component_lookup = {
+            component["component_id"]: component
+            for component in available_components
+        }
+
+        fault_lookup = {
+            fault["fault_id"]: fault
+            for fault in candidate_faults
+        }
+
+        for result in ranked_faults:
+            fault = fault_lookup[result["fault_id"]]
+
+            result["system"] = fault["system"]
+            result["urgency"] = fault["urgency"]
+
+            result["components"] = [
+                component_lookup[component_id]
+                for component_id in fault.get("component_ids", [])
+                if component_id in component_lookup
+            ]
+
+            diagnostic_results.append(result)
+
+    # --------------------------------------------------------
     # Generate severity-based urgency guidance
     # --------------------------------------------------------
 
@@ -762,6 +810,7 @@ def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
             "urgency_guidance": urgency_guidance,
             "vehicle": request.vehicle,
             "matches": [],
+            "diagnostic_results": [],
             "message": (
                 "No sufficiently similar fault categories were identified. "
                 "Try providing more detail about the symptoms."
@@ -781,6 +830,7 @@ def analyse_vehicle_symptoms(request: SymptomAnalysisRequest):
         "urgency_guidance": urgency_guidance,
         "vehicle": request.vehicle,
         "matches": matches,
+        "diagnostic_results": diagnostic_results,
         "message": (
             "Potential fault categories were identified "
             "using semantic similarity between reported symptoms "
