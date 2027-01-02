@@ -125,7 +125,7 @@ def test_rank_faults_by_symptoms_ranks_matching_fault_first():
 
     assert results
     assert results[0]["fault_id"] == "BRK-001"
-    assert results[0]["similarity_score"] > 0
+    assert results[0]["ranking_score"] > 0
     assert results[0]["matched_symptoms"]
 
 
@@ -202,3 +202,209 @@ def test_rank_faults_returns_structured_evidence():
     assert matched["evidence_id"] == "BRK-001-E02"
     assert matched["explanation"]
     assert matched["source_ids"]
+
+def test_direct_evidence_ranks_above_associated_evidence():
+    from unittest.mock import patch
+
+    class EqualSimilarityModel:
+        def encode(self, sentences, convert_to_numpy=True, **kwargs):
+            return np.array([[1.0, 0.0] for _ in sentences])
+
+    test_faults = [
+        {
+            "fault_id": "TEST-001",
+            "name": "Direct evidence fault",
+            "symptom_evidence": [
+                {
+                    "evidence_id": "DIRECT-001",
+                    "symptom": "The brake pedal feels unusual",
+                    "relationship": "direct",
+                    "explanation": "Direct evidence example",
+                    "source_ids": ["SRC-001"],
+                    "limitations": [],
+                }
+            ],
+            "diagnostic_checks": [],
+            "possible_causes": [],
+        },
+        {
+            "fault_id": "TEST-002",
+            "name": "Associated evidence fault",
+            "symptom_evidence": [
+                {
+                    "evidence_id": "ASSOCIATED-001",
+                    "symptom": "The brake pedal feels unusual",
+                    "relationship": "associated",
+                    "explanation": "Associated evidence example",
+                    "source_ids": ["SRC-001"],
+                    "limitations": [],
+                }
+            ],
+            "diagnostic_checks": [],
+            "possible_causes": [],
+        },
+    ]
+
+    with patch(
+        "app.services.diagnostic_engine.load_sentence_model",
+        return_value=EqualSimilarityModel(),
+    ):
+        results = rank_faults_by_symptoms(
+            "The brake pedal feels unusual",
+            "While driving",
+            test_faults,
+        )
+
+    assert len(results) == 2
+    assert results[0]["fault_id"] == "TEST-001"
+    assert results[1]["fault_id"] == "TEST-002"
+    assert results[0]["ranking_score"] > results[1]["ranking_score"]
+
+def test_associated_evidence_ranks_above_nonspecific_evidence():
+    from unittest.mock import patch
+
+    class EqualSimilarityModel:
+        def encode(self, sentences, convert_to_numpy=True, **kwargs):
+            return np.array([[1.0, 0.0] for _ in sentences])
+
+    test_faults = [
+        {
+            "fault_id": "TEST-003",
+            "name": "Nonspecific evidence fault",
+            "symptom_evidence": [
+                {
+                    "evidence_id": "NONSPECIFIC-001",
+                    "symptom": "The brake pedal feels unusual",
+                    "relationship": "nonspecific",
+                    "explanation": "Nonspecific evidence example",
+                    "source_ids": ["SRC-001"],
+                    "limitations": [],
+                }
+            ],
+            "diagnostic_checks": [],
+            "possible_causes": [],
+        },
+        {
+            "fault_id": "TEST-004",
+            "name": "Associated evidence fault",
+            "symptom_evidence": [
+                {
+                    "evidence_id": "ASSOCIATED-002",
+                    "symptom": "The brake pedal feels unusual",
+                    "relationship": "associated",
+                    "explanation": "Associated evidence example",
+                    "source_ids": ["SRC-001"],
+                    "limitations": [],
+                }
+            ],
+            "diagnostic_checks": [],
+            "possible_causes": [],
+        },
+    ]
+
+    with patch(
+        "app.services.diagnostic_engine.load_sentence_model",
+        return_value=EqualSimilarityModel(),
+    ):
+        results = rank_faults_by_symptoms(
+            "The brake pedal feels unusual",
+            "While driving",
+            test_faults,
+        )
+
+    assert len(results) == 2
+    assert results[0]["fault_id"] == "TEST-004"
+    assert results[1]["fault_id"] == "TEST-003"
+    assert results[0]["ranking_score"] > results[1]["ranking_score"]
+
+
+def test_duplicate_evidence_is_not_counted_twice():
+    from unittest.mock import patch
+
+    class EqualSimilarityModel:
+        def encode(self, sentences, convert_to_numpy=True, **kwargs):
+            return np.array([[1.0, 0.0] for _ in sentences])
+
+    duplicate_evidence = {
+        "evidence_id": "DUPLICATE-001",
+        "symptom": "The brakes make a squealing noise",
+        "relationship": "associated",
+        "explanation": "Brake noise may be associated with this fault.",
+        "source_ids": ["SRC-001"],
+        "limitations": [],
+    }
+
+    test_faults = [
+        {
+            "fault_id": "TEST-005",
+            "name": "Duplicate evidence fault",
+            "symptom_evidence": [
+                duplicate_evidence,
+                duplicate_evidence.copy(),
+            ],
+            "diagnostic_checks": [],
+            "possible_causes": [],
+        }
+    ]
+
+    with patch(
+        "app.services.diagnostic_engine.load_sentence_model",
+        return_value=EqualSimilarityModel(),
+    ):
+        results = rank_faults_by_symptoms(
+            "The brakes make a squealing noise",
+            "While driving",
+            test_faults,
+        )
+
+    assert len(results) == 1
+    assert len(results[0]["matched_evidence"]) == 1
+    assert results[0]["matched_evidence"][0]["evidence_id"] == "DUPLICATE-001"
+    assert results[0]["supporting_symptom_count"] == 1
+
+
+def test_rank_faults_rejects_evidence_below_similarity_threshold():
+    from unittest.mock import patch
+
+    class WeakSimilarityModel:
+        def encode(self, sentences, convert_to_numpy=True, **kwargs):
+            embeddings = []
+
+            for sentence in sentences:
+                if "brake" in sentence.lower():
+                    embeddings.append([0.0, 1.0])
+                else:
+                    embeddings.append([1.0, 0.0])
+
+            return np.array(embeddings)
+
+    test_faults = [
+        {
+            "fault_id": "TEST-006",
+            "name": "Brake pad fault",
+            "symptom_evidence": [
+                {
+                    "evidence_id": "WEAK-001",
+                    "symptom": "The brake pads are worn",
+                    "relationship": "direct",
+                    "explanation": "Brake pad inspection evidence.",
+                    "source_ids": ["SRC-001"],
+                    "limitations": [],
+                }
+            ],
+            "diagnostic_checks": [],
+            "possible_causes": [],
+        }
+    ]
+
+    with patch(
+        "app.services.diagnostic_engine.load_sentence_model",
+        return_value=WeakSimilarityModel(),
+    ):
+        results = rank_faults_by_symptoms(
+            "The engine is making an unusual noise",
+            "While driving",
+            test_faults,
+        )
+
+    assert results == []

@@ -9,6 +9,8 @@ from pathlib import Path
 
 KNOWLEDGE_BASE_DIR = Path(__file__).resolve().parents[1] / "knowledge_base"
 
+MIN_EVIDENCE_SIMILARITY = 0.45
+
 
 @lru_cache(maxsize=1)
 def load_knowledge_base() -> tuple[dict, dict]:
@@ -209,6 +211,11 @@ def rank_faults_by_symptoms(
                 ]
             )
 
+            # Reject evidence that is not sufficiently similar
+            # to the reported symptom.
+            if similarity_score < MIN_EVIDENCE_SIMILARITY:
+                continue
+
             relationship = reference["relationship"]
             relationship_weight = relationship_weights[relationship]
 
@@ -291,7 +298,7 @@ def rank_faults_by_symptoms(
             "fault_name": fault["name"],
 
             # Weighted ranking score, not a fault probability.
-            "similarity_score": round(ranking_score, 4),
+            "ranking_score": round(ranking_score, 4),
 
             "matched_symptoms": [
                 {
@@ -316,10 +323,7 @@ def rank_faults_by_symptoms(
 
             "matched_evidence": matched_evidence,
 
-            "supporting_symptom_count": sum(
-                match["similarity_score"] >= 0.55
-                for match in unique_matches
-            ),
+            "supporting_symptom_count": len(unique_matches),
 
             "diagnostic_checks": fault.get("diagnostic_checks", []),
             "possible_causes": fault.get("possible_causes", []),
@@ -333,7 +337,7 @@ def rank_faults_by_symptoms(
 
     ranked_faults.sort(
         key=lambda item: (
-            item["similarity_score"],
+            item["ranking_score"],
             item["supporting_symptom_count"],
         ),
         reverse=True,
