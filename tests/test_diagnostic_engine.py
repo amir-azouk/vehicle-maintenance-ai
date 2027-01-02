@@ -86,7 +86,7 @@ class MockSentenceModel:
             "The brakes squeal when slowing down. This occurs: While braking.": [1.0, 0.0],
             "There is a grinding noise during braking. This occurs: While braking.": [0.9, 0.1],
             "Squealing or squeaking when braking": [1.0, 0.0],
-            "Grinding noise during braking": [0.9, 0.1],
+            "Grinding or scraping noise during braking": [0.9, 0.1],
             "Brake pedal feels soft": [0.0, 1.0],
         }
 
